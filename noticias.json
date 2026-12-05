@@ -1,10 +1,17 @@
 {
-"actualizado": "2026-12-04T20:47:41Z",
+"actualizado": "2026-12-05T07:41:30Z",
 "temas": [
 {
 "id": "minas",
 "nombre": "Minería",
 "items": [
+{
+"t": "Tribunal Constitucional ratifica sentencia que ordenó detener exploración minera en la Cordillera Septentrional",
+"s": "Acento",
+"u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUkJpMFI4QUNZUzU5aE5ENDFCTUpzWjgxVWpfbWQwcENLM05SUUIwMXRIYW81WG5WTjB6cXUwa0s2WFJLd1JKY0ZpeHpVbXV6SVNWdm1pdFpsNUxDUzJ3bGJhYURGdEtreXpIUzJGUk4xX1NOU29YblZiVXBCMWpFQlBBRUUydGhZMUNQazFPa1cwMzZaM2pMOTBSM1FjMjhFNVhrZHdnX3M1dHluQ3FCUFJBeldZeVE3Ylo4c3FLOHYxbUxTZng4a2hvbUZYcGRjdmdpTlZFWTc4NUduMFZjbW5ubjJUUkhMcU9V0gHrAUFVX3lxTFBSQmkwUjhBQ1lTNTloTkQ0MUJNSnNaODFVal9tZDBwQ0szTlJRQjAxdEhhbzVYblZOMHpxdTBrSzZYUkt3UkpjRml4elVtdXpJU1Z2bWl0Wmw1TENTMndsYmFhREZ0S2t5ekhTMkZSTjFfU05Tb1huVmJVcEIxakVCUEFFRTJ0aFkxQ1BrMU9rVzAzNlozakw5MFIzUWMyOEU1WGtkd2dfczV0eW5DcUJQUkF6V1l5UTdiWjhzcUs4djFtTFNmeDhraG9tRlhwZGN2Z2lOVkVZNzg1R24wVmNtbm5uMlRSSExxT1U?oc=5",
+"d": "2026-12-05T01:45:14Z",
+"o": 3
+},
 {
 "t": "Equinox Gold planea reactivar mina Los Filos en Guerrero para 2027",
 "s": "Minería en Línea",
@@ -13,11 +20,11 @@
 "o": 4
 },
 {
-"t": "Inicia operaciones nueva ruta aérea Puebla-Puerto Escondido, operada por Volaris",
-"s": "Urbano Puebla",
-"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWllTcy1zcnRjRGZIZjlzdnVhUUh3OERoZ1lWMU81ZjRQRkZweHJGNmd1Y211dVFJdl9ZbkJYZGZBeG0yM1VsTHdib29kYkZuSWQzX01TbmRtdFprdHhOd2N3MTVudFNWUXlYVmtfU01PSmtkTTVGb1JOUG12cVMwTHF3ZDA3ektjTVIxUTQxNHJJb0hyaWtKR3dTWFdwRUM4d2xDQlQ1b3R5blJxZ2pkZWpXYTRDUy1mNkk3WFpR?oc=5",
-"d": "2026-12-04T16:17:46Z",
-"o": 3
+"t": "Movilizaciones en Lambayeque rechazan proyecto minero Cañariaco y cuestionan al gobernador Jorge Pérez [VIDEO]",
+"s": "Lima Gris",
+"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQVUZMUFc3QXV0cHYzNHd5ckpUa3JMVVAzeW1ra0tXODhPMmtCdEltc3V3MllBN1VBQnVRSVNvMS1CeDh4UV93YmItN2NIREVsbXBleGhiamg0ZEU0MEMybHBWS3BlOU9keEEtNm9xNFUxTEM2V1ZrM09pbmQ2YU1INWFIeEtyaDZSMTI0MlZIYlhQS3ZCbjdzXzBxdkw1eUhGUG1heXV6R3dqUnhlQ1MyQndSa2pDZmREX2FkTEJNWDNjUDN2UW9sRmxn0gHPAUFVX3lxTE5EMEg1dXoxSURXbThuek1lMzZpWEU1SWdDUGl1Q3J1Z2lkaXlLbFg2WUxGWXJ6YmNtSWgwN2lzbTFFOWpHWW9HWm9yM21Pa3c5M19TZ0lLU1lXTklIeWhfTzJCLTNFRldkYjVCZ3RleWlaVzRGbjczZTlvbHp4Zm9RQkNicWoyVGVPak5lRHlXYnhhaE5qbTZTUXRjQWc2eXMzRnJwSEtOS1h6UTRUZ0RZRWpCUzZTSnJrY3ZQN09abldFTGtsYVNZRGUySVRMYw?oc=5",
+"d": "2026-12-04T19:41:57Z",
+"o": 6
 },
 {
 "t": "Procesos administrativos podrían retrasar 14 años la ejecución de un proyecto minero",
@@ -27,11 +34,11 @@
 "o": 6
 },
 {
-"t": "Platabús inicia operaciones el 12 de diciembre",
-"s": "NTR Zacatecas",
-"u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbHIwa2wtMUJVQi0xTV9kRmZMbXlmNzdwblliaUhEZ1dCb19KY2dYc1dZTWtfR3ZjNGpJejFmdkhyU1VuNVNEZTJWN21mNW9pc0dfeFZwemg3cDF4cFVTcEY0aUVjQnYtTkdFbzA0ZG01blMtOHk5Vm5DSFh3S3duV2x2Q0VDR00?oc=5",
-"d": "2026-12-01T00:13:10Z",
-"o": 3
+"t": "Ven en proyecto minero de Durango oportunidad para proveedores de Parral",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdzBscXhWaTNnMW9sVGZiSHRvUWRpc3BkMzJRdjU3dDRQTnd4aUJ3dzBEVGh4U1RUeE5GQy12TlNTdWlfRlgxTnlZcFR3dG1lYkV2d25OVFNRU0pKbFo0VkZXYWNyWG9xcXA0cmJVM1FEY0dHV08tblpmZGtwZHZ1ZDBzOGpVVUxSZ0F1YUdKd1M3UUFPVkdvMVFiODF1MVplVUpVMVpiLUI2aDJXQnVoVHRUbnNJbklqQ0hqZw?oc=5",
+"d": "2026-11-25T17:02:38Z",
+"o": 6
 },
 {
 "t": "DEACERO inicia producción de acero en Ramos II, proyecto de 600 MDD en Coahuila",
@@ -124,6 +131,13 @@
 "o": 4
 },
 {
+"t": "Nueva planta de Volvo en México fortalece al sector de vehículos pesados: ANPACT",
+"s": "Transporte informativo",
+"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPR0RVeC1hWDY1NWJBRjJWRngzdXBiMGV4SXFpWjh0WGU1SVl2N0ltSW0wLVh6VWFmU2FFZm1hYjJzc1FmUFgtYktJNGJ4cHNCWWNJQUs2WkZEWWZGVmVRYUYwVVNOWFljeHhUQzhnNlRybVhLelBGUFMyNlFzUHMwOEo5OVM5T253Q18zV2ZrMEdqNmJkZ0RmYlNXcU04M1oza25LQ0t4M211ckVORmRWS2tYYzQ1NHZPVHVzX3ZB?oc=5",
+"d": "2026-12-03T23:30:48Z",
+"o": 4
+},
+{
 "t": "Inaugura Samuel García nueva planta de Volvo en Ciénega de Flores: 'NL es una maquinita que ya no se va a parar'",
 "s": "Reporte Indigo",
 "u": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNcE5pYmRuc19PSHA0WFRRTFZJVW11cmJQOTlxX29NamRjaU5yR3VlaTBEaERTSlRNT1pUX0pUWDNsZDB3S2g4NjlUX2ZOZWZpVWtTZUc3cS1HWFlkbVhGNDJiTlpOV3dqd3RtRDEzS0taRk9HbGg3VmVXdmR2dFQ0dkJnOEJuY3RXWnF4eEZlbDliY3ZkMTdMSndIOG1xVm52UkV1YmJDeVJNTmpQUkJFampzbmlMNEM5VkpFMHVnaExreXpsa2hFWU1MUG56VWZUU3gwX2tDWWcyWkt2bFZSUHNjbTNSMW1KVEoxZF9vQXBwcXN5LVpYZE9oY3Q?oc=5",
@@ -134,8 +148,15 @@
 "t": "Inaugura Samuel García nueva planta de Grupo Volvo en Nuevo León con inversión histórica",
 "s": "PostaMx",
 "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ2x0X1JBOWFnazR2dFJpbjNGaGV5bmI0TlBDREFQX01KSFdieVZrdnRBRFc1d2tuRU9seTJ4aGFiOHBmZGVEMWdOLTlTd1V4MzlRWWNKMlp0alVBbXE1eElfdGtpQWdWYXNzdkNQWGplNXEyT21zWGE5S2dQQXEyanRfQ0ZHX1lOZnRZZmFuaFJUdVNFbDRka0dTVi13ZkE2MWlVRDVzSVFGLXJqeS1yTFd5WmlnNnBmdEZ1czVHNGtxTFJxdy1MeUR5VmxGeXPSAdQBQVVfeXFMTWJXWlgtYlFWRkVtSlFNTklRNzdGcTJSNnBjUWVlY3lHejdadGlSOGVELWFqam96VXVzOXhGMVU1WUxENjFycmZHMXB5ZWxwSm0yVF9kdngtNW1acUR3U2FNNUUxU2VqcFAybS1yV09paEJhUk1PbXlYeHpqc3dGakJRU3luZFJPVVdLbTRScVdpLXRRbkp1UjR5bmFXdE9JX0FUWlR0VWNVSTVhZGpjWE9HMDVfeVhHaWgtaDhqY3ZpTTFQYU9XdXJ4NTZZSkoxVnNMWFI?oc=5",
-"d": "2026-12-03T22:08:17Z",
+"d": "2026-12-03T22:02:00Z",
 "o": 10
+},
+{
+"t": "Ampliación de planta tratadora San Pedro 2 queda sujeta a recursos federales de Conagua en San Juan del Río",
+"s": "Al Diálogo",
+"u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ralVtT3NGZXdMdHpham8zRGZXWlRLdkFJdjNNajNxajExN0pUdUtHS29lQ1poZjhEZEdwUzF3eWw2QWo1R21zbXQzQktBUERJd2ZObkRlUzA0NF9YVW9oM1NXNUFpOFh5ZEh5NW1MVFNhdw?oc=5",
+"d": "2026-12-03T21:33:34Z",
+"o": 3
 },
 {
 "t": "Aseguran toma ilegal de hidrocarburo en parque industrial de Tultitlán",
@@ -166,17 +187,10 @@
 "o": 7
 },
 {
-"t": "Nemak fortalece su presencia en Norteamérica con nueva planta tecnológica en Georgia",
-"s": "Telediario",
-"u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMVZOVmE0Vk5GT3BDYTdKeUx1YWVmYW1ORXZoZGMzVjNjRTV3R0s4cXR0M3FLekF3Y1l5WlkzWUJHOU40a09QcG5VcmRSUVF3WGRZRlE1UTNOLWxaRTh0eEpaVXpOTC13azdGbkFJbmtPcmJjeU9lRThoZDFLenN4TNIBgAFBVV95cUxNd21Qd3J5VVgyV29CR3c3WkRlS0tFYlJLNEg1ZTlTeVIyVUtqb0syaU9yRERBMlVzZHJ3SGhaaXhsb2pzVnZOZlhLdW9Zek5GV0lSMTN0cXhoWTlTWXZpLXBGM1dUMGNEcmxXek1obWdpRVE1UC1LU2JndUxjd01tRw?oc=5",
-"d": "2026-12-03T13:58:00Z",
-"o": 4
-},
-{
 "t": "Abre Nemak nueva planta en Georgia",
 "s": "Reforma",
 "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBJam1qSlN0eElEYkpsZHI0ZGVBN2dwbkRhYUQ3bWRfQm8yVXJmaUdtNjM4MFpOZW1LZHhpVzlSSlNzMVI5Um5fdTBpcl9sQjlMOEtwcmlyUVJSUmctWXZtdTY3QjlUNnJEMEpCVjFTeGRUMjh1a044?oc=5",
-"d": "2026-12-02T22:00:10Z",
+"d": "2026-12-02T21:52:24Z",
 "o": 4
 },
 {
@@ -255,14 +269,6 @@
 "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVmY1UWt0T19jMlpOUlNOZEVpZ011bDdrV0tKdzRSQTFWZ3pLZ09BaXlrcDFtWUF0NkNJbHFOUDRhZ3didlU3VVJ2elg3TTY5dkJLanJCcVNmRW5ELW1lUW9UZ3F4Mm5wbUNjSjMyOElYNDl2Zm9SQ0Q3dUpEWm5jZlpCWlpwNEZvTEEwOUF3Yy1JcjY4SXBIVVduZTBuX0VXdW4zVDlwVUc1VmlfLXc?oc=5",
 "d": "2026-11-21T08:00:00Z",
 "o": 7
-},
-{
-"t": "Nissin Foods inaugura nueva planta en Guanajuato: inversión japonesa amplía producción",
-"s": "Líder Empresarial",
-"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZFhvZ3hmUFJoYzdaNkVuUWZRWmFnYXNWaHdtQTVDM3pFcUQyN1pITUFxZDhrVmRWczQtUDRuOEstQjliR1NFTXc5akdrc3dIZGRKcVhLekYzX3AwR2JjRzFQMUg2dmhReDcydWVvM2U3YUFQV2p6eEotVjVjZkJMWG9sUFBUa1JGQkFFVVdqeG5IQXIyR25fSHJLWVpaUdIBowFBVV95cUxOOHRBMDUtdExhYnRnZXNBRHR6d01hZWZlQV9OQjI5VU9QZTFZVWdycnNBM3hlZEFBaG5XU0sydnJlTFZ5UEdZVGNPR0tyWkRzRWI3RzdBdk41UnV3Y1Uyd0lEb2hqRlBPX1ZsYXlRY1hGMTJpLUpBeGdNaVV2OXd3TmVjSGdKNUczVE9GM0tzdzJoVlJGeDFPbzN4WWdaSW1tMmh3?oc=5",
-"d": "2026-11-20T16:42:48Z",
-"o": 13,
-"c": 1
 },
 {
 "t": "Nissin Foods inaugura nueva planta en México y amplía producción",
@@ -366,13 +372,6 @@
 "s": "88.9 Noticias | Noticias en Vivo | Información Que Sirve",
 "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTFdYYmVsa1hmeVhMcHJhQ2d2QU1VRUlrSWY5TVgzQXZZQ1paR0c4QmxmaVAtNWc5TzctdEVRcU5NZmllMzhMa3RSbl8zS1BiYnd1R1VuYXVZVkItZUhpQXR2SVpaTWZCMElUcUt3dElqSy1QdGl6UjZQaUtGS05MaWNXQnY1WTNvaG1xLVF4cXNXaGdjOWNzNkZIME8zRW5scHJkay1CbXpmZw?oc=5",
 "d": "2026-12-03T07:21:45Z",
-"o": 3
-},
-{
-"t": "Galindo anuncia licitación para obras en la Zona Industrial de SLP",
-"s": "https://www.elexpres.com/",
-"u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5WSlFBTUZaRl9aSEFVWjlYa01vMUlSTV9tNzF5cjlkLW9GLWNlU0NIcThQLXZnN1Rpa2tCWDZDVEFGZ2xXTm1iSlg4X3lsNUFyMjZDRnFhQ2thZWhULXc?oc=5",
-"d": "2026-12-02T21:06:00Z",
 "o": 3
 },
 {
@@ -599,13 +598,6 @@
 "c": 1
 },
 {
-"t": "Proyectan inversión superior a 20 mdp para rehabilitar Ciudad Industrial en 2027",
-"s": "LJA.MX",
-"u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV3BVb2l4UGU0T3A4MHNqM0RqVlBVN1gzT1BxY2NnZ01yOWVSRVdRRks1Rkhza0tkNVdxdGhBSDZFbUFBOHZtaTNITzYteDRrUGt1VnZLTmVST3JPUUxpakdad0d0TkNxVzhfR0w1aEcwQzgyWXMyZFRHSUp2S2ZiREhqajNKUjZfZEVwcVZITERFLWlkbW81LTFPTjcweFJzVnZfTzItSlp0SWpa?oc=5",
-"d": "2026-12-02T05:50:43Z",
-"o": 3
-},
-{
 "t": "Sheinbaum destaca inversión de Vietnam en México: VinFast comprará planta automotriz en Aguascalientes por 370 mdd",
 "s": "Por Esto!",
 "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNMEIxd1poWVQ4OVh1SFRVRW9GRzBDUEotSG9MbFpUVlBnY2NQREdDNUxxRmhuNjR0ZF9EMjJ6bjFPRldaRXdSTkljYVhtUEItSFBKcVU0d2JQODF6MEtyZl84a0R0djhsZXRoZWh3cnJLaWo3eXk2aXY1azlmS2h5SnJTZ0U3NE5QS093Vl9uZFVyTEl4ZVBZc0JWa2I2ZGh6TFh2Z2hQdVg2bWxMdS1lVlpYd21hX0dhSEhVM3dHb3ZIelZNVk9QVmZuREczZmpTZXNWOC1EZ1BLUdIB3wFBVV95cUxORXBrYXVvNFJPNE83UGJ5Vlc0dGNKMXYxQWZTTzNTV3N6UWg5N1FYOFowRXhrSk1TZ1dEZmNHaTBnaF9ZeVpjSjlvTHdFVWtpYUkxa1RmdkFEamFvQTNsdWRhcnZSZm1SRUFkd1AxTWtkYzZiMmd0TXlGa2ozSUxwZ00wNHEzN1RBWVAtdXVNQTdvaE5KT2NrZUR1c01SR0lfbEQ5LXhuVU5nek5NT0VZSFl0SktGdGw4WWJ5aUg5bUhoZzYweXNwNFFTdjRYSzF3ZGE1dnBsRnFKNWl5Wk9n?oc=5",
@@ -708,14 +700,6 @@
 "o": 4
 },
 {
-"t": "Nissin Foods inaugura nueva planta en Guanajuato: inversión japonesa amplía producción",
-"s": "Líder Empresarial",
-"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZFhvZ3hmUFJoYzdaNkVuUWZRWmFnYXNWaHdtQTVDM3pFcUQyN1pITUFxZDhrVmRWczQtUDRuOEstQjliR1NFTXc5akdrc3dIZGRKcVhLekYzX3AwR2JjRzFQMUg2dmhReDcydWVvM2U3YUFQV2p6eEotVjVjZkJMWG9sUFBUa1JGQkFFVVdqeG5IQXIyR25fSHJLWVpaUdIBowFBVV95cUxOOHRBMDUtdExhYnRnZXNBRHR6d01hZWZlQV9OQjI5VU9QZTFZVWdycnNBM3hlZEFBaG5XU0sydnJlTFZ5UEdZVGNPR0tyWkRzRWI3RzdBdk41UnV3Y1Uyd0lEb2hqRlBPX1ZsYXlRY1hGMTJpLUpBeGdNaVV2OXd3TmVjSGdKNUczVE9GM0tzdzJoVlJGeDFPbzN4WWdaSW1tMmh3?oc=5",
-"d": "2026-11-20T16:42:48Z",
-"o": 13,
-"c": 1
-},
-{
 "t": "Nissin Foods inaugura nueva planta en México y amplía producción",
 "s": "MexicoIndustry",
 "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVnBZdnNRQUFIM2M5R214REo5dGxjSGwwUjUtVU85ampjem5ud1lyblZVSVd5TjdjNTJodFlZRVBZcTFmQW45QWNNVGpTTWpfZUJQc1B0MkFzc25WM1hkQ1JBVGRVeW0wSmVBSWN3a0VleWdrOXZmR0VxMVBld3dLcEdCM3VXcFNmam1Hd2k3c3FRZHlpNHVRU005NmdnWkFJ?oc=5",
@@ -753,19 +737,19 @@
 "o": 7
 },
 {
-"t": "Liebherr invierte 183 mdp en Querétaro para fabricar grúas y equipos de automatización",
-"s": "MexicoIndustry",
-"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOM216eThSNXRHQk9UeUxhNEF6SkFiMXp3bmpFZU9iaC1jNEtSeVFXcDdTb1pYU01CckJnVGhnSXU5NGZQd0l6SmlPMkk3Mmt1WDVtN1FzdDRCWDJXallUMkM4a3NaSkREOW5paW9oS2ZRTnREVFJ0blFwZW9xdnNsczRoUmhQcC1CaEdYbmVrNHZKVVkxTGtudmtKalBKOXQ0ZF9CSE1GWG5pTFJUdVdrTnQ2ZzlOUUJXeTBLQVBR?oc=5",
-"d": "2026-11-19T08:00:00Z",
-"o": 4,
-"c": 1
-},
-{
 "t": "SICIT Group inaugura planta de bioestimulantes en Guanajuato",
 "s": "Mexico Business News",
 "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWGxBVWRCcGtlNmhjT1NhZDM4V3lvcUVmeFZMZ0ExMTM2eTZlTG8yVW9aZEl0RmdXektPRHg1bWxZb3ZyVThDQmljSldFcVBMQkRzU1hib1A3TEdUVjlmWmt6RzVXOGNud0M3bHRaTk5hWXFzVEF4R19QYnBhV2s5aGNWWEQzM19XbFRFZHlpc0YwZjlsQjYxNV94U0tJYXExLUlRVDlHcGNna3NDcnc?oc=5",
 "d": "2026-11-19T08:00:00Z",
 "o": 3,
+"c": 1
+},
+{
+"t": "Liebherr invierte 183 mdp en Querétaro para fabricar grúas y equipos de automatización",
+"s": "MexicoIndustry",
+"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOM216eThSNXRHQk9UeUxhNEF6SkFiMXp3bmpFZU9iaC1jNEtSeVFXcDdTb1pYU01CckJnVGhnSXU5NGZQd0l6SmlPMkk3Mmt1WDVtN1FzdDRCWDJXallUMkM4a3NaSkREOW5paW9oS2ZRTnREVFJ0blFwZW9xdnNsczRoUmhQcC1CaEdYbmVrNHZKVVkxTGtudmtKalBKOXQ0ZF9CSE1GWG5pTFJUdVdrTnQ2ZzlOUUJXeTBLQVBR?oc=5",
+"d": "2026-11-19T08:00:00Z",
+"o": 4,
 "c": 1
 },
 {
@@ -801,13 +785,6 @@
 "c": 1
 },
 {
-"t": "Liebherr invertirá 183 mdp en nueva planta industrial en Corregidora",
-"s": "Al Diálogo",
-"u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1qV0dLckZXMlpGY3pWUXpMZXB3Y0RHWVJWeEJmRjFadWNHVDRxNUdHbDRxUnpDb3FQblN5QVNrdkE4UTQwTjByTF8teC1hWUZDbzczY2U4RzVBT3M?oc=5",
-"d": "2026-11-18T08:00:00Z",
-"o": 7
-},
-{
 "t": "Industriales de Querétaro invierten en ciberseguridad para blindarse ante hackeos",
 "s": "El Economista",
 "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGVpdmttTVJtZkN3SUExN0R6OS15eTNfcXczLVZHV0xWN2pzZFJOOWs5X1l4YTRTNXRxdlk0clZQZXNKR0t6Nk9xX0QySFNFbnFSVm1Qa0VuSTdwY3FkRkR2ZW5BNVJtTm5jYnZ2QlN1YWFxcUVkN3duMGQwT3gxbXVWSE54b2Mxd2lVWUVUVEtvckJIV2JJMWI1X1V5dTFBeDFNTUlZd3R5U253eFR5RFlRNDNxa2dXZVRsc05hTFZEeTRD0gHKAUFVX3lxTE9DZEZlc1RnTWszRXlhSDUwQnF3OHg5eWMwd2lzMHBSaDRTVHdIbVFtd1RNOVE2Tm9RamJ3QW9nb2FtU1lsUVV0RzB2Vk82R3JCelhSVmtFeXF1WGxUVGZWQXYxb2NYRFcwTFB1bS1DclZ2SnZXQVNPUTJ4YkJCMWFIQWdwTU5rUWZ5bnhkOUthTVQ0Tk9LNEdZU3NTams4OTFYeE8wa0J5VGVjM19TejNaQmktOVhXaExKUlNEWGxVeWFKaHJQQ1JXSlE?oc=5",
@@ -821,6 +798,29 @@
 "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNYk5Ic0tSMVlzd2dFemdZbWlrMWdhZVZsalJEQWlmYlk4Snk4N1pHRWZOZU9QMEFqZ1ZJMExhWV9ZNjVaeDZ0N05ldW9CSmlHT3o2ZnowdEtfUXJMM2JvT2NXN1NiaGpyS1cxTEtlcEh1UnJXVGZ5VzBSV09mbUxteUhSM08?oc=5",
 "d": "2026-11-18T08:00:00Z",
 "o": 7,
+"c": 1
+},
+{
+"t": "Liebherr invertirá 183 mdp en nueva planta industrial en Corregidora",
+"s": "Al Diálogo",
+"u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1qV0dLckZXMlpGY3pWUXpMZXB3Y0RHWVJWeEJmRjFadWNHVDRxNUdHbDRxUnpDb3FQblN5QVNrdkE4UTQwTjByTF8teC1hWUZDbzczY2U4RzVBT3M?oc=5",
+"d": "2026-11-18T08:00:00Z",
+"o": 7
+},
+{
+"t": "Tres industrias en San Luis Potosí podrían atraer nuevas inversiones desde Irlanda",
+"s": "Líder Empresarial",
+"u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTHowQlRGQ3ZhTTY1UlBNdjNxbVJ4UjdCcksxei1BNkgyb0pVcG4yUFlJWDJranZTaEJ0U1BOV25rNVNEU0tKakRBSXBqQ29KU3B6X1kyV3pYb1c3Nm1mRjhuNnVlN2FmTnAzQktvV1FCT0VYODBXcVlNYmFfVzQ2YmdvanltS002WWJ2aWNjU2d4MlRLUDd1ZU1pTXFPUHRHOHdkdkJwMjlHSlVmaVpEWDZNWjFRYlHSAbwBQVVfeXFMT3JhcUV4NmtoeEw3SWk2TlhUQlJCMzlNeXRBV21kUDdNR1ZiTGM1SlFOejFSOHM5cTdTc3BhV1dsYmVuczRFY09EaFhpWDZjOTh2di1Kc1Z5LWkwQ3ZxdkZ2T19FOTY4S0FRUUJ5aHRpajR4WWhMT01OQjdVVU9tRGlXZjMxLTFET0xsVzRCdUlGaW40NW1XYzVFelltc3JsbVJJT1hBUkVPYlZtTnRmRmsyRnFieGpKbnFQd1k?oc=5",
+"d": "2026-11-17T08:00:00Z",
+"o": 3,
+"c": 1
+},
+{
+"t": "Empresarios de Querétaro ven oportunidad de inversión y apertura comercial con China",
+"s": "Plaza de Armas | Querétaro",
+"u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTldzeHVjOU96VzAwSW5wODlVdk1EVElSWlN1ckFMUWN4cm5kODF5S21hV1lMSDU0NUdIUTY5ZHRaNlRabVQ5clNjVFE4UkRIZVpDMG1ST1VOMFBzTVA4YTh0SmNDT3ZiZXdTZE4xTkdvM3pwMnNwaWp2Y1drc3FCTjFtVWdkNXdtRHhFb2xBN2p5WjU5SnRsODBLc0RlZzJxLUNaM0JjR3NQNElDY3llRGVmbw?oc=5",
+"d": "2026-11-17T08:00:00Z",
+"o": 3,
 "c": 1
 }
 ]
