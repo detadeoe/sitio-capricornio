@@ -235,28 +235,30 @@ function formTrabajo(pre,onOk){
   '<div class="two"><div><label>¿Qué OT será este trabajo?</label><input class="inp" id="tOt" placeholder="No. de OT"></div><div><label>Fecha de entrega comprometida</label><input class="inp" type="date" id="tFe"></div></div>'+
   (pre.cot?'':'<label>Cliente / planta</label><div>'+selCli('tCl')+'</div>')+
   '<label>Descripción</label><textarea class="inp" id="tDe">'+esc(pre.cot?pre.cot.descripcion:'')+'</textarea>'+
-  '<div class="two"><div><label>No. de orden de compra del cliente</label><input class="inp" id="tOc" placeholder="'+(pre.cot?'Requerido':'Opcional')+'"></div><div><label>Archivo de la orden de compra</label><input class="inp" type="file" id="tOf"></div></div>'+
+  '<label>¿Cómo autorizó el cliente?</label><select class="inp" id="tAu"><option value="orden_compra">Orden de compra</option><option value="telefonica">Autorización telefónica</option><option value="correo">Autorización por correo / WhatsApp</option><option value="mostrador">Trabajo de la calle (autorizado en mostrador)</option></select>'+
+  '<div class="two" id="tOcB"><div><label>No. de orden de compra del cliente</label><input class="inp" id="tOc" placeholder="'+(pre.cot?'Requerido':'Opcional')+'"></div><div><label>Archivo de la orden de compra</label><input class="inp" type="file" id="tOf"></div></div>'+
   '<label>¿Está ligada a la OT activa de otro ingeniero?</label><select class="inp" id="tAs"><option value="">No, es un trabajo independiente</option></select>'+
   '<label style="display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--tx)"><input type="checkbox" id="tCo"'+(pre.cot&&pre.cot.compartida?' checked':'')+'> Compartir con los demás ingenieros (solo ver y comentar)</label>'+
   '<div class="acts"><button class="btn ghost" id="tX">Cancelar</button><button class="btn" id="tOk">'+(pre.cot?'Liberar trabajo':'Guardar OT')+'</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('tX').onclick=function(){o.remove()};
  if(q('tCl'))hookCli(q('tCl'));
+ q('tAu').onchange=function(){q('tOcB').style.opacity=this.value==='orden_compra'?1:.5};
  sb.rpc('intra_ots_activas').then(function(r){(r.data||[]).forEach(function(t){var op=document.createElement('option');op.value=t.id;op.textContent='OT '+t.ot+' · '+t.cliente+' · '+t.responsable;q('tAs').appendChild(op)})});
  q('tOk').onclick=async function(){
   var ot=q('tOt').value.trim(),fe=q('tFe').value,de=q('tDe').value.trim(),oc=q('tOc').value.trim(),f=q('tOf').files[0],cl=pre.cot?pre.cot.cliente_id:+q('tCl').value;
   if(!ot)return alert('Escriba el número de OT.');if(!fe)return alert('Ponga la fecha de entrega.');if(!cl)return alert('Seleccione el cliente.');if(!de)return alert('Escriba la descripción.');
-  if(pre.cot&&(!oc||!f))return alert('Para liberar el trabajo adjunte la orden de compra (número y archivo).');
+  var au=q('tAu').value;if(pre.cot&&au==='orden_compra'&&(!oc||!f))return alert('Para liberar el trabajo adjunte la orden de compra (número y archivo).');
   this.disabled=true;var path=null;
   if(f){path='ingenieria/'+A.me().user_id+'/ordenes-compra/OT'+limpio(ot)+'__'+Date.now()+'__'+limpio(f.name);
    var u=await sb.storage.from('intranet').upload(path,f,{contentType:f.type||undefined});if(u.error){this.disabled=false;return err(u.error)}}
-  var r=await sb.from('intra_trabajos').insert({ot:ot,cotizacion_id:pre.cot?pre.cot.id:null,cliente_id:cl,descripcion:de,oc_numero:oc||null,oc_archivo:path,fecha_entrega:fe,ot_asociada:+q('tAs').value||null,compartida:q('tCo').checked}).select().single();
+  var r=await sb.from('intra_trabajos').insert({ot:ot,cotizacion_id:pre.cot?pre.cot.id:null,cliente_id:cl,descripcion:de,oc_numero:oc||null,oc_archivo:path,autorizacion:au,fecha_entrega:fe,ot_asociada:+q('tAs').value||null,compartida:q('tCo').checked}).select().single();
   if(r.error){if(path)await sb.storage.from('intranet').remove([path]);this.disabled=false;return alert(/duplicate/i.test(r.error.message)?'La OT '+ot+' ya existe.':r.error.message)}
   A.log('ot_alta',ot);o.remove();onOk&&onOk(r.data)};
 }
 function aceptar(x){
  formTrabajo({cot:x},async function(t){
   await sb.from('intra_cotizaciones').update({estatus:'aceptada',fecha_respuesta:hoy(),actualizado:new Date().toISOString()}).eq('id',x.id);
-  await nota('cotizacion',x.id,'sistema','Aceptada. Se liberó la OT '+t.ot+' (OC '+(t.oc_numero||'')+').');
+  await nota('cotizacion',x.id,'sistema','Aceptada. Se liberó la OT '+t.ot+(t.oc_numero?' (OC '+t.oc_numero+')':' ('+t.autorizacion+')')+'.');
   A.log('cotizacion_aceptada',x.folio+' → OT '+t.ot);TAB='trab';render(A)});
 }
 
@@ -292,7 +294,7 @@ function verTrab(id,byId){
  var t=TRAB.filter(function(x){return x.id===id})[0];if(!t)return;var own=mio(t);
  var o=modal('<div class="mono">Trabajo</div><h3>OT '+esc(t.ot)+'</h3>'+
   '<div class="kv"><div>Cliente</div><div>'+esc(cliN(t.cliente_id))+'</div><div>Descripción</div><div>'+esc(t.descripcion)+'</div>'+
-  '<div>Orden de compra</div><div>'+esc(t.oc_numero||'—')+'</div><div>Inicio</div><div>'+fd(t.fecha_inicio)+'</div><div>Entrega</div><div>'+fd(t.fecha_entrega)+' · '+semaforo(t)+'</div>'+
+  '<div>Autorización</div><div>'+({orden_compra:'Orden de compra',telefonica:'Telefónica',correo:'Correo / WhatsApp',mostrador:'Trabajo de la calle'}[t.autorizacion]||'—')+(t.oc_numero?' · OC '+esc(t.oc_numero):'')+'</div><div>Inicio</div><div>'+fd(t.fecha_inicio)+'</div><div>Entrega</div><div>'+fd(t.fecha_entrega)+' · '+semaforo(t)+'</div>'+
   (t.ot_asociada?'<div>Ligada a</div><div>OT '+esc(byId[t.ot_asociada]?byId[t.ot_asociada].ot:'#'+t.ot_asociada)+'</div>':'')+
   '<div>Ingeniero</div><div>'+esc(quien(t.owner))+'</div><div>Estatus</div><div>'+(t.estatus==='pausado'?'<span class="st pa">En pausa</span> '+esc(t.motivo_pausa||''):t.estatus==='terminado'?'<span class="st te">Terminado</span>':'<span class="st ac">Activo</span>')+'</div></div>'+
   '<div class="acts" style="justify-content:flex-start">'+(t.oc_archivo?'<button class="btn ghost sm" id="wA">Ver orden de compra</button>':'')+
