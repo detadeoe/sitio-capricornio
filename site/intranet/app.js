@@ -46,7 +46,7 @@ async function route(){
  }
  var r=await sb.rpc('intra_miembro');
  if(r.error||!r.data||!r.data.email){show('vNo');return}
- ME=r.data; start();
+ ME=r.data; await cargarNombres(); start();
 }
 $('fLogin').addEventListener('submit',async function(ev){ev.preventDefault();
  $('eLogin').textContent='';$('bLogin').disabled=true;
@@ -135,7 +135,7 @@ function area(a){
  $('view').innerHTML=
   '<div class="top"><div><div class="mono">Área</div><h2>'+esc(A.n)+'</h2></div></div>'+
   '<p style="color:var(--tx2);margin:-10px 0 24px">'+esc(A.d)+'</p>'+
-  '<div class="sec"><h4>Documentos y fotos</h4><div id="docs"></div></div>'+
+  '<div class="sec"><h4>'+(esDir()?'Documentos por persona':'Mis documentos y fotos')+'</h4><p style="color:var(--tx3);font-size:.85rem;margin:-6px 0 12px">'+(esDir()?'Dirección ve las carpetas de todo el personal del área.':'Solo usted y Dirección pueden ver esta carpeta.')+'</p><div id="docs"></div></div>'+
   '<div class="sec"><h4>Módulos del área</h4><div class="grid">'+
    mods.map(function(m){return'<div class="card soon"><span class="tag gray">Próximamente</span><h3>'+esc(m)+'</h3><p>Este módulo lo iremos armando con el área.</p></div>'}).join('')+
   '</div></div>';
@@ -161,11 +161,14 @@ async function resumen(){
 // ---------- documentos ----------
 var IMG=/\.(jpe?g|png|webp|gif|heic)$/i;
 function fmt(b){if(!b&&b!==0)return'';var u=['B','KB','MB','GB'],i=0;while(b>=1024&&i<3){b/=1024;i++}return b.toFixed(i?1:0)+' '+u[i]}
-function puedeBorrar(){return ME.rol==='jefe'||esDir()}
+function puedeBorrar(){return true}
+var NOMBRES={};
+function raiz(){return esDir()?CUR:CUR+'/'+ME.user_id}
+async function cargarNombres(){var r=await sb.rpc('intra_companeros');(r.data||[]).forEach(function(x){if(x.user_id)NOMBRES[x.user_id]=x.nombre})}
 async function docs(){
- var base=CUR+'/'+(PATH?PATH+'/':'');
+ var base=raiz()+'/'+(PATH?PATH+'/':'');
  var parts=PATH?PATH.split('/'):[];
- var crumbs='<a data-p="">'+esc(areaN(CUR))+'</a>'+parts.map(function(p,i){return' / <a data-p="'+esc(parts.slice(0,i+1).join('/'))+'">'+esc(p)+'</a>'}).join('');
+ var crumbs='<a data-p="">'+esc(areaN(CUR))+'</a>'+parts.map(function(p,i){return' / <a data-p="'+esc(parts.slice(0,i+1).join('/'))+'">'+esc(NOMBRES[p]||p)+'</a>'}).join('');
  $('docs').innerHTML='<div class="docs drop" id="dz"><div class="bar"><div class="crumbs">'+crumbs+'</div>'+
   '<button class="btn ghost sm" id="bNew">+ Carpeta</button><label class="btn sm" style="margin:0">Subir archivos<input type="file" id="fUp" multiple hidden></label></div>'+
   '<div class="prog" id="pg"></div><div id="ls"><div class="empty">Cargando…</div></div></div>';
@@ -183,7 +186,7 @@ async function docs(){
  var imgs=files.filter(function(f){return IMG.test(f.name)}).map(function(f){return base+f.name});
  var thumbs={};
  if(imgs.length){var s=await sb.storage.from(BUCKET).createSignedUrls(imgs,120);(s.data||[]).forEach(function(x){if(x.signedUrl)thumbs[x.path]=x.signedUrl})}
- $('ls').innerHTML=dirs.map(function(d){return'<div class="row"><div class="ic">📁</div><div class="nm" data-dir="'+esc(d.name)+'">'+esc(d.name)+'</div><div class="mt s">Carpeta</div><div class="mt d"></div><div class="ac"></div></div>'}).join('')+
+ $('ls').innerHTML=dirs.map(function(d){return'<div class="row"><div class="ic">📁</div><div class="nm" data-dir="'+esc(d.name)+'">'+esc(NOMBRES[d.name]||d.name)+'</div><div class="mt s">Carpeta</div><div class="mt d"></div><div class="ac"></div></div>'}).join('')+
   files.map(function(f){var p=base+f.name,ext=(f.name.split('.').pop()||'').slice(0,4).toUpperCase();
    return'<div class="row"><div class="ic">'+(thumbs[p]?'<img src="'+thumbs[p]+'" alt="">':esc(ext))+'</div><div class="nm" data-f="'+esc(f.name)+'">'+esc(f.name)+'</div>'+
    '<div class="mt s">'+fmt(f.metadata&&f.metadata.size)+'</div><div class="mt d">'+(f.created_at?new Date(f.created_at).toLocaleDateString('es-MX'):'')+'</div>'+
@@ -200,12 +203,12 @@ function limpio(n){return n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\
 async function nuevaCarpeta(){
  var n=prompt('Nombre de la carpeta (p. ej. "Cotizaciones 2026" o el nombre del cliente):');
  if(!n)return;n=limpio(n);if(!n)return;
- var p=CUR+'/'+(PATH?PATH+'/':'')+n+'/.carpeta';
+ var p=raiz()+'/'+(PATH?PATH+'/':'')+n+'/.carpeta';
  var r=await sb.storage.from(BUCKET).upload(p,new Blob(['']),{upsert:true,contentType:'text/plain'});
  if(r.error)alert(msg(r.error));else{log('carpeta',p.replace('/.carpeta',''));docs()}
 }
 async function subir(fl){
- if(!fl||!fl.length)return;var base=CUR+'/'+(PATH?PATH+'/':''),k=0;
+ if(!fl||!fl.length)return;if(esDir()&&!PATH){alert('Abra primero la carpeta de una persona o cree una carpeta.');return}var base=raiz()+'/'+(PATH?PATH+'/':''),k=0;
  for(var f of fl){
   if(f.size>50*1024*1024){alert('“'+f.name+'” pesa más de 50 MB y no se subió.');continue}
   $('pg').style.width=Math.round(k/fl.length*100)+'%';
