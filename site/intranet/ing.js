@@ -275,18 +275,19 @@ async function trabajos(){
  var r=await sb.from('intra_trabajos').select('*').order('fecha_entrega').limit(2000);
  if(r.error)return $('ibody').innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';
  TRAB=r.data||[];var byId={};TRAB.forEach(function(t){byId[t.id]=t});
- var c={curso:0,atr:0,pau:0,ter:0};TRAB.forEach(function(t){if(t.estatus==='terminado')c.ter++;else{c.curso++;if(t.estatus==='pausado')c.pau++;if(dias(hoy(),t.fecha_entrega)<0)c.atr++}});
- $('ibody').innerHTML='<div class="tool">'+[['curso','En curso',c.curso],['atr','Atrasados',c.atr],['pau','En pausa',c.pau],['ter','Terminados',c.ter]].map(function(f){
+ function falta(t){return !t.cotizacion_id||(t.autorizacion==='orden_compra'&&!t.oc_archivo)}
+ var c={curso:0,atr:0,pau:0,ter:0,doc:0};TRAB.forEach(function(t){if(falta(t))c.doc++;if(t.estatus==='terminado')c.ter++;else{c.curso++;if(t.estatus==='pausado')c.pau++;if(dias(hoy(),t.fecha_entrega)<0)c.atr++}});
+ $('ibody').innerHTML='<div class="tool">'+[['curso','En curso',c.curso],['atr','Atrasados',c.atr],['pau','En pausa',c.pau],['ter','Terminados',c.ter],['doc','Faltan documentos',c.doc]].map(function(f){
    return'<button class="chip'+(TF===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<b>'+f[2]+'</b></button>'}).join('')+
   '<span style="flex:1"></span><button class="btn" id="bOt">+ Nueva OT</button></div>'+
   '<p class="dim" style="margin:-4px 0 12px">Los trabajos se liberan al marcar una cotización como aceptada. Use “Nueva OT” para trabajos sin cotización registrada o para ligar su OT a la de otro ingeniero.</p><div class="tbl" id="tt"></div>';
  [].forEach.call(document.querySelectorAll('.chip[data-f]'),function(b){b.onclick=function(){TF=b.dataset.f;trabajos()}});
  $('bOt').onclick=function(){formTrabajo({},function(){trabajos()})};
- var L=TRAB.filter(function(t){return TF==='ter'?t.estatus==='terminado':t.estatus!=='terminado'&&(TF==='curso'||(TF==='atr'&&dias(hoy(),t.fecha_entrega)<0)||(TF==='pau'&&t.estatus==='pausado'))});
+ var L=TRAB.filter(function(t){if(TF==='doc')return falta(t);return TF==='ter'?t.estatus==='terminado':t.estatus!=='terminado'&&(TF==='curso'||(TF==='atr'&&dias(hoy(),t.fecha_entrega)<0)||(TF==='pau'&&t.estatus==='pausado'))});
  if(!L.length){$('tt').innerHTML='<div class="empty">No hay trabajos en esta vista.</div>';return}
  var verQ=A.esDir()||L.some(function(t){return t.owner!==A.me().user_id});
  $('tt').innerHTML='<table><tr><th>OT</th><th>Cliente</th><th>Descripción</th><th>Entrega</th><th>Situación</th>'+(verQ?'<th>Ingeniero</th>':'')+'</tr>'+L.map(function(t){
-  return'<tr class="ck" data-id="'+t.id+'"><td><b>'+esc(t.ot)+'</b>'+(t.ot_asociada?'<div class="dim">ligada a OT '+esc(byId[t.ot_asociada]?byId[t.ot_asociada].ot:'#'+t.ot_asociada)+'</div>':'')+'</td><td>'+esc(cliN(t.cliente_id))+'</td><td>'+esc(t.descripcion)+'</td><td>'+fd(t.fecha_entrega)+'</td><td>'+
+  return'<tr class="ck" data-id="'+t.id+'"><td><b>'+esc(t.ot)+'</b>'+(t.ot_asociada?'<div class="dim">ligada a OT '+esc(byId[t.ot_asociada]?byId[t.ot_asociada].ot:'#'+t.ot_asociada)+'</div>':'')+'</td><td>'+esc(cliN(t.cliente_id))+'</td><td>'+esc(t.descripcion)+(falta(t)?'<div class="dim" style="color:#FDE047">Falta: '+[!t.cotizacion_id?'cotización':'',(t.autorizacion==='orden_compra'&&!t.oc_archivo)?'orden de compra':''].filter(Boolean).join(' y ')+'</div>':'')+'</td><td>'+fd(t.fecha_entrega)+'</td><td>'+
    (t.estatus==='pausado'?'<span class="st pa">En pausa</span><div class="dim">'+esc(t.motivo_pausa||'')+'</div>':semaforo(t))+'</td>'+(verQ?'<td>'+esc(quien(t.owner))+'</td>':'')+'</tr>'}).join('')+'</table>';
  $('tt').onclick=function(e){var tr=e.target.closest('tr[data-id]');if(tr)verTrab(+tr.dataset.id,byId)};
 }
@@ -298,6 +299,7 @@ function verTrab(id,byId){
   (t.ot_asociada?'<div>Ligada a</div><div>OT '+esc(byId[t.ot_asociada]?byId[t.ot_asociada].ot:'#'+t.ot_asociada)+'</div>':'')+
   '<div>Ingeniero</div><div>'+esc(quien(t.owner))+'</div><div>Estatus</div><div>'+(t.estatus==='pausado'?'<span class="st pa">En pausa</span> '+esc(t.motivo_pausa||''):t.estatus==='terminado'?'<span class="st te">Terminado</span>':'<span class="st ac">Activo</span>')+'</div></div>'+
   '<div class="acts" style="justify-content:flex-start">'+(t.oc_archivo?'<button class="btn ghost sm" id="wA">Ver orden de compra</button>':'')+
+  (own&&!t.cotizacion_id?'<button class="btn sm" id="wAc">+ Adjuntar cotización</button>':'')+(own&&!t.oc_archivo?'<button class="btn sm" id="wAo">+ Adjuntar orden de compra / autorización</button>':'')+
   (own&&t.estatus==='activo'?'<button class="btn ghost sm" id="wP">Pausar</button>':'')+(own&&t.estatus==='pausado'?'<button class="btn sm" id="wR">Reanudar</button>':'')+
   (own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
@@ -306,11 +308,47 @@ function verTrab(id,byId){
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
+ if(q('wAc'))q('wAc').onclick=function(){o.remove();adjCot(t)};
+ if(q('wAo'))q('wAo').onclick=function(){o.remove();adjOc(t)};
  if(q('wP'))q('wP').onclick=function(){var m=prompt('¿Por qué se pausa la OT '+t.ot+'? (obligatorio)');if(!m||!m.trim())return;upd({estatus:'pausado',motivo_pausa:m.trim()},'Pausa: '+m.trim(),'pausa')()};
  if(q('wR'))q('wR').onclick=upd({estatus:'activo',motivo_pausa:null},'Se reanudó el trabajo.','reanuda');
  if(q('wT'))q('wT').onclick=function(){if(confirm('¿Marcar la OT '+t.ot+' como terminada/entregada hoy?'))upd({estatus:'terminado',terminado_en:hoy()},'Trabajo terminado y entregado.')()};
  if(q('wF'))q('wF').onclick=function(){var f=prompt('Nueva fecha de entrega (AAAA-MM-DD):',t.fecha_entrega);if(!f||!/^\d{4}-\d{2}-\d{2}$/.test(f))return;var m=prompt('¿Motivo del cambio de fecha?')||'';upd({fecha_entrega:f},'Fecha de entrega cambiada de '+fd(t.fecha_entrega)+' a '+fd(f)+(m?' — '+m:''))()};
  if(q('wC'))q('wC').onclick=upd({compartida:!t.compartida});
+}
+
+function adjCot(t){
+ var o=modal('<div class="mono">OT '+esc(t.ot)+'</div><h3>Adjuntar cotización</h3>'+
+  '<label>Archivo de la cotización</label><input class="inp" type="file" id="aF" accept="application/pdf,.pdf,.xlsx,.xls,.docx,.doc"><div class="dim" id="aL" style="margin-top:6px"></div>'+
+  '<div class="two"><div><label>No. de cotización</label><input class="inp" id="aFo"></div><div><label>Fecha de la cotización</label><input class="inp" type="date" id="aFe" value="'+(t.fecha_inicio||hoy())+'"></div></div>'+
+  '<div class="two"><div><label>Monto (antes de IVA)</label><input class="inp" id="aMo" inputmode="decimal"></div><div><label>Moneda</label><select class="inp" id="aMn"><option>MXN</option><option>USD</option></select></div></div>'+
+  '<div class="acts"><button class="btn ghost" id="aX">Cancelar</button><button class="btn" id="aOk">Guardar</button></div>');
+ var q=function(i){return o.querySelector('#'+i)};q('aX').onclick=function(){o.remove()};
+ q('aF').onchange=async function(){var f=this.files[0];if(!f||!/pdf$/i.test(f.name))return;q('aL').textContent='Leyendo el PDF…';var g=adivinar(await leerPdf(f));
+  if(g.folio&&!q('aFo').value)q('aFo').value=g.folio;if(g.monto&&!q('aMo').value)q('aMo').value=g.monto;if(g.moneda)q('aMn').value=g.moneda;
+  q('aL').textContent=(g.folio||g.monto)?'Llené lo que pude leer. Revíselo.':'Capture los datos abajo.'};
+ q('aOk').onclick=async function(){var f=q('aF').files[0],fo=q('aFo').value.trim();if(!f)return alert('Adjunte el archivo.');if(!fo)return alert('Escriba el número de cotización.');
+  this.disabled=true;var path='ingenieria/'+t.owner+'/cotizaciones/'+limpio(fo)+'__'+Date.now()+'__'+limpio(f.name);
+  var u=await sb.storage.from('intranet').upload(path,f,{contentType:f.type||undefined});if(u.error){this.disabled=false;return err(u.error)}
+  var mo=parseFloat(String(q('aMo').value).replace(/[^\d.]/g,''));
+  var r=await sb.from('intra_cotizaciones').insert({folio:fo,cliente_id:t.cliente_id,descripcion:t.descripcion,monto:isNaN(mo)?null:mo,moneda:q('aMn').value,fecha:q('aFe').value||hoy(),archivo:path,estatus:'aceptada',fecha_respuesta:t.fecha_inicio,compartida:t.compartida,owner:t.owner}).select().single();
+  if(r.error){await sb.storage.from('intranet').remove([path]);this.disabled=false;return alert(/duplicate/i.test(r.error.message)?'Ya existe una cotización con el folio '+fo+'.':r.error.message)}
+  await sb.from('intra_trabajos').update({cotizacion_id:r.data.id}).eq('id',t.id);
+  await nota('trabajo',t.id,'sistema','Se adjuntó la cotización '+fo+'.');A.log('cotizacion_adjunta','OT '+t.ot+' ← '+fo);o.remove();trabajos()};
+}
+function adjOc(t){
+ var o=modal('<div class="mono">OT '+esc(t.ot)+'</div><h3>Orden de compra / autorización</h3>'+
+  '<label>¿Cómo autorizó el cliente?</label><select class="inp" id="bAu"><option value="orden_compra">Orden de compra</option><option value="telefonica">Autorización telefónica</option><option value="correo">Autorización por correo / WhatsApp</option><option value="mostrador">Trabajo de la calle (autorizado en mostrador)</option></select>'+
+  '<div class="two"><div><label>No. de orden de compra</label><input class="inp" id="bOc" value="'+esc(t.oc_numero||'')+'"></div><div><label>Archivo (OC, correo o captura)</label><input class="inp" type="file" id="bF"></div></div>'+
+  '<div class="acts"><button class="btn ghost" id="bX">Cancelar</button><button class="btn" id="bOk">Guardar</button></div>');
+ var q=function(i){return o.querySelector('#'+i)};q('bX').onclick=function(){o.remove()};q('bAu').value=t.autorizacion||'orden_compra';
+ q('bOk').onclick=async function(){var au=q('bAu').value,oc=q('bOc').value.trim(),f=q('bF').files[0];
+  if(au==='orden_compra'&&(!oc||!f))return alert('Escriba el número y adjunte el archivo de la orden de compra.');
+  this.disabled=true;var path=null;
+  if(f){path='ingenieria/'+t.owner+'/ordenes-compra/OT'+limpio(t.ot)+'__'+Date.now()+'__'+limpio(f.name);var u=await sb.storage.from('intranet').upload(path,f,{contentType:f.type||undefined});if(u.error){this.disabled=false;return err(u.error)}}
+  var ch={autorizacion:au,oc_numero:oc||null};if(path)ch.oc_archivo=path;
+  var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error){this.disabled=false;return err(r.error)}
+  await nota('trabajo',t.id,'sistema','Se registró la autorización del cliente'+(oc?' (OC '+oc+')':'')+'.');A.log('oc_adjunta','OT '+t.ot);o.remove();trabajos()};
 }
 
 // ---------- clientes ----------
