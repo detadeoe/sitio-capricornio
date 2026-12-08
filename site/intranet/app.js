@@ -130,6 +130,7 @@ function open(a){
  area(a);
 }
 function area(a){
+ if(a==='ingenieria'&&window.INGE){return INGE.render({sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs})}
  var A=AREAS.filter(function(x){return x.id===a})[0];
  var mods=MODULOS[a].filter(function(m){return m!=='Documentos'});
  $('view').innerHTML=
