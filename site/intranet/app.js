@@ -69,7 +69,13 @@ async function enroll(){
  var r=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Capricornio '+Date.now(),issuer:'Capricornio'});
  if(r.error){$('eEnroll').textContent=msg(r.error);return}
  enrollId=r.data.id;
- $('qr').innerHTML='<img alt="Código QR" src="'+r.data.totp.qr_code+'">';
+ var q=r.data.totp.qr_code||'',k=q.indexOf('<svg');
+ var svg=k>=0?q.slice(k):'';
+ if(!svg&&q.indexOf(';base64,')>0){try{svg=atob(q.split(';base64,')[1])}catch(e){}}
+ if(!svg){try{svg=decodeURIComponent(q.replace(/^data:image\/svg\+xml[^,]*,/,''))}catch(e){}}
+ var img=document.createElement('img');img.alt='Código QR';
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ $('qr').innerHTML='';$('qr').appendChild(img);
  $('secret').textContent='Clave manual: '+r.data.totp.secret;
  $('cEn').value='';$('cEn').focus();
 }
