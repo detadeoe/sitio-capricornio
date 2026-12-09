@@ -144,10 +144,13 @@ function area(a){
 }
 // ---------- resumen de Dirección ----------
 async function resumen(){
- $('view').innerHTML='<div class="top"><div><div class="mono">Dirección</div><h2>Resumen <em>general</em></h2></div></div><div class="grid" id="rs"></div>'+
+ $('view').innerHTML='<div class="top"><div><div class="mono">Dirección</div><h2>Resumen <em>general</em></h2></div></div>'+
+  '<div class="sec"><h4>Ingeniería</h4><div id="rIng"></div></div>'+
+  '<div class="sec"><h4>Áreas</h4><div class="grid" id="rs"></div></div>'+
   '<div class="sec"><h4>Personal con acceso</h4><div class="card" style="padding:0;overflow:auto"><table id="tm"></table></div></div>'+
   '<div class="sec"><h4>Últimos accesos y movimientos</h4><div class="card" style="padding:0;overflow:auto"><table id="tb"></table></div></div>';
- var m=await sb.from('intra_miembros').select('nombre,email,departamento,rol,activo').order('departamento');
+ if(window.INGE&&INGE.mini)INGE.mini({sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs},$('rIng'));
+  var m=await sb.from('intra_miembros').select('nombre,email,departamento,rol,activo').order('departamento');
  var mem=m.data||[];
  $('rs').innerHTML=AREAS.map(function(a){
    var n=mem.filter(function(x){return x.departamento===a.id&&x.activo}).length;
