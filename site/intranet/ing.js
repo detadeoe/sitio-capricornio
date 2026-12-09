@@ -28,6 +28,21 @@ var css=document.createElement('style');css.textContent=
 '.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}'+
 '.reco{margin-top:12px;border:1px solid rgba(255,121,0,.35);background:rgba(255,121,0,.07);border-radius:12px;padding:12px 14px;font-size:.86rem;line-height:1.5;color:var(--tx2)}'+
 '.reco b{color:var(--tx)}'+
+'main,#view{min-width:0}'+
+'.hall{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px}.hall ul{margin:0;padding-left:18px;line-height:1.65;color:var(--tx2);font-size:.88rem}.hall b{color:var(--tx)}'+
+'#pres{position:fixed;inset:0;z-index:80;background:#E9EBEF;overflow:auto;--bg:#fff;--card:#fff;--card2:#F3F4F6;--line:#E5E7EB;--line2:#D1D5DB;--tx:#111827;--tx2:#374151;--tx3:#6B7280;color:#111827;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+'#pres .pbar{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:10px 18px;background:#111827;color:#fff;z-index:2}#pres .pbar .btn.ghost{color:#fff;border-color:#4B5563}'+
+'#pres .pdeck{padding:24px;display:flex;flex-direction:column;align-items:center;gap:24px}'+
+'#pres .slide{width:min(1200px,100%);aspect-ratio:16/9;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.15);position:relative;display:flex;flex-direction:column;padding:30px 40px 36px;overflow:hidden}'+
+'#pres .sh{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:3px solid #FF7900;padding-bottom:8px;margin-bottom:16px}'+
+'#pres .sh span{font-family:Archivo,sans-serif;font-weight:900;font-stretch:80%;text-transform:uppercase;font-size:1.6rem;color:#111827;white-space:nowrap}#pres .sh small{color:#6B7280;font-size:.78rem;text-align:right}'+
+'#pres .sb{flex:1;min-height:0}#pres .sf{position:absolute;left:40px;right:40px;bottom:12px;font-size:.66rem;color:#9CA3AF;text-align:right}'+
+'#pres .portada{justify-content:center;background:linear-gradient(135deg,#fff 55%,#FFF1E3)}#pres .portada h1{font-family:Archivo,sans-serif;font-weight:900;font-stretch:80%;text-transform:uppercase;font-size:3.2rem;line-height:1;margin:10px 0 14px;color:#111827}#pres .portada p{font-size:1.15rem;color:#374151;margin:4px 0}#pres .portada .mono{color:#FF7900}'+
+'#pres .two2{display:grid;grid-template-columns:1fr 1fr;gap:16px}#pres .kpis{margin-bottom:14px}#pres .kpi h3{font-size:1.5rem}#pres .tbl{background:#fff}#pres .tbl table{font-size:.8rem}#pres .hall ul{font-size:.92rem}'+
+'@media print{@page{size:landscape;margin:0}body.con-pres>*:not(#pres){display:none!important}#pres{position:static;background:#fff;overflow:visible}#pres .pbar{display:none}#pres .pdeck{padding:0;gap:0;display:block}#pres .slide{width:100%;height:100vh;aspect-ratio:auto;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}}'+
+'.pend{background:var(--card);border:1px solid rgba(255,121,0,.35);border-radius:14px;padding:4px 14px 10px;margin-bottom:14px}.pend summary{cursor:pointer;padding:8px 0;font-weight:700;color:var(--orl);font-size:.86rem}'+
+'.pend .pi{padding:6px 0;border-top:1px solid var(--line);font-size:.84rem}.pend .pi b{color:var(--tx);font-weight:600}.pend .pi div{margin-top:4px;display:flex;flex-wrap:wrap;gap:6px}'+
+'.pend a{cursor:pointer;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);color:var(--tx2);font-size:.78rem}.pend a:hover{border-color:var(--or);color:var(--tx)}'+
 '.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-6px 0 18px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}'+
 '.fbar label{font-size:.72rem;color:var(--tx3);font-weight:700;letter-spacing:.06em;text-transform:uppercase}'+
 '.fbar select.inp{padding:7px 10px}'+
@@ -154,7 +169,7 @@ async function buscar(v){
 }
 // ---------- gráficas (SVG propio, sin librerías externas) ----------
 function chartV(cols,opt){ // cols:[{lab,full,segs:[{v,c,n}]}]
- opt=opt||{};var W=560,H=210,pl=46,pb=22,pt=16,n=cols.length||1;
+ opt=opt||{};var W=560,H=opt.H||210,pl=46,pb=22,pt=16,n=cols.length||1;
  var tots=cols.map(function(c){return c.segs.reduce(function(s,x){return s+(x.v||0)},0)});
  var max=Math.max.apply(null,tots.concat([0]));
  if(!max)return'<div class="dim" style="padding:34px 0;text-align:center">Sin datos para este periodo.</div>';
@@ -179,6 +194,27 @@ function chartH(rows,fmt,color){ // rows:[{l,v,c}]
 }
 function filaMes(k,ncol,extra){return'<tr class="mes"><td colspan="'+ncol+'">'+mesN(k)+'<span>'+extra+'</span></td></tr>'}
 
+// ---------- pendientes automáticos ----------
+async function pendientes(el){
+ if(!el)return;
+ var a=await Promise.all([todo(function(){return sb.from('intra_cotizaciones').select('id,folio,cliente_id,monto,moneda,fecha,estatus,owner,actualizado').in('estatus',['abierta','aceptada']).order('id')}),
+  todo(function(){return sb.from('intra_trabajos').select('id,ot,cliente_id,cotizacion_id,fecha_entrega,estatus,autorizacion,oc_archivo,owner,origen').neq('estatus','terminado').order('id')})]);
+ var C=(a[0].data||[]).filter(deIng),T=(a[1].data||[]).filter(deIng),conOt={};T.forEach(function(t){if(t.cotizacion_id)conOt[t.cotizacion_id]=1});
+ var hoyS=hoy(),it=[];
+ var seg=C.filter(function(x){return x.estatus==='abierta'&&dias(x.fecha)>=7}).sort(function(a,b){return(+b.monto||0)-(+a.monto||0)});
+ var vence=T.filter(function(t){var d=dias(hoyS,t.fecha_entrega);return d>=0&&d<=3});
+ var atr=T.filter(function(t){return t.fecha_entrega<hoyS});
+ var sinOt=C.filter(function(x){return x.estatus==='aceptada'&&!conOt[x.id]&&dias(x.actualizado||x.fecha)<=90});
+ var doc=T.filter(function(t){return!t.cotizacion_id||(t.autorizacion==='orden_compra'&&!t.oc_archivo)});
+ function lst(L,f){return L.slice(0,6).map(f).join('')+(L.length>6?'<span class="dim"> y '+(L.length-6)+' más</span>':'')}
+ if(seg.length)it.push(['Dar seguimiento: cotizaciones sin respuesta hace 7 días o más',lst(seg,function(x){return'<a data-cot="'+x.id+'">'+esc(x.folio)+' · '+esc(cliN(x.cliente_id))+' · '+dias(x.fecha)+' d</a>'})]);
+ if(vence.length)it.push(['Se entregan en los próximos 3 días',lst(vence,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+' · '+fd(t.fecha_entrega)+'</a>'})]);
+ if(atr.length)it.push(['Atrasados: registre por qué y la nueva fecha',lst(atr,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+' · '+dias(t.fecha_entrega)+' d</a>'})]);
+ if(sinOt.length)it.push(['Aceptadas sin OT liberada',lst(sinOt,function(x){return'<a data-cot="'+x.id+'">'+esc(x.folio)+'</a>'})]);
+ if(doc.length)it.push(['Trabajos sin cotización u orden de compra adjunta',lst(doc,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+'</a>'})]);
+ el.innerHTML=it.length?'<details class="pend" open><summary>Pendientes de hoy · el sistema detectó '+it.length+' tipo'+(it.length>1?'s':'')+' de pendiente</summary>'+it.map(function(x){return'<div class="pi"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>'}).join('')+'</details>':'';
+ el.onclick=function(e){var t=e.target.closest('[data-cot],[data-trab]');if(t)abrir(t.dataset.cot?'cot':'trab',+(t.dataset.cot||t.dataset.trab))};
+}
 // ---------- cotizaciones ----------
 async function cotizaciones(){
  var r=await todo(function(){return sb.from('intra_cotizaciones').select('*').order('fecha',{ascending:false}).order('id',{ascending:false})});
@@ -186,13 +222,13 @@ async function cotizaciones(){
  MIS=(r.data||[]).filter(function(x){return enAnio(x.fecha)&&deIng(x)});
  var n={abierta:0,aceptada:0,rechazada:0};MIS.forEach(function(x){n[x.estatus]++});
  $('ibody').innerHTML='<div class="tool">'+
-  [['abierta','Abiertas'],['aceptada','Aceptadas'],['rechazada','Rechazadas'],['todas','Todas']].map(function(f){
-   return'<button class="chip'+(FILT===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<b>'+(f[0]==='todas'?MIS.length:n[f[0]])+'</b></button>'}).join('')+
+  [['abierta','Activas · sin respuesta'],['aceptada','Aceptadas'],['rechazada','Rechazadas'],['todas','Todas']].map(function(f){
+   return'<button class="chip'+(FILT===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+(A.esDir()?'<b>'+(f[0]==='todas'?MIS.length:n[f[0]])+'</b>':'')+'</button>'}).join('')+
   '<input class="inp" id="qq" placeholder="Buscar folio, cliente o descripción" style="flex:1;min-width:200px" value="'+esc(Q)+'">'+
-  '<button class="btn" id="bSube">+ Subir cotización</button></div><div class="tbl" id="ct"></div>';
+  '<button class="btn" id="bSube">+ Subir cotización</button></div><div id="pend"></div><div class="tbl" id="ct"></div>';
  [].forEach.call(document.querySelectorAll('.chip[data-f]'),function(c){c.onclick=function(){FILT=c.dataset.f;cotizaciones()}});
  $('qq').oninput=function(){Q=this.value;pinta()};
- $('bSube').onclick=subir;
+ $('bSube').onclick=function(){subir()};pendientes($('pend'));
  pinta();
  function pinta(){
   var q=Q.toLowerCase();
@@ -201,13 +237,14 @@ async function cotizaciones(){
   if(!L.length){$('ct').innerHTML='<div class="empty">'+(MIS.length?'No hay cotizaciones con ese filtro.':'No hay cotizaciones en '+(ANIO==='todos'?'el periodo':ANIO)+'. Cambie el año arriba o use “Subir cotización”.')+'</div>';return}
   var nc=verQ?7:6,mk='',grp={};L.forEach(function(x){var k=mesKey(x.fecha);var g=grp[k]=grp[k]||{n:0,m:0};g.n++;g.m+=+x.monto||0});
   $('ct').innerHTML='<table><tr><th>Folio</th><th>Cliente</th><th>Descripción</th><th class="num">Monto</th><th>Fecha</th><th>'+(FILT==='abierta'?'Días sin respuesta':'Estatus')+'</th>'+(verQ?'<th>Ingeniero</th>':'')+'</tr>'+
-   L.map(function(x){var k=mesKey(x.fecha),hd='';if(k!==mk){mk=k;hd=filaMes(k,nc,grp[k].n+' cotizaci'+(grp[k].n===1?'ón':'ones')+' · '+mx(grp[k].m))}
+   L.map(function(x){var k=mesKey(x.fecha),hd='';if(k!==mk){mk=k;hd=filaMes(k,nc,A.esDir()?grp[k].n+' cotizaci'+(grp[k].n===1?'ón':'ones')+' · '+mx(grp[k].m):'')}
     var est=FILT==='abierta'?(function(d){return'<span class="sem '+(d>30?'r':d>15?'a':'v')+'"><i></i>'+d+' día'+(d===1?'':'s')+'</span>'})(dias(x.fecha)):
      '<span class="st '+(x.estatus==='abierta'?'ab':x.estatus==='aceptada'?'ac':'re')+'">'+x.estatus+'</span>'+(x.motivo_rechazo?'<div class="dim">'+esc(x.motivo_rechazo)+'</div>':'');
     return hd+'<tr class="ck" data-id="'+x.id+'"><td><b>'+esc(x.folio)+'</b>'+(x.compartida?' <span class="dim">· compartida</span>':'')+'</td><td>'+esc(cliN(x.cliente_id))+'</td><td>'+esc(x.descripcion)+'</td><td class="num">'+mx(x.monto,x.moneda)+'</td><td>'+fd(x.fecha)+'</td><td>'+est+'</td>'+(verQ?'<td>'+esc(quien(x.owner))+'</td>':'')+'</tr>'}).join('')+'</table>';
   $('ct').onclick=function(e){var tr=e.target.closest('tr[data-id]');if(tr)verCot(+tr.dataset.id)};
  }
 }
+// ---------- lectura automática de cotizaciones (Excel de la plantilla o PDF) ----------
 async function leerPdf(file){
  try{
   if(!window.pdfjsLib)return'';
@@ -217,69 +254,210 @@ async function leerPdf(file){
   return t;
  }catch(e){return''}
 }
-function adivinar(t){
- var o={};if(!t)return o;var T=t.replace(/\s+/g,' ');
- var m=T.match(/(?:oleo\s*)?cot(?:izaci[oó]n)?\.?\s*(?:no\.?|n[uú]m(?:ero)?\.?|#|:)?\s*([A-Z]{0,4}[-\s]?\d{3,6})/i);if(m)o.folio=m[1].replace(/\s/g,'');
- var tot=T.match(/total[^0-9$]{0,25}\$?\s*([\d,]+\.\d{2})/gi);if(tot){var v=tot[tot.length-1].match(/([\d,]+\.\d{2})/);if(v)o.monto=v[1].replace(/,/g,'')}
+function adivinarPdf(t){
+ var o={partidas:[],materiales:[]};if(!t)return o;var T=t.replace(/\s+/g,' ');
+ var m=T.match(/cotizaci[oó]n\s*n[°ºo]?\.?\s*:?\s*([A-Z]{0,4}[-\s]?\d{3,6})/i)||T.match(/\bcot\.?\s*[-#:]?\s*(\d{3,6})/i);if(m)o.folio=m[1].replace(/\s/g,'');
+ var st=T.match(/subtotal[^0-9$]{0,15}\$?\s*([\d,]+(?:\.\d{1,2})?)/i);if(st)o.subtotal=parseFloat(st[1].replace(/,/g,''));
+ var tot=T.match(/total:?[^0-9$]{0,15}\$?\s*([\d,]+(?:\.\d{1,2})?)/gi);if(tot){var v=tot[tot.length-1].match(/([\d,]+(?:\.\d{1,2})?)\s*$/);if(v)o.total=parseFloat(v[1].replace(/,/g,''))}
+ var en=T.match(/tiempo de entrega:?\s*([^.]{3,80})/i);if(en)o.entrega=en[1].trim();
+ var pg=T.match(/condiciones de pago:?\s*([^.]{2,60})/i);if(pg)o.pago=pg[1].trim();
  if(/\bUSD\b|d[oó]lares/i.test(T))o.moneda='USD';
- var lt=T.toLowerCase(),best=null,bs=0;
- CLIS.forEach(function(c){var s=0;if(lt.indexOf(c.empresa.toLowerCase())>=0)s+=2;if(c.planta&&lt.indexOf(c.planta.toLowerCase())>=0)s+=2;if(s>bs){bs=s;best=c}});
- if(best&&bs>=2)o.cliente=best.id;
+ o.textoCliente=T.slice(0,600);
  return o;
 }
-function subir(){
- var o=modal('<div class="mono">Cotizaciones</div><h3>Subir cotización</h3>'+
-  '<label>Archivo de la cotización (PDF)</label><input class="inp" type="file" id="sF" accept="application/pdf,.pdf,.xlsx,.xls,.docx,.doc">'+
-  '<div class="dim" id="sLee" style="margin-top:6px"></div>'+
-  '<div class="two"><div><label>No. de cotización</label><input class="inp" id="sFo" placeholder="Folio"></div><div><label>Fecha</label><input class="inp" type="date" id="sFe" value="'+hoy()+'"></div></div>'+
-  '<label>Cliente / planta</label><div>'+selCli('sCl')+'</div>'+
-  '<label>Descripción del trabajo</label><textarea class="inp" id="sDe" placeholder="Ej. Reparación de cilindro hidráulico de plato giratorio"></textarea>'+
-  '<div class="two"><div><label>Monto (antes de IVA)</label><input class="inp" id="sMo" inputmode="decimal" placeholder="0.00"></div><div><label>Moneda</label><select class="inp" id="sMn"><option>MXN</option><option>USD</option></select></div></div>'+
-  '<div class="reco" id="sRe">Escriba la descripción y le muestro cómo se han cotizado trabajos parecidos.</div>'+
-  '<label style="display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--tx)"><input type="checkbox" id="sCo"> Compartir con los demás ingenieros (solo podrán verla y comentar)</label>'+
-  '<div class="acts"><button class="btn ghost" id="sX">Cancelar</button><button class="btn" id="sOk">Guardar cotización</button></div>');
+function sv(v){return v==null?'':(v instanceof Date?v.toISOString().slice(0,10):String(v).trim())}
+function nv(v){if(typeof v==='number')return v;var m=String(v==null?'':v).replace(/[$,\s]/g,'').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null}
+async function leerExcel(file){
+ if(!window.XLSX)return null;
+ var wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true})}catch(e){return null}
+ var hoja=function(p){var n=wb.SheetNames.filter(function(x){return x.trim().toUpperCase().indexOf(p)===0})[0];return n?XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null,blankrows:true}):null};
+ var c=hoja('COTIZ');if(!c)return null;
+ var o={partidas:[],materiales:[]},modo=0;
+ c.slice(0,120).forEach(function(row){var t=row.slice(0,8).map(sv),up=t.map(function(x){return x.toUpperCase()});
+  if(up[0]==='ÍTEM:'||up[0]==='ITEM:'){modo=1;return}
+  up.forEach(function(x,j){
+   if(/^COTIZACI[ÓO]N N/.test(x))o.folio=sv(row[j+1]).replace(/\.0$/,'');
+   if(x==='OLEO-COT')o.cliente=t[0]||t.slice(0,j).filter(Boolean)[0]||'';
+   if(x==='SUBTOTAL'){o.subtotal=nv(row[j+1]);modo=2}
+   if(/^IVA/.test(x))o.iva=nv(row[j+1]);
+   if(/^TOTAL/.test(x))o.total=nv(row[j+1]);
+   if(x.indexOf('IRAPUATO, GTO')>=0&&row[j+1]){var f=row[j+1];o.fecha=f instanceof Date?new Date(f.getTime()-f.getTimezoneOffset()*6e4).toISOString().slice(0,10):sv(f).slice(0,10)}
+   if(/^TIEMPO DE ENTREGA/.test(x))o.entrega=t.slice(j+1).filter(Boolean)[0]||'';
+   if(/^CONDICIONES DE PAGO/.test(x))o.pago=t.slice(j+1).filter(Boolean)[0]||'';
+   if(/^ING\./.test(x)&&x.length>8)o.elaboro=t[j];
+   if(x.indexOf('MONEDA NACIONAL')>=0)o.moneda='MXN';
+   if(/D[OÓ]LAR|\bUSD\b/.test(x))o.moneda='USD';
+  });
+  if(modo===1&&t[2]&&t[2]!=='0')o.partidas.push({cant:nv(row[1]),desc:t[2],imp:nv(row[4])});
+ });
+ var p=hoja('PEDIDO'),on=0;
+ if(p)p.slice(0,40).some(function(row){var t=row.slice(0,8).map(sv);
+  if(t[1]==='PART.'){on=1;return false}
+  if(on){if(/^OBSERV/i.test(t[1]))return true;
+   if(t[5]&&t[5]!=='0'&&!/^mano de obra/i.test(t[5]))o.materiales.push({cant:nv(t[2]),unidad:t[3]||null,stock:t[4]||null,desc:t[5],precio:nv(row[6])})}
+  return false});
+ var ot=hoja('O.T'),hdr=0,vistos={};
+ if(ot)ot.slice(0,40).forEach(function(row){var t=row.slice(0,14).map(sv);
+  t.forEach(function(x,j){if(x==='AUTORIZACION'&&t[j+1])o.autorizacion=t[j+1]});
+  if(t[1]==='PIEZA'){hdr=1;return}
+  if(hdr&&!o.materiales.length&&t[3]&&t[3]!=='0'&&!/^mano de obra/i.test(t[3])&&!vistos[t[3].toLowerCase()]){vistos[t[3].toLowerCase()]=1;o._matOT=(o._matOT||[]).concat([{cant:null,unidad:null,stock:null,desc:t[3],precio:null}])}});
+ if(!o.materiales.length&&o._matOT)o.materiales=o._matOT;
+ var p0=o.partidas[0];
+ o.descripcion=p0?p0.desc.replace(/,?\s*consistente en:?\s*$/i,'').trim():'';
+ return o;
+}
+function plazoDe(txt){
+ var t=(txt||'').toLowerCase();if(!t)return null;
+ if(/mismo d[ií]a|inmediat/.test(t))return{d:0,txt:'el mismo día'};
+ var m=t.match(/(\d+)\s*(?:-|–|a|al|ó|o|y)?\s*(\d+)?\s*(semana|d[ií]a|mes)/);if(!m)return null;
+ var n=Math.max(+m[1],+(m[2]||0)),u=m[3],hab=/h[aá]bil/.test(t);
+ if(u.indexOf('sem')===0)return{d:n*7,txt:n+' semana'+(n>1?'s':'')+' ('+n*7+' días)'};
+ if(u.indexOf('mes')===0)return{d:n*30,txt:n+' mes'+(n>1?'es':'')};
+ return{d:n,h:hab,txt:n+' día'+(n>1?'s':'')+(hab?' hábiles':'')};
+}
+function sumaDias(base,p){var d=new Date((base||hoy())+'T12:00:00');if(p.h){var k=p.d;while(k>0){d.setDate(d.getDate()+1);var w=d.getDay();if(w&&w<6)k--}}else d.setDate(d.getDate()+p.d);return d.toISOString().slice(0,10)}
+function fdl(d){if(!d)return'—';return new Date(d+'T12:00:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function normTxt(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\b(S\.?\s*A\.?|DE C\.?\s*V\.?|S\.?\s*DE\s*R\.?\s*L\.?)\b/g,'').replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function clienteDe(txt){
+ var n=normTxt(txt);if(!n)return null;var best=null,bs=0;
+ CLIS.forEach(function(c){var e=normTxt(c.empresa),s=0;
+  if(e===n)s=10;else if(n.indexOf(e)>=0&&e.length>=4)s=6+e.length/100;else if(e.indexOf(n)>=0&&n.length>=4)s=5;
+  if(s&&c.planta&&n.indexOf(normTxt(c.planta))>=0)s+=3;else if(s&&!c.planta)s+=.5;
+  if(s>bs){bs=s;best=c}});
+ return best?best.id:null;
+}
+function sigRev(r){if(!r||r==='A')return'B';return String.fromCharCode(Math.min(90,r.toUpperCase().charCodeAt(0)+1))}
+function etiquetaPrecio(v,m){
+ if(!m||!m.veces||v==null)return'<span class="dim">Sin historial</span>';
+ var med=+m.mediana,p25=+m.p25,p75=+m.p75,d=med?Math.round((v/med-1)*100):0;
+ var tip='Se ha cobrado '+m.veces+' vez'+(m.veces>1?'es':'')+'. Rango típico '+mx(p25)+' – '+mx(p75)+', mediana '+mx(med)+', último '+mx(m.ultimo)+(m.ultimo_fecha?' ('+fd(m.ultimo_fecha)+')':'');
+ if(v>p75*1.15)return'<span class="st re" title="'+esc(tip)+'">Alto +'+d+'%</span>';
+ if(v<p25*0.85)return'<span class="st pa" title="'+esc(tip)+'">Bajo '+d+'%</span>';
+ return'<span class="st ac" title="'+esc(tip)+'">En rango</span>';
+}
+// Análisis completo de una cotización: fechas, sumas, precios por partida, materiales y cotizaciones parecidas
+async function analizar(d,box,excluir){
+ var h=[],av=[];
+ var pz=plazoDe(d.entrega);
+ if(pz){d.plazo=pz.d;d.fechaLimite=sumaDias(hoy(),pz);
+  h.push('<div><b>Entrega prometida:</b> '+esc(d.entrega)+' → '+pz.txt+'. Si el cliente autoriza hoy, la <b>fecha límite</b> sería el <b>'+fdl(d.fechaLimite)+'</b>. Se recalcula al liberar el trabajo.</div>')}
+ else if(d.entrega)av.push('No entendí el tiempo de entrega “'+esc(d.entrega)+'”. Escríbalo como “3-4 semanas” o “10 días hábiles” para calcular la fecha límite.');
+ else av.push('La cotización no indica tiempo de entrega.');
+ var sub=d.partidas.slice(1).reduce(function(s,p){return s+(p.imp||0)},0);
+ if(d.subtotal&&d.partidas.length>1&&sub&&Math.abs(sub-d.subtotal)>1&&Math.abs((d.partidas[0].imp||0)-d.subtotal)>1)av.push('Las partidas suman '+mx(sub)+' pero el subtotal dice '+mx(d.subtotal)+'.');
+ if(d.subtotal&&d.total&&Math.abs(d.subtotal*1.16-d.total)>2)av.push('El total con IVA ('+mx(d.total)+') no corresponde al subtotal + 16% ('+mx(d.subtotal*1.16)+').');
+ if(d.fecha&&dias(d.fecha)>30)av.push('La fecha de la cotización ('+fd(d.fecha)+') tiene más de 30 días.');
+ if(d.fecha&&d.fecha>hoy())av.push('La fecha de la cotización está en el futuro ('+fd(d.fecha)+').');
+ d.partidas.forEach(function(p){if(p.imp===0&&p.desc)av.push('“'+esc(p.desc.slice(0,60))+'” está en $0. ¿Va incluido o falta precio?')});
+ box.innerHTML='<div class="reco">Analizando precios y cotizaciones parecidas…</div>';
+ var tx=d.partidas.map(function(p){return p.desc}),mt=d.materiales.map(function(m){return m.desc});
+ var r=await Promise.all([tx.length?sb.rpc('intra_memoria_partidas',{textos:tx}):{data:[]},mt.length?sb.rpc('intra_memoria_materiales',{textos:mt}):{data:[]},
+  sb.rpc('intra_cot_parecidas',{texto:(d.descripcion||'')+' '+tx.slice(1,5).join(' '),cli:d.cliente||null,excluir:excluir||null})]);
+ var MP={},MM={};(r[0].data||[]).forEach(function(x){MP[x.idx]=x});(r[1].data||[]).forEach(function(x){MM[x.idx]=x});
+ var altos=0,bajos=0;
+ var tp=d.partidas.length?'<div class="mono" style="margin:14px 0 6px">Precios por partida vs. historial</div><div class="tbl"><table><tr><th>Concepto</th><th class="num">Precio</th><th class="num">Normalmente</th><th>Evaluación</th></tr>'+
+  d.partidas.map(function(p,i){var m=MP[i+1],e=(i===0&&d.subtotal&&Math.abs((p.imp||0)-d.subtotal)<1)?'<span class="dim">Total del trabajo</span>':etiquetaPrecio(p.imp,m);if(/Alto/.test(e))altos++;if(/Bajo/.test(e))bajos++;
+   return'<tr><td>'+esc(p.desc)+'</td><td class="num">'+(p.imp==null?'—':mx(p.imp))+'</td><td class="num">'+(m&&m.veces?mx(m.p25)+' – '+mx(m.p75):'—')+'</td><td>'+e+'</td></tr>'}).join('')+'</table></div>':'';
+ var tm=d.materiales.length?'<div class="mono" style="margin:14px 0 6px">Materiales</div><div class="tbl"><table><tr><th>Material</th><th class="num">Cant.</th><th class="num">Precio anterior</th></tr>'+
+  d.materiales.map(function(m,i){var x=MM[i+1];return'<tr><td>'+esc(m.desc)+'</td><td class="num">'+(m.cant==null?'':m.cant)+'</td><td class="num">'+(x&&x.veces?mx(x.ultimo)+' <span class="dim">('+fd(x.ultimo_fecha)+', '+x.veces+' compra'+(x.veces>1?'s':'')+')</span>':'<span class="dim">Sin precio registrado</span>')+'</td></tr>'}).join('')+'</table></div>'+
+  (d.materiales.some(function(m,i){return!(MM[i+1]&&MM[i+1].veces)})?'<p class="dim" style="margin-top:6px">Los precios de materiales se irán llenando conforme Compras registre sus compras.</p>':''):'';
+ var par=r[2].data||[],tpar='';
+ if(par.length){var ms=par.filter(function(x){return x.monto>0&&x.moneda==='MXN'}).map(function(x){return+x.monto}).sort(function(a,b){return a-b});
+  var med=ms.length?ms[Math.floor(ms.length/2)]:null;
+  if(med&&d.subtotal){var dd=Math.round((d.subtotal/med-1)*100);h.push('<div><b>Comparado con trabajos parecidos:</b> la mediana es '+mx(med)+'; esta cotización está <b>'+(Math.abs(dd)<10?'en línea':(dd>0?dd+'% arriba':(-dd)+'% abajo'))+'</b>.</div>')}
+  tpar='<div class="mono" style="margin:14px 0 6px">Cotizaciones parecidas</div><div class="tbl"><table><tr><th>Folio</th><th>Fecha</th><th class="num">Monto</th><th>Resultado</th><th></th></tr>'+
+   par.map(function(x){return'<tr'+(x.id?' class="ck" data-cot="'+x.id+'"':'')+'><td>'+(x.folio?'<b>'+esc(x.folio)+'</b>':'<span class="dim">De otro ingeniero</span>')+'</td><td>'+fd(x.fecha)+'</td><td class="num">'+mx(x.monto,x.moneda)+'</td><td><span class="st '+(x.estatus==='abierta'?'ab':x.estatus==='aceptada'?'ac':'re')+'">'+(x.estatus==='aceptada'?'autorizada':x.estatus==='rechazada'?'no autorizada':'sin respuesta')+'</span></td><td class="dim">'+(x.mismo_cliente?'mismo cliente':'')+'</td></tr>'}).join('')+'</table></div>'}
+ if(altos||bajos)h.push('<div><b>Precios:</b> '+(altos?altos+' partida'+(altos>1?'s':'')+' por arriba de lo normal':'')+(altos&&bajos?' y ':'')+(bajos?bajos+' por debajo':'')+'. Pase el cursor sobre la etiqueta para ver el detalle.</div>');
+ box.innerHTML='<div class="reco"><div class="mono" style="margin-bottom:6px">Análisis automático</div>'+(h.join('')||'Sin observaciones.')+
+  (av.length?'<div style="margin-top:8px;color:#FDE047">'+av.map(function(a){return'⚠ '+a}).join('<br>')+'</div>':'')+'</div>'+tp+tm+tpar;
+ box.onclick=function(e){var t=e.target.closest('[data-cot]');if(t){var m=box.closest('.ov');if(m)m.remove();abrir('cot',+t.dataset.cot)}};
+}
+// Subir una cotización nueva, o una nueva versión (base) de una existente
+function subir(base){
+ var up=!!base,D={partidas:[],materiales:[]};
+ var o=modal('<div class="mono">'+(up?'Cotización '+esc(base.folio)+' · versión actual '+esc(base.revision||'A'):'Cotizaciones')+'</div><h3>'+(up?'Actualizar cotización':'Subir cotización')+'</h3>'+
+  '<label>Archivo de la cotización (Excel de la plantilla o PDF)</label><input class="inp" type="file" id="sF" accept=".xlsx,.xls,.pdf,application/pdf">'+
+  '<div class="dim" id="sLee" style="margin-top:6px">Con el Excel de la plantilla el sistema llena todo solo y analiza los precios.</div><div id="sDup"></div>'+
+  '<div class="two"><div><label>No. de cotización</label><input class="inp" id="sFo" placeholder="Folio"'+(up?' value="'+esc(base.folio)+'" disabled':'')+'></div><div><label>Fecha</label><input class="inp" type="date" id="sFe" value="'+hoy()+'"></div></div>'+
+  '<label>Cliente / planta</label><div>'+selCli('sCl',up?base.cliente_id:null)+'</div>'+
+  '<label>Descripción del trabajo</label><textarea class="inp" id="sDe" placeholder="Ej. Reparación de cilindro hidráulico de plato giratorio">'+(up?esc(base.descripcion):'')+'</textarea>'+
+  '<div class="two"><div><label>Monto sin IVA</label><input class="inp" id="sMo" inputmode="decimal" placeholder="0.00"></div><div><label>Moneda</label><select class="inp" id="sMn"><option>MXN</option><option>USD</option></select></div></div>'+
+  '<div class="two"><div><label>Tiempo de entrega</label><input class="inp" id="sEn" placeholder="Ej. 3-4 semanas"></div><div><label>Condiciones de pago</label><input class="inp" id="sPg" placeholder="Ej. Contado"></div></div>'+
+  (up?'<label>¿Qué cambió en esta versión?</label><input class="inp" id="sMot" placeholder="Ej. el cliente pidió bajar precio; se quitó la fabricación de tapa">'+
+   '<label style="display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--tx)"><input type="checkbox" id="sRe"'+(base.estatus==='rechazada'?' checked':'')+'> Se vuelve a enviar al cliente (queda como activa, sin respuesta)</label>':
+   '<label style="display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--tx)"><input type="checkbox" id="sCo"> Compartir con los demás ingenieros (solo podrán verla y comentar)</label>')+
+  '<div id="sAn"></div>'+
+  '<div class="acts"><button class="btn ghost" id="sX">Cancelar</button><button class="btn ghost" id="sAz">Analizar</button><button class="btn" id="sOk">'+(up?'Guardar nueva versión':'Guardar cotización')+'</button></div>');
+ o.querySelector('.mdl').style.maxWidth='860px';
  var q=function(id){return o.querySelector('#'+id)};
  hookCli(q('sCl'));
  q('sX').onclick=function(){o.remove()};
+ function tomar(){D.folio=up?base.folio:q('sFo').value.trim();D.fecha=q('sFe').value;D.cliente=+q('sCl').value||null;D.descripcion=q('sDe').value.trim();
+  var mo=nv(q('sMo').value);D.subtotal=mo;D.moneda=q('sMn').value;D.entrega=q('sEn').value.trim();D.pago=q('sPg').value.trim()}
+ var ta;function reanaliza(){clearTimeout(ta);ta=setTimeout(function(){tomar();analizar(D,q('sAn'),up?base.id:null)},500)}
+ q('sAz').onclick=function(){tomar();analizar(D,q('sAn'),up?base.id:null)};
+ ['sMo','sEn','sDe'].forEach(function(i){q(i).addEventListener('input',reanaliza)});q('sCl').addEventListener('change',reanaliza);
+ async function revisaFolio(){if(up)return;var fo=q('sFo').value.trim();q('sDup').innerHTML='';if(!fo)return;
+  var r=await sb.from('intra_cotizaciones').select('*').ilike('folio',fo.replace(/[%_]/g,'')).limit(1);var x=(r.data||[])[0];
+  if(x){q('sDup').innerHTML='<div class="reco" style="border-color:rgba(234,179,8,.5)">Ya existe la cotización <b>'+esc(x.folio)+'</b> ('+esc(x.estatus)+', '+mx(x.monto,x.moneda)+', versión '+esc(x.revision||'A')+'). Si es un cambio de precio o de alcance, regístrela como <b>nueva versión</b>. <button class="btn sm" id="sVer" style="margin-left:6px">Actualizar esa cotización</button></div>';
+   q('sVer').onclick=function(){var f=q('sF').files[0];o.remove();subir(x);if(f)setTimeout(function(){var m=document.querySelectorAll('.ov');m=m[m.length-1];var inp=m.querySelector('#sF');var dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event('change'))},50)}}}
+ q('sFo').addEventListener('change',revisaFolio);
  q('sF').onchange=async function(){var f=this.files[0];if(!f)return;
-  if(!/pdf$/i.test(f.name)){q('sLee').textContent='Archivo listo. Capture los datos abajo.';return}
-  q('sLee').textContent='Leyendo el PDF…';var g=adivinar(await leerPdf(f));
-  if(g.folio&&!q('sFo').value)q('sFo').value=g.folio;
-  if(g.monto&&!q('sMo').value)q('sMo').value=g.monto;
+  q('sLee').textContent='Leyendo el archivo…';var g=null;
+  if(/\.xlsx?$/i.test(f.name))g=await leerExcel(f);
+  else if(/\.pdf$/i.test(f.name)){g=adivinarPdf(await leerPdf(f));g.cliente=clienteDe(g.textoCliente);if(g.cliente)g.cliente=CLIS.filter(function(c){return c.id===g.cliente})[0].empresa}
+  if(!g){q('sLee').textContent='No reconocí el formato; capture los datos abajo.';return}
+  D.partidas=g.partidas||[];D.materiales=g.materiales||[];D.total=g.total||null;D.elaboro=g.elaboro||null;D.autorizacion=g.autorizacion||null;
+  if(g.folio&&!up)q('sFo').value=g.folio;
+  if(g.fecha)q('sFe').value=g.fecha;
+  var cid=g.cliente?clienteDe(g.cliente):null;if(cid&&!up)q('sCl').value=cid;
+  if(g.descripcion&&(!up||!q('sDe').value))q('sDe').value=g.descripcion;
+  if(g.subtotal!=null)q('sMo').value=g.subtotal;
   if(g.moneda)q('sMn').value=g.moneda;
-  if(g.cliente&&!q('sCl').value)q('sCl').value=g.cliente;
-  q('sLee').textContent=(g.folio||g.monto||g.cliente)?'Llené lo que pude leer del PDF. Revíselo antes de guardar.':'No pude leer datos del PDF; captúrelos abajo.';
-  reco();
+  if(g.entrega)q('sEn').value=g.entrega;if(g.pago)q('sPg').value=g.pago;
+  var falt=[];if(!g.folio&&!up)falt.push('folio');if(!cid)falt.push('cliente'+(g.cliente?' (“'+g.cliente+'” no está en el catálogo; elíjalo o dé de alta)':''));if(g.subtotal==null)falt.push('monto');
+  q('sLee').innerHTML=(/\.xlsx?$/i.test(f.name)?'✓ Leí el Excel: '+D.partidas.length+' partidas y '+D.materiales.length+' materiales.':'✓ Leí lo que pude del PDF.')+(falt.length?' <b style="color:#FDE047">Revise: '+falt.join(', ')+'.</b>':' Revise y guarde.');
+  await revisaFolio();tomar();analizar(D,q('sAn'),up?base.id:null);
  };
- var tm;function reco(){clearTimeout(tm);tm=setTimeout(async function(){
-  var d=q('sDe').value.trim();if(d.length<6){q('sRe').innerHTML='Escriba la descripción y le muestro cómo se han cotizado trabajos parecidos.';return}
-  var r=await sb.rpc('intra_precios_parecidos',{texto:d,cli:+q('sCl').value||null});var s=(r.data||[])[0];
-  if(!s||!s.total){q('sRe').innerHTML='Todavía no hay cotizaciones parecidas en la memoria. Conforme se vayan registrando, aquí aparecerán rangos de precio y qué tanto se aceptan.';return}
-  var ac=s.total?Math.round(s.aceptadas/s.total*100):0;
-  q('sRe').innerHTML='<b>Memoria de precios:</b> hay <b>'+s.total+'</b> cotizacion'+(s.total===1?'':'es')+' parecida'+(s.total===1?'':'s')+' (MXN). '+
-   'Rango <b>'+mx(s.minimo)+' – '+mx(s.maximo)+'</b>, promedio <b>'+mx(s.promedio)+'</b>. '+
-   (s.prom_aceptadas!=null?'Las que se <b>aceptaron</b> promediaron <b>'+mx(s.prom_aceptadas)+'</b>. ':'')+
-   'Se han aceptado <b>'+ac+'%</b>'+(s.rechazadas?' y rechazado '+s.rechazadas:'')+'.'+(s.mismo_cliente?' '+s.mismo_cliente+' fueron para este mismo cliente.':'')+
-   (function(){var m=parseFloat(q('sMo').value);if(!m||!s.promedio)return'';var p=Math.round((m/s.promedio-1)*100);
-     return'<br>Su monto está <b>'+(p>=0?p+'% arriba':(-p)+'% abajo')+'</b> del promedio'+(s.prom_aceptadas!=null?' y '+(function(){var p2=Math.round((m/s.prom_aceptadas-1)*100);return(p2>=0?p2+'% arriba':(-p2)+'% abajo')+' de lo que se ha aceptado'})():'')+'.'})();
- },450)}
- q('sDe').oninput=reco;q('sMo').oninput=reco;q('sCl').addEventListener('change',reco);
  q('sOk').onclick=async function(){
-  var f=q('sF').files[0],fo=q('sFo').value.trim(),cl=+q('sCl').value,de=q('sDe').value.trim();
+  tomar();var f=q('sF').files[0];
   if(!f)return alert('Adjunte el archivo de la cotización.');
-  if(!fo)return alert('Escriba el número de cotización.');
-  if(!cl)return alert('Seleccione el cliente / planta.');
-  if(!de)return alert('Escriba la descripción.');
-  this.disabled=true;
-  var path='ingenieria/'+A.me().user_id+'/cotizaciones/'+limpio(fo)+'__'+Date.now()+'__'+limpio(f.name);
+  if(!D.folio)return alert('Escriba el número de cotización.');
+  if(!D.cliente)return alert('Seleccione el cliente / planta.');
+  if(!D.descripcion)return alert('Escriba la descripción.');
+  var btn=this;btn.disabled=true;btn.textContent='Guardando…';
+  var pz=plazoDe(D.entrega);
+  var path='ingenieria/'+(up?base.owner:A.me().user_id)+'/cotizaciones/'+(D.fecha||hoy()).slice(0,7)+'/'+limpio(D.folio)+(up?'-'+sigRev(base.revision):'')+'__'+Date.now()+'__'+limpio(f.name);
   var u=await sb.storage.from('intranet').upload(path,f,{contentType:f.type||undefined});
-  if(u.error){this.disabled=false;return err(u.error)}
-  var mo=parseFloat(String(q('sMo').value).replace(/[^\d.]/g,''));
-  var r=await sb.from('intra_cotizaciones').insert({folio:fo,cliente_id:cl,descripcion:de,monto:isNaN(mo)?null:mo,moneda:q('sMn').value,fecha:q('sFe').value||hoy(),archivo:path,compartida:q('sCo').checked}).select().single();
-  if(r.error){await sb.storage.from('intranet').remove([path]);this.disabled=false;return alert(/duplicate/i.test(r.error.message)?'Ya existe una cotización con el folio '+fo+'.':r.error.message)}
-  A.log('cotizacion_alta',fo);o.remove();FILT='abierta';cotizaciones();
+  if(u.error){btn.disabled=false;btn.textContent='Guardar';return err(u.error)}
+  var campos={cliente_id:D.cliente,descripcion:D.descripcion,monto:D.subtotal,moneda:D.moneda,fecha:D.fecha||hoy(),archivo:path,tiempo_entrega:D.entrega||null,condiciones_pago:D.pago||null,
+   total_con_iva:D.total||(D.subtotal!=null&&D.moneda?Math.round(D.subtotal*116)/100:null),elaboro:D.elaboro||null,plazo_dias:pz?pz.d:null,fecha_limite:pz?sumaDias(hoy(),pz):null,actualizado:new Date().toISOString()};
+  var id;
+  if(up){
+   var pa=await sb.from('intra_cot_partidas').select('cantidad,descripcion,importe').eq('cotizacion_id',base.id).order('orden');
+   var ma=await sb.from('intra_cot_materiales').select('cantidad,unidad,en_stock,descripcion,precio').eq('cotizacion_id',base.id).order('orden');
+   var mot=(q('sMot').value||'').trim();
+   var rv=await sb.from('intra_cot_revisiones').insert({cotizacion_id:base.id,revision:base.revision||'A',monto:base.monto,total_con_iva:base.total_con_iva,moneda:base.moneda,fecha:base.fecha,tiempo_entrega:base.tiempo_entrega,archivo:base.archivo,partidas:pa.data||[],materiales:ma.data||[],motivo:mot||null});
+   if(rv.error){await sb.storage.from('intranet').remove([path]);btn.disabled=false;return err(rv.error)}
+   campos.revision=sigRev(base.revision);
+   if(q('sRe').checked){campos.estatus='abierta';campos.motivo_rechazo=null;campos.detalle_rechazo=null;campos.fecha_respuesta=null}
+   var r=await sb.from('intra_cotizaciones').update(campos).eq('id',base.id);if(r.error){btn.disabled=false;return err(r.error)}
+   id=base.id;
+   await sb.from('intra_cot_partidas').delete().eq('cotizacion_id',id);await sb.from('intra_cot_materiales').delete().eq('cotizacion_id',id);
+   await nota('cotizacion',id,'sistema','Nueva versión '+campos.revision+': '+mx(base.monto,base.moneda)+' → '+mx(D.subtotal,D.moneda)+(mot?'. '+mot:'')+(campos.estatus==='abierta'&&base.estatus!=='abierta'?'. Se reenvió al cliente.':''));
+   A.log('cotizacion_version',D.folio+' '+campos.revision);
+  }else{
+   campos.folio=D.folio;campos.compartida=q('sCo').checked;
+   var r2=await sb.from('intra_cotizaciones').insert(campos).select().single();
+   if(r2.error){await sb.storage.from('intranet').remove([path]);btn.disabled=false;btn.textContent='Guardar cotización';return alert(/duplicate/i.test(r2.error.message)?'Ya existe una cotización con el folio '+D.folio+' (de otro ingeniero). Hable con Dirección.':r2.error.message)}
+   id=r2.data.id;A.log('cotizacion_alta',D.folio);
+  }
+  if(D.partidas.length)await sb.from('intra_cot_partidas').insert(D.partidas.map(function(p,i){return{cotizacion_id:id,orden:i+1,cantidad:p.cant,descripcion:p.desc.slice(0,500),importe:p.imp}}));
+  if(D.materiales.length)await sb.from('intra_cot_materiales').insert(D.materiales.map(function(m,i){return{cotizacion_id:id,orden:i+1,cantidad:m.cant,unidad:m.unidad,en_stock:m.stock,descripcion:m.desc.slice(0,500),precio:m.precio}}));
+  o.remove();if(!up)FILT='abierta';cotizaciones();
  };
 }
+
 async function hilo(tipo,id,box){
  var r=await sb.from('intra_comentarios').select('*').eq('tipo',tipo).eq('ref_id',id).order('creado');
  box.innerHTML='<h4 style="margin:0 0 6px;font-size:.9rem">Seguimiento y comentarios</h4>'+((r.data||[]).map(function(c){
@@ -298,11 +476,12 @@ function verCot(id){
   '<div>Estatus</div><div><span class="st '+(x.estatus==='abierta'?'ab':x.estatus==='aceptada'?'ac':'re')+'">'+x.estatus+'</span>'+(x.estatus==='abierta'?' <span class="dim">· '+dias(x.fecha)+' días sin respuesta</span>':'')+'</div>'+
   (x.motivo_rechazo?'<div>Motivo de rechazo</div><div><b>'+esc(x.motivo_rechazo)+'</b>'+(x.detalle_rechazo?'<br>'+esc(x.detalle_rechazo):'')+'</div>':'')+
   (x.total_con_iva?'<div>Total con IVA</div><div>'+mx(x.total_con_iva,x.moneda)+'</div>':'')+(x.condiciones_pago?'<div>Pago</div><div>'+esc(x.condiciones_pago)+'</div>':'')+
-  (x.tiempo_entrega?'<div>Tiempo de entrega</div><div>'+esc(x.tiempo_entrega)+'</div>':'')+(x.revision?'<div>Revisión</div><div>'+esc(x.revision)+'</div>':'')+'</div>'+
-  '<div id="vPart"></div><div id="vMat"></div>'+
+  (x.tiempo_entrega?'<div>Tiempo de entrega</div><div>'+esc(x.tiempo_entrega)+'</div>':'')+'<div>Versión</div><div>'+esc(x.revision||'A')+'</div>'+(x.fecha_limite?'<div>Fecha límite</div><div>'+fdl(x.fecha_limite)+' <span class="dim">(si autorizaban al subirla)</span></div>':'')+'</div>'+
+  '<div id="vPart"></div><div id="vMat"></div><div id="vRev"></div>'+
   '<div class="acts" style="justify-content:flex-start">'+(x.archivo?'<button class="btn ghost sm" id="vA">Ver archivo</button>':'')+
   (own&&x.estatus==='abierta'?'<button class="btn sm" id="vAc">✓ Aceptada</button><button class="btn ghost sm" id="vRe">✕ Rechazada</button><button class="btn ghost sm" id="vSg">Registrar seguimiento</button>':'')+
   (own?'<button class="btn ghost sm" id="vCo">'+(x.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+
+  (own?'<button class="btn ghost sm" id="vUp">↻ Actualizar cotización (nueva versión)</button>':'')+(own&&x.estatus==='rechazada'?'<button class="btn ghost sm" id="vRa">Reabrir</button>':'')+
   (own&&x.estatus==='abierta'?'<button class="btn ghost sm" id="vDel">Eliminar</button>':'')+'</div>'+
   '<div class="thread" id="vH"></div><div class="acts"><button class="btn ghost" id="vX">Cerrar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};
@@ -314,6 +493,8 @@ function verCot(id){
   var r=await sb.from('intra_cotizaciones').delete().eq('id',x.id);if(r.error)return err(r.error);if(x.archivo)await sb.storage.from('intranet').remove([x.archivo]);A.log('cotizacion_baja',x.folio);o.remove();cotizaciones()};
  if(q('vSg'))q('vSg').onclick=async function(){var t=prompt('¿Qué respondió el cliente o qué seguimiento se hizo?');if(!t)return;await nota('cotizacion',x.id,'seguimiento',t);hilo('cotizacion',x.id,q('vH'))};
  if(q('vRe'))q('vRe').onclick=function(){o.remove();rechazar(x)};
+ if(q('vUp'))q('vUp').onclick=function(){o.remove();subir(x)};
+ if(q('vRa'))q('vRa').onclick=async function(){if(!confirm('¿Reabrir la cotización '+x.folio+'? Quedará como activa, sin respuesta.'))return;var r=await sb.from('intra_cotizaciones').update({estatus:'abierta',motivo_rechazo:null,detalle_rechazo:null,fecha_respuesta:null,actualizado:new Date().toISOString()}).eq('id',x.id);if(r.error)return err(r.error);await nota('cotizacion',x.id,'sistema','Se reabrió la cotización.');o.remove();cotizaciones()};
  if(q('vAc'))q('vAc').onclick=function(){o.remove();aceptar(x)};
 }
 function rechazar(x){
@@ -339,6 +520,7 @@ function formTrabajo(pre,onOk){
   '<div class="acts"><button class="btn ghost" id="tX">Cancelar</button><button class="btn" id="tOk">'+(pre.cot?'Liberar trabajo':'Guardar OT')+'</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('tX').onclick=function(){o.remove()};
  if(q('tCl'))hookCli(q('tCl'));
+ if(pre.cot&&pre.cot.plazo_dias!=null){q('tFe').value=sumaDias(hoy(),{d:pre.cot.plazo_dias});var hn=document.createElement('div');hn.className='dim';hn.style.marginTop='4px';hn.textContent='Sugerida: hoy + '+(pre.cot.tiempo_entrega||pre.cot.plazo_dias+' días')+' de la cotización.';q('tFe').parentNode.appendChild(hn)}
  q('tAu').onchange=function(){q('tOcB').style.opacity=this.value==='orden_compra'?1:.5};
  sb.rpc('intra_ots_activas').then(function(r){(r.data||[]).forEach(function(t){var op=document.createElement('option');op.value=t.id;op.textContent='OT '+t.ot+' · '+t.cliente+' · '+t.responsable;q('tAs').appendChild(op)})});
  q('tOk').onclick=async function(){
@@ -376,18 +558,18 @@ async function trabajos(){
  function falta(t){if(t.origen==='carga_inicial'&&t.estatus==='terminado')return false;return !t.cotizacion_id||(t.autorizacion==='orden_compra'&&!t.oc_archivo)}
  var c={curso:0,atr:0,pau:0,ter:0,doc:0};TRAB.forEach(function(t){if(falta(t))c.doc++;if(t.estatus==='terminado')c.ter++;else{c.curso++;if(t.estatus==='pausado')c.pau++;if(dias(hoy(),t.fecha_entrega)<0)c.atr++}});
  $('ibody').innerHTML='<div class="tool">'+[['curso','En curso',c.curso],['atr','Atrasados',c.atr],['pau','En pausa',c.pau],['ter','Terminados '+(ANIO==='todos'?'':ANIO),c.ter],['doc','Faltan documentos',c.doc]].map(function(f){
-   return'<button class="chip'+(TF===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<b>'+f[2]+'</b></button>'}).join('')+
+   return'<button class="chip'+(TF===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+(A.esDir()||f[0]==='atr'||f[0]==='doc'?'<b>'+f[2]+'</b>':'')+'</button>'}).join('')+
   '<span style="flex:1"></span><button class="btn" id="bOt">+ Nueva OT</button></div>'+
-  '<p class="dim" style="margin:-4px 0 12px">Los trabajos se liberan al marcar una cotización como aceptada. Use “Nueva OT” para trabajos sin cotización registrada o para ligar su OT a la de otro ingeniero.</p><div class="tbl" id="tt"></div>';
+  '<div id="pend"></div><p class="dim" style="margin:-4px 0 12px">Los trabajos se liberan al marcar una cotización como aceptada. Use “Nueva OT” para trabajos sin cotización registrada o para ligar su OT a la de otro ingeniero.</p><div class="tbl" id="tt"></div>';
  [].forEach.call(document.querySelectorAll('.chip[data-f]'),function(b){b.onclick=function(){TF=b.dataset.f;trabajos()}});
- $('bOt').onclick=function(){formTrabajo({},function(){trabajos()})};
+ $('bOt').onclick=function(){formTrabajo({},function(){trabajos()})};pendientes($('pend'));
  var L=TRAB.filter(function(t){if(TF==='doc')return falta(t);return TF==='ter'?t.estatus==='terminado':t.estatus!=='terminado'&&(TF==='curso'||(TF==='atr'&&dias(hoy(),t.fecha_entrega)<0)||(TF==='pau'&&t.estatus==='pausado'))});
  if(!L.length){$('tt').innerHTML='<div class="empty">No hay trabajos en esta vista.</div>';return}
  var verQ=A.esDir()||L.some(function(t){return t.owner!==A.me().user_id});
  var porMes=TF==='ter',mk='',grp={};
  if(porMes){L.sort(function(a,b){return(b.terminado_en||b.fecha_entrega)<(a.terminado_en||a.fecha_entrega)?-1:1});L.forEach(function(t){var k=mesKey(t.terminado_en||t.fecha_entrega);var g=grp[k]=grp[k]||{n:0,a:0,c:0};g.n++;if(t.a_tiempo!=null){g.c++;if(t.a_tiempo)g.a++}})}
  $('tt').innerHTML='<table><tr><th>OT</th><th>Cliente</th><th>Descripción</th><th>Entrega</th><th>Situación</th>'+(verQ?'<th>Ingeniero</th>':'')+'</tr>'+L.map(function(t){
-  var hd='';if(porMes){var k=mesKey(t.terminado_en||t.fecha_entrega);if(k!==mk){mk=k;hd=filaMes(k,verQ?6:5,grp[k].n+' terminada'+(grp[k].n===1?'':'s')+(grp[k].c?' · '+Math.round(grp[k].a/grp[k].c*100)+'% a tiempo':''))}}
+  var hd='';if(porMes){var k=mesKey(t.terminado_en||t.fecha_entrega);if(k!==mk){mk=k;hd=filaMes(k,verQ?6:5,A.esDir()?grp[k].n+' terminada'+(grp[k].n===1?'':'s')+(grp[k].c?' · '+Math.round(grp[k].a/grp[k].c*100)+'% a tiempo':''):'')}}
   return hd+'<tr class="ck" data-id="'+t.id+'"><td><b>'+esc(t.ot)+'</b>'+(t.ot_asociada?'<div class="dim">ligada a OT '+esc(byId[t.ot_asociada]?byId[t.ot_asociada].ot:'#'+t.ot_asociada)+'</div>':'')+'</td><td>'+esc(cliN(t.cliente_id))+'</td><td>'+esc(t.descripcion)+(falta(t)?'<div class="dim" style="color:#FDE047">Falta: '+[!t.cotizacion_id?'cotización':'',(t.autorizacion==='orden_compra'&&!t.oc_archivo)?'orden de compra':''].filter(Boolean).join(' y ')+'</div>':'')+'</td><td>'+fd(t.fecha_entrega)+'</td><td>'+
    (t.estatus==='pausado'?'<span class="st pa">En pausa</span><div class="dim">'+esc(t.motivo_pausa||'')+'</div>':semaforo(t))+'</td>'+(verQ?'<td>'+esc(quien(t.owner))+'</td>':'')+'</tr>'}).join('')+'</table>';
  $('tt').onclick=function(e){var tr=e.target.closest('tr[data-id]');if(tr)verTrab(+tr.dataset.id,byId)};
@@ -426,8 +608,13 @@ function verTrab(id,byId){
 
 async function detalleCot(x,bp,bm){
  var p=await sb.from('intra_cot_partidas').select('cantidad,descripcion,importe').eq('cotizacion_id',x.id).order('orden');
- if(p.data&&p.data.length)bp.innerHTML='<div class="mono" style="margin:14px 0 6px">Partidas</div><div class="tbl"><table><tr><th class="num">Cant.</th><th>Concepto</th><th class="num">Importe</th></tr>'+
-  p.data.map(function(r){return'<tr><td class="num">'+(r.cantidad==null?'':+r.cantidad)+'</td><td>'+esc(r.descripcion)+'</td><td class="num">'+(r.importe==null?'':mx(r.importe,x.moneda))+'</td></tr>'}).join('')+'</table></div>';
+ if(p.data&&p.data.length){var mm=await sb.rpc('intra_memoria_partidas',{textos:p.data.map(function(r){return r.descripcion})});var MP={};(mm.data||[]).forEach(function(z){MP[z.idx]=z});
+  bp.innerHTML='<div class="mono" style="margin:14px 0 6px">Partidas · comparadas con el historial</div><div class="tbl"><table><tr><th class="num">Cant.</th><th>Concepto</th><th class="num">Importe</th><th>Evaluación</th></tr>'+
+  p.data.map(function(r,i){return'<tr><td class="num">'+(r.cantidad==null?'':+r.cantidad)+'</td><td>'+esc(r.descripcion)+'</td><td class="num">'+(r.importe==null?'':mx(r.importe,x.moneda))+'</td><td>'+(i===0&&x.monto&&Math.abs((+r.importe||0)-x.monto)<1?'<span class="dim">Total del trabajo</span>':x.moneda==='MXN'?etiquetaPrecio(r.importe==null?null:+r.importe,MP[i+1]):'')+'</td></tr>'}).join('')+'</table></div>'}
+ var rv=await sb.from('intra_cot_revisiones').select('*').eq('cotizacion_id',x.id).order('creado',{ascending:false});var bv=bp.parentNode.querySelector('#vRev');
+ if(bv&&rv.data&&rv.data.length){bv.innerHTML='<div class="mono" style="margin:14px 0 6px">Versiones anteriores</div><div class="tbl"><table><tr><th>Versión</th><th>Fecha</th><th class="num">Monto</th><th>Qué cambió</th><th></th></tr>'+
+  rv.data.map(function(v){return'<tr><td><b>'+esc(v.revision||'A')+'</b></td><td>'+fd(v.fecha)+'</td><td class="num">'+mx(v.monto,v.moneda)+'</td><td class="dim">'+esc(v.motivo||'')+'</td><td>'+(v.archivo?'<button class="btn ghost sm" data-ar="'+esc(v.archivo)+'">Archivo</button>':'')+'</td></tr>'}).join('')+'</table></div>';
+  bv.onclick=function(e){var b=e.target.closest('[data-ar]');if(b)abrirArchivo(b.dataset.ar)}}
  var m=await sb.from('intra_cot_materiales').select('cantidad,unidad,en_stock,descripcion,precio').eq('cotizacion_id',x.id).order('orden');
  if(m.data&&m.data.length)bm.innerHTML='<div class="mono" style="margin:14px 0 6px">Materiales requeridos</div><div class="tbl"><table><tr><th class="num">Cant.</th><th>Unidad</th><th>Material</th><th>Stock</th><th class="num">Precio</th></tr>'+
   m.data.map(function(r){return'<tr><td class="num">'+(r.cantidad==null?'':+r.cantidad)+'</td><td>'+esc(r.unidad||'')+'</td><td>'+esc(r.descripcion)+'</td><td>'+esc(r.en_stock||'')+'</td><td class="num">'+(r.precio==null?'':mx(r.precio))+'</td></tr>'}).join('')+'</table></div>';
@@ -437,33 +624,38 @@ async function historial(){
  var r=await todo(function(){return sb.from('intra_historial_ot').select('*').order('fecha_ingreso',{ascending:false,nullsFirst:false}).order('id')});
  if(r.error)return $('ibody').innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';
  var H=(r.data||[]).filter(function(x){return deIng(x)&&enAnio(x.fecha_ingreso||x.fecha_autorizacion||x.fecha_entrega)});
- $('ibody').innerHTML='<div class="tool"><input class="inp" id="hq" placeholder="Buscar OT, cliente o descripción" style="flex:1;min-width:200px" value="'+esc(HQ)+'"><span class="dim">'+H.length+' OT'+(ANIO==='todos'?'':' en '+ANIO)+' · solo consulta · el historial abarca 2019 – abril 2025</span></div><div class="tbl" id="ht"></div>';
+ $('ibody').innerHTML='<div class="tool"><input class="inp" id="hq" placeholder="Buscar OT, cliente o descripción" style="flex:1;min-width:200px" value="'+esc(HQ)+'"><span class="dim">'+(A.esDir()?H.length+' OT'+(ANIO==='todos'?'':' en '+ANIO)+' · ':'')+'solo consulta · el historial abarca 2019 – abril 2025</span></div><div class="tbl" id="ht"></div>';
  $('hq').oninput=function(){HQ=this.value;pinta()};pinta();
  function pinta(){var q=HQ.toLowerCase();
   var L=H.filter(function(x){return!q||(x.ot+' '+cliN(x.cliente_id)+' '+(x.descripcion||'')).toLowerCase().indexOf(q)>=0}).slice(0,600);
   var mk='',grp={};L.forEach(function(x){var k=mesKey(x.fecha_ingreso||x.fecha_autorizacion||x.fecha_entrega);grp[k]=(grp[k]||0)+1});
   if(!L.length){$('ht').innerHTML='<div class="empty">'+(H.length?'Sin resultados.':'No hay historial con estos filtros (año / ingeniero).')+'</div>';return}
-  $('ht').innerHTML='<table><tr><th>OT</th><th>Cliente</th><th>Descripción</th><th>Ingreso</th><th>Autorización</th><th>Terminó</th><th>Estatus</th>'+(A.esDir()?'<th>Ingeniero</th>':'')+'</tr>'+L.map(function(x){var k=mesKey(x.fecha_ingreso||x.fecha_autorizacion||x.fecha_entrega),hd='';if(k!==mk){mk=k;hd=filaMes(k,A.esDir()?8:7,grp[k]+' OT')}
+  $('ht').innerHTML='<table><tr><th>OT</th><th>Cliente</th><th>Descripción</th><th>Ingreso</th><th>Autorización</th><th>Terminó</th><th>Estatus</th>'+(A.esDir()?'<th>Ingeniero</th>':'')+'</tr>'+L.map(function(x){var k=mesKey(x.fecha_ingreso||x.fecha_autorizacion||x.fecha_entrega),hd='';if(k!==mk){mk=k;hd=filaMes(k,A.esDir()?8:7,A.esDir()?grp[k]+' OT':'')}
    return hd+'<tr><td><b>'+esc(x.ot)+'</b></td><td>'+esc(cliN(x.cliente_id))+'</td><td>'+esc(x.descripcion||'')+'</td><td>'+fd(x.fecha_ingreso)+'</td><td>'+fd(x.fecha_autorizacion)+'</td><td>'+fd(x.fecha_termino||x.fecha_entrega)+'</td><td>'+esc((x.estatus||'').replace(/_/g,' '))+'</td>'+(A.esDir()?'<td>'+esc(quien(x.owner))+'</td>':'')+'</tr>'}).join('')+'</table>'+(L.length===600?'<div class="dim" style="padding:8px">Mostrando 600; use el buscador para encontrar más.</div>':'');
  }
 }
 function adjCot(t){
  var o=modal('<div class="mono">OT '+esc(t.ot)+'</div><h3>Adjuntar cotización</h3>'+
-  '<label>Archivo de la cotización</label><input class="inp" type="file" id="aF" accept="application/pdf,.pdf,.xlsx,.xls,.docx,.doc"><div class="dim" id="aL" style="margin-top:6px"></div>'+
+  '<label>Archivo de la cotización</label><input class="inp" type="file" id="aF" accept=".xlsx,.xls,.pdf,application/pdf"><div class="dim" id="aL" style="margin-top:6px"></div>'+
   '<div class="two"><div><label>No. de cotización</label><input class="inp" id="aFo"></div><div><label>Fecha de la cotización</label><input class="inp" type="date" id="aFe" value="'+(t.fecha_inicio||hoy())+'"></div></div>'+
   '<div class="two"><div><label>Monto (antes de IVA)</label><input class="inp" id="aMo" inputmode="decimal"></div><div><label>Moneda</label><select class="inp" id="aMn"><option>MXN</option><option>USD</option></select></div></div>'+
   '<div class="acts"><button class="btn ghost" id="aX">Cancelar</button><button class="btn" id="aOk">Guardar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('aX').onclick=function(){o.remove()};
- q('aF').onchange=async function(){var f=this.files[0];if(!f||!/pdf$/i.test(f.name))return;q('aL').textContent='Leyendo el PDF…';var g=adivinar(await leerPdf(f));
-  if(g.folio&&!q('aFo').value)q('aFo').value=g.folio;if(g.monto&&!q('aMo').value)q('aMo').value=g.monto;if(g.moneda)q('aMn').value=g.moneda;
-  q('aL').textContent=(g.folio||g.monto)?'Llené lo que pude leer. Revíselo.':'Capture los datos abajo.'};
+ var AD=null;q('aFo').value=t.ot;
+ q('aF').onchange=async function(){var f=this.files[0];if(!f)return;q('aL').textContent='Leyendo el archivo…';
+  var g=/\.xlsx?$/i.test(f.name)?await leerExcel(f):(/\.pdf$/i.test(f.name)?adivinarPdf(await leerPdf(f)):null);
+  if(!g){q('aL').textContent='Capture los datos abajo.';return}AD=g;
+  if(g.folio)q('aFo').value=g.folio;if(g.subtotal!=null)q('aMo').value=g.subtotal;if(g.moneda)q('aMn').value=g.moneda;if(g.fecha)q('aFe').value=g.fecha;
+  q('aL').textContent='✓ Llené lo que pude leer'+(g.partidas&&g.partidas.length?' ('+g.partidas.length+' partidas)':'')+'. Revíselo.'};
  q('aOk').onclick=async function(){var f=q('aF').files[0],fo=q('aFo').value.trim();if(!f)return alert('Adjunte el archivo.');if(!fo)return alert('Escriba el número de cotización.');
   this.disabled=true;var path='ingenieria/'+t.owner+'/cotizaciones/'+limpio(fo)+'__'+Date.now()+'__'+limpio(f.name);
   var u=await sb.storage.from('intranet').upload(path,f,{contentType:f.type||undefined});if(u.error){this.disabled=false;return err(u.error)}
   var mo=parseFloat(String(q('aMo').value).replace(/[^\d.]/g,''));
-  var r=await sb.from('intra_cotizaciones').insert({folio:fo,cliente_id:t.cliente_id,descripcion:t.descripcion,monto:isNaN(mo)?null:mo,moneda:q('aMn').value,fecha:q('aFe').value||hoy(),archivo:path,estatus:'aceptada',fecha_respuesta:t.fecha_inicio,compartida:t.compartida,owner:t.owner}).select().single();
+  var r=await sb.from('intra_cotizaciones').insert({folio:fo,cliente_id:t.cliente_id,descripcion:t.descripcion,monto:isNaN(mo)?null:mo,moneda:q('aMn').value,fecha:q('aFe').value||hoy(),archivo:path,estatus:'aceptada',fecha_respuesta:t.fecha_inicio,compartida:t.compartida,owner:t.owner,tiempo_entrega:AD&&AD.entrega||null,condiciones_pago:AD&&AD.pago||null,total_con_iva:AD&&AD.total||null,elaboro:AD&&AD.elaboro||null}).select().single();
   if(r.error){await sb.storage.from('intranet').remove([path]);this.disabled=false;return alert(/duplicate/i.test(r.error.message)?'Ya existe una cotización con el folio '+fo+'.':r.error.message)}
   await sb.from('intra_trabajos').update({cotizacion_id:r.data.id}).eq('id',t.id);
+  if(AD&&AD.partidas&&AD.partidas.length)await sb.from('intra_cot_partidas').insert(AD.partidas.map(function(p,i){return{cotizacion_id:r.data.id,orden:i+1,cantidad:p.cant,descripcion:p.desc.slice(0,500),importe:p.imp}}));
+  if(AD&&AD.materiales&&AD.materiales.length)await sb.from('intra_cot_materiales').insert(AD.materiales.map(function(m,i){return{cotizacion_id:r.data.id,orden:i+1,cantidad:m.cant,unidad:m.unidad,en_stock:m.stock,descripcion:m.desc.slice(0,500),precio:m.precio}}));
   await nota('trabajo',t.id,'sistema','Se adjuntó la cotización '+fo+'.');A.log('cotizacion_adjunta','OT '+t.ot+' ← '+fo);o.remove();trabajos()};
 }
 function adjOc(t){
@@ -508,7 +700,7 @@ function cotPorPeriodo(C,anio){ // columnas por mes (año) o por año (todos)
  else for(var m=1;m<=12;m++){var k=anio+'-'+(m<10?'0':'')+m;keys.push(k);lab[k]=MES3[m-1]}
  return keys.map(function(k){var s={aceptada:0,abierta:0,rechazada:0};
   C.forEach(function(x){if((anio==='todos'?anioDe(x.fecha):mesKey(x.fecha))===k)s[x.estatus]+=+x.monto||0});
-  return{lab:lab[k],full:anio==='todos'?k:mesN(k),segs:[{v:s.aceptada,c:ST.aceptada,n:'Aceptado'},{v:s.abierta,c:ST.abierta,n:'Sin respuesta'},{v:s.rechazada,c:ST.rechazada,n:'Rechazado'}]}});
+  return{lab:lab[k],full:anio==='todos'?k:mesN(k),segs:[{v:s.aceptada,c:ST.aceptada,n:'Autorizado'},{v:s.abierta,c:ST.abierta,n:'Sin respuesta'},{v:s.rechazada,c:ST.rechazada,n:'No autorizado'}]}});
 }
 async function indicadores(){
  $('ibody').innerHTML='<div class="empty">Calculando…</div>';
@@ -522,19 +714,23 @@ async function indicadores(){
  var hTer=Hall.filter(function(h){return h.estatus==='terminado'&&enAnio(h.fecha_termino||h.fecha_entrega||h.fecha_ingreso)});
  var act=Tall.filter(function(t){return t.estatus!=='terminado'}),atr=act.filter(function(t){return t.fecha_entrega<hoy()});
  var per=ANIO==='todos'?'todos los años':ANIO, quienTxt=ING==='todos'?'':' · '+quien(ING);
- var h='<p class="dim" style="margin:-4px 0 14px">Periodo: <b style="color:var(--tx2)">'+per+'</b>'+esc(quienTxt)+'. Montos antes de IVA. Pase el cursor sobre las barras para ver el detalle.</p>'+
-  kpis([['Cotizado',mxc(sum(C)),C.length+' cotizaciones'],['Ganado (aceptado)',mxc(sum(ac)),ac.length+' aceptadas'],['Tasa de aceptación',pct(ac.length,ac.length+re.length),'de las ya contestadas'],
+ var h='<p class="dim" style="margin:-4px 0 14px">Periodo: <b style="color:var(--tx2)">'+per+'</b>'+esc(quienTxt)+'. Montos sin IVA. Pase el cursor sobre las barras para ver el detalle. <button class="btn sm" id="bPres" style="margin-left:8px">Generar presentación</button></p>'+
+  kpis([['Cotizado',mxc(sum(C)),C.length+' cotizaciones'],['Autorizado',mxc(sum(ac)),ac.length+' cotizaciones'],['Tasa de autorización',pct(ac.length,ac.length+re.length),'de las ya contestadas'],
    ['Sin respuesta del cliente',mxc(sum(ab)),ab.length+' abiertas'],['OT terminadas',ter.length+hTer.length,conA.length?pct(aT.length,conA.length)+' a tiempo':''],['OT activas hoy',act.length,atr.length+' atrasadas']])+
   '<div class="charts">'+
-   '<div class="ch"><h4>Monto cotizado por '+(ANIO==='todos'?'año':'mes')+'</h4><p class="dim">Según lo que contestó el cliente</p>'+chartV(cotPorPeriodo(C,ANIO),{fmt:mxc,tot:true,aria:'Monto cotizado'})+leyenda([['Aceptado',ST.aceptada],['Sin respuesta',ST.abierta],['Rechazado',ST.rechazada]])+'</div>'+
+   '<div class="ch"><h4>Monto cotizado por '+(ANIO==='todos'?'año':'mes')+'</h4><p class="dim">Según lo que contestó el cliente</p>'+chartV(cotPorPeriodo(C,ANIO),{fmt:mxc,tot:true,aria:'Monto cotizado'})+leyenda([['Autorizado',ST.aceptada],['Sin respuesta',ST.abierta],['No autorizado',ST.rechazada]])+'</div>'+
    '<div class="ch"><h4>OT por año, 2019 – hoy</h4><p class="dim">Trabajos con OT registrada (historial + actuales)</p>'+chartV(otPorAnio(Tall,Hall),{tot:true,aria:'OT por año'})+'</div>'+
    '<div class="ch"><h4>Entregas a tiempo vs. tarde</h4><p class="dim">OT terminadas '+(ANIO==='todos'?'por año':'por mes de '+ANIO)+'</p>'+chartV(entregas(ter),{tot:true,aria:'Entregas'})+leyenda([['A tiempo','#0aac23'],['Tarde','#dc3c3d']])+'</div>'+
-   '<div class="ch"><h4>¿Por qué nos rechazan?</h4><p class="dim">'+re.length+' rechazo'+(re.length===1?'':'s')+' en el periodo</p>'+chartH(cuenta(re,function(x){return x.motivo_rechazo||'Sin motivo'}),null,'#338ced')+'</div>'+
-   '<div class="ch"><h4>Clientes que más compran</h4><p class="dim">Top 10 por monto aceptado</p>'+chartH(topCli(ac),mxc,'#338ced')+'</div>'+
-   (A.esDir()&&ING==='todos'?'<div class="ch"><h4>Monto ganado por ingeniero</h4><p class="dim">Cotizaciones aceptadas en el periodo</p>'+chartH(INGS.map(function(i){return{l:i.nombre,v:sum(ac.filter(function(x){return x.owner===i.user_id})),c:colorIng(i.user_id)}}).filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v}),mxc)+'</div>':'')+
+   '<div class="ch"><h4>Motivos de no autorización</h4><p class="dim">'+re.length+' cotizaci'+(re.length===1?'ón':'ones')+' no autorizada'+(re.length===1?'':'s')+' en el periodo</p>'+chartH(cuenta(re,function(x){return x.motivo_rechazo||'Sin motivo'}),null,'#338ced')+'</div>'+
+   '<div class="ch"><h4>Principales clientes</h4><p class="dim">Top 10 por monto autorizado</p>'+chartH(topCli(ac),mxc,'#338ced')+'</div>'+
+   (A.esDir()&&ING==='todos'?'<div class="ch"><h4>Monto autorizado por ingeniero</h4><p class="dim">Cotizaciones autorizadas en el periodo</p>'+chartH(INGS.map(function(i){return{l:i.nombre,v:sum(ac.filter(function(x){return x.owner===i.user_id})),c:colorIng(i.user_id)}}).filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v}),mxc)+'</div>':'')+
   '</div>';
- if(A.esDir()&&ING==='todos')h+='<div class="sec"><h4>Comparativo por ingeniero</h4><div class="tbl"><table><tr><th>Ingeniero</th><th class="num">Cotizado</th><th class="num">Ganado</th><th class="num">% acept.</th><th class="num">Sin respuesta</th><th class="num">OT terminadas</th><th class="num">% a tiempo</th><th class="num">OT activas</th><th class="num">Atrasadas</th></tr>'+
-  INGS.map(function(i){var u=i.user_id,f=function(x){return x.owner===u};var c=C.filter(f),a=c.filter(function(x){return x.estatus==='aceptada'}),r=c.filter(function(x){return x.estatus==='rechazada'}),o=c.filter(function(x){return x.estatus==='abierta'});
+ var Cprev=ANIO==='todos'?null:D.C.filter(function(x){return deIng(x)&&anioDe(x.fecha)===String(+ANIO-1)});
+ var HH=hallazgos(C,Cprev,ter,act,D.C.filter(deIng));
+ h=h.replace('<div class="charts">','<div class="sec"><h4>Lo que dice el análisis</h4><div class="hall">'+(HH.length?'<ul>'+HH.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>':'<p class="dim">Sin datos suficientes.</p>')+'</div></div><div class="charts">');
+ h+=seccionClientes(C,Cprev);
+ if(A.esDir()&&ING==='todos')h+='<div class="sec"><h4>Comparativo por ingeniero</h4><div class="tbl"><table><tr><th>Ingeniero</th><th class="num">Cotizado</th><th class="num">Autorizado</th><th class="num">% autoriz.</th><th class="num">Sin respuesta</th><th class="num">OT terminadas</th><th class="num">% a tiempo</th><th class="num">OT activas</th><th class="num">Atrasadas</th></tr>'+
+  INGS.filter(function(i){return D.C.some(function(x){return x.owner===i.user_id})||D.T.some(function(x){return x.owner===i.user_id})}).map(function(i){var u=i.user_id,f=function(x){return x.owner===u};var c=C.filter(f),a=c.filter(function(x){return x.estatus==='aceptada'}),r=c.filter(function(x){return x.estatus==='rechazada'}),o=c.filter(function(x){return x.estatus==='abierta'});
    var t=ter.filter(f),tc=t.filter(function(x){return x.a_tiempo!=null}),tv=act.filter(f);
    return'<tr class="ck" data-ing="'+u+'"><td><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:'+colorIng(u)+';margin-right:7px"></i><b>'+esc(i.nombre)+'</b></td><td class="num">'+mx(sum(c))+'</td><td class="num">'+mx(sum(a))+'</td><td class="num">'+pct(a.length,a.length+r.length)+'</td><td class="num">'+o.length+' · '+mxc(sum(o))+'</td><td class="num">'+(t.length+hTer.filter(f).length)+'</td><td class="num">'+pct(tc.filter(function(x){return x.a_tiempo}).length,tc.length)+'</td><td class="num">'+tv.length+'</td><td class="num">'+tv.filter(function(x){return x.fecha_entrega<hoy()}).length+'</td></tr>'}).join('')+
   '</table></div><p class="dim" style="margin-top:6px">Clic en un ingeniero para ver solo lo suyo.</p></div>';
@@ -543,14 +739,15 @@ async function indicadores(){
  var viejas=D.C.filter(function(x){return deIng(x)&&x.estatus==='abierta'&&dias(x.fecha)>15}).sort(function(a,b){return(+b.monto||0)-(+a.monto||0)});
  h+='<div class="sec"><h4>Pedir respuesta al cliente · abiertas con más de 15 días</h4><p class="dim" style="margin:-6px 0 10px">'+viejas.length+' cotizaciones por '+mx(sum(viejas))+', ordenadas por monto. Todos los años.</p><div class="tbl"><table><tr><th>Folio</th><th>Cliente</th><th>Descripción</th><th class="num">Monto</th><th>Días</th><th>Ingeniero</th></tr>'+
   (viejas.slice(0,40).map(function(x){var d=dias(x.fecha);return'<tr class="ck" data-cot="'+x.id+'"><td><b>'+esc(x.folio)+'</b></td><td>'+esc(cliN(x.cliente_id))+'</td><td>'+esc(x.descripcion)+'</td><td class="num">'+mx(x.monto,x.moneda)+'</td><td><span class="sem '+(d>30?'r':'a')+'"><i></i>'+d+'</span></td><td>'+esc(quien(x.owner))+'</td></tr>'}).join('')||'<tr><td colspan="6" class="dim">Ninguna.</td></tr>')+'</table></div>'+(viejas.length>40?'<p class="dim">Mostrando las 40 de mayor monto.</p>':'')+'</div>';
- h+='<div class="sec"><h4>Rechazos del periodo y su motivo</h4><div class="tbl"><table><tr><th>Folio</th><th>Cliente</th><th class="num">Monto</th><th>Motivo</th><th>Detalle</th><th>Ingeniero</th></tr>'+
-  (re.slice().sort(function(a,b){return a.fecha<b.fecha?1:-1}).slice(0,40).map(function(x){return'<tr class="ck" data-cot="'+x.id+'"><td><b>'+esc(x.folio)+'</b></td><td>'+esc(cliN(x.cliente_id))+'</td><td class="num">'+mx(x.monto,x.moneda)+'</td><td>'+esc(x.motivo_rechazo||'—')+'</td><td class="dim">'+esc(x.detalle_rechazo||'')+'</td><td>'+esc(quien(x.owner))+'</td></tr>'}).join('')||'<tr><td colspan="6" class="dim">Sin rechazos en el periodo.</td></tr>')+'</table></div></div>';
+ h+='<div class="sec"><h4>Cotizaciones no autorizadas y su motivo</h4><div class="tbl"><table><tr><th>Folio</th><th>Cliente</th><th class="num">Monto</th><th>Motivo</th><th>Detalle</th><th>Ingeniero</th></tr>'+
+  (re.slice().sort(function(a,b){return a.fecha<b.fecha?1:-1}).slice(0,40).map(function(x){return'<tr class="ck" data-cot="'+x.id+'"><td><b>'+esc(x.folio)+'</b></td><td>'+esc(cliN(x.cliente_id))+'</td><td class="num">'+mx(x.monto,x.moneda)+'</td><td>'+esc(x.motivo_rechazo||'—')+'</td><td class="dim">'+esc(x.detalle_rechazo||'')+'</td><td>'+esc(quien(x.owner))+'</td></tr>'}).join('')||'<tr><td colspan="6" class="dim">Ninguna en el periodo.</td></tr>')+'</table></div></div>';
  // por cliente
  var agr={};C.forEach(function(x){var k=cliN(x.cliente_id);var a=agr[k]=agr[k]||{n:0,ab:0,ac:0,re:0,mc:0,mg:0};a.n++;a.mc+=+x.monto||0;if(x.estatus==='abierta')a.ab++;if(x.estatus==='aceptada'){a.ac++;a.mg+=+x.monto||0}if(x.estatus==='rechazada')a.re++});
  var ks=Object.keys(agr).sort(function(a,b){return agr[b].mc-agr[a].mc});
- h+='<div class="sec"><h4>Por cliente / planta</h4><div class="tbl"><table><tr><th>Cliente</th><th class="num">Cotizadas</th><th class="num">Abiertas</th><th class="num">Aceptadas</th><th class="num">Rechazadas</th><th class="num">% acept.</th><th class="num">Monto cotizado</th><th class="num">Monto ganado</th></tr>'+
+ h+='<div class="sec"><h4>Por cliente / planta</h4><div class="tbl"><table><tr><th>Cliente</th><th class="num">Cotizadas</th><th class="num">Abiertas</th><th class="num">Autorizadas</th><th class="num">No autorizadas</th><th class="num">% autoriz.</th><th class="num">Monto cotizado</th><th class="num">Monto autorizado</th></tr>'+
   (ks.slice(0,30).map(function(k){var a=agr[k];return'<tr><td>'+esc(k)+'</td><td class="num">'+a.n+'</td><td class="num">'+a.ab+'</td><td class="num">'+a.ac+'</td><td class="num">'+a.re+'</td><td class="num">'+pct(a.ac,a.ac+a.re)+'</td><td class="num">'+mx(a.mc)+'</td><td class="num">'+mx(a.mg)+'</td></tr>'}).join('')||'<tr><td colspan="8" class="dim">Sin datos.</td></tr>')+'</table></div>'+(ks.length>30?'<p class="dim">Mostrando los 30 clientes con más monto de '+ks.length+'.</p>':'')+'</div>';
  $('ibody').innerHTML=h;
+ if($('bPres'))$('bPres').onclick=presentacion;
  $('ibody').onclick=function(e){var r=e.target.closest('[data-cot],[data-trab],[data-ing]');if(!r)return;
   if(r.dataset.ing){ING=r.dataset.ing;render(A);return}
   abrir(r.dataset.cot?'cot':'trab',+(r.dataset.cot||r.dataset.trab))};
@@ -576,6 +773,151 @@ function entregas(ter){var keys=[],lab={};
 function cuenta(L,fk){var c={};L.forEach(function(x){var k=fk(x);c[k]=(c[k]||0)+1});return Object.keys(c).map(function(k){return{l:k,v:c[k]}}).sort(function(a,b){return b.v-a.v})}
 function topCli(L){var c={};L.forEach(function(x){var k=cliN(x.cliente_id);c[k]=(c[k]||0)+(+x.monto||0)});return Object.keys(c).map(function(k){return{l:k,v:c[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,10)}
 
+// ---------- análisis automático: clientes, hallazgos y presentaciones ----------
+function statsClientes(C){
+ var m={};C.forEach(function(x){var k=x.cliente_id;var a=m[k]=m[k]||{id:k,n:0,ac:0,re:0,ab:0,mc:0,ma:0,mr:0,dr:[],mot:{}};
+  a.n++;a.mc+=+x.monto||0;
+  if(x.estatus==='aceptada'){a.ac++;a.ma+=+x.monto||0}
+  if(x.estatus==='rechazada'){a.re++;a.mr+=+x.monto||0;var mo=x.motivo_rechazo||'Sin motivo';a.mot[mo]=(a.mot[mo]||0)+1}
+  if(x.estatus==='abierta')a.ab++;
+  if(x.fecha_respuesta&&x.fecha&&x.fecha_respuesta>=x.fecha)a.dr.push(dias(x.fecha,x.fecha_respuesta))});
+ return Object.keys(m).map(function(k){var a=m[k];a.nom=cliN(a.id);a.cont=a.ac+a.re;a.tasa=a.cont?a.ac/a.cont:null;
+  a.resp=a.dr.length?Math.round(a.dr.reduce(function(s,v){return s+v},0)/a.dr.length):null;
+  a.motP=Object.keys(a.mot).sort(function(x,y){return a.mot[y]-a.mot[x]})[0]||'';return a});
+}
+function segmentos(S,Cprev){
+ var poco=S.filter(function(a){return(a.n>=4&&a.cont>=3&&a.tasa<=0.3)||(a.n>=5&&a.ac===0)}).sort(function(a,b){return b.n-a.n});
+ var buenos=S.filter(function(a){return a.cont>=4}).sort(function(a,b){return b.tasa-a.tasa||b.n-a.n}).slice(0,8);
+ var mas=S.slice().sort(function(a,b){return b.n-a.n}).slice(0,10);
+ var dejaron=[];
+ if(Cprev){var P=statsClientes(Cprev),act={};S.forEach(function(a){act[a.id]=1});dejaron=P.filter(function(a){return a.n>=3&&!act[a.id]}).sort(function(a,b){return b.ma-a.ma}).slice(0,8)}
+ return{poco:poco,buenos:buenos,mas:mas,dejaron:dejaron};
+}
+function tablaCli(L,cols){
+ if(!L.length)return'<div class="dim" style="padding:12px">Ninguno con los criterios.</div>';
+ var def={n:['Cotizaciones',function(a){return a.n},1],tasa:['% autoriz.',function(a){return a.tasa==null?'—':Math.round(a.tasa*100)+'%'},1],ma:['Autorizado',function(a){return mxc(a.ma)},1],
+  mc:['Cotizado',function(a){return mxc(a.mc)},1],cont:['Contestadas',function(a){return a.cont},1],ab:['Sin respuesta',function(a){return a.ab},1],motP:['Motivo principal',function(a){return esc(a.motP)},0],resp:['Días en responder',function(a){return a.resp==null?'—':a.resp},1]};
+ return'<table><tr><th>Cliente</th>'+cols.map(function(c){return'<th'+(def[c][2]?' class="num"':'')+'>'+def[c][0]+'</th>'}).join('')+'</tr>'+
+  L.map(function(a){return'<tr><td>'+esc(a.nom)+'</td>'+cols.map(function(c){return'<td'+(def[c][2]?' class="num"':'')+'>'+def[c][1](a)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+}
+function pctN(a,b){return b?Math.round(a/b*100):null}
+// Hallazgos en texto, calculados de los datos
+function hallazgos(C,Cprev,Tter,Tact,Ctodas){
+ var H=[],sum=function(L){return L.reduce(function(s,x){return s+(+x.monto||0)},0)};
+ var ac=C.filter(function(x){return x.estatus==='aceptada'}),re=C.filter(function(x){return x.estatus==='rechazada'});
+ var t=pctN(ac.length,ac.length+re.length);
+ if(t!=null){var s='Se autorizó el <b>'+t+'%</b> de las cotizaciones ya contestadas ('+ac.length+' de '+(ac.length+re.length)+')';
+  if(Cprev&&Cprev.length){var a2=Cprev.filter(function(x){return x.estatus==='aceptada'}).length,r2=Cprev.filter(function(x){return x.estatus==='rechazada'}).length,t2=pctN(a2,a2+r2);
+   if(t2!=null)s+=', contra <b>'+t2+'%</b> del periodo anterior'}H.push(s+'.')}
+ var S=statsClientes(ac),tot=sum(ac);
+ if(tot&&S.length>=3){S.sort(function(a,b){return b.ma-a.ma});var top=S.slice(0,3),p=pctN(top.reduce(function(s,a){return s+a.ma},0),tot);
+  H.push('Los 3 principales clientes (<b>'+top.map(function(a){return esc(a.nom)}).join(', ')+'</b>) concentran el <b>'+p+'%</b> del monto autorizado.'+(p>=60?' Conviene diversificar la cartera.':''))}
+ var ab=(Ctodas||C).filter(function(x){return x.estatus==='abierta'}),ab30=ab.filter(function(x){return dias(x.fecha)>30});
+ if(ab.length)H.push('Hay <b>'+mx(sum(ab))+'</b> en '+ab.length+' cotizaciones sin respuesta del cliente; <b>'+ab30.length+'</b> llevan más de 30 días ('+mx(sum(ab30))+').');
+ if(re.length){var M={};re.forEach(function(x){var k=x.motivo_rechazo||'Sin motivo';M[k]=(M[k]||0)+1});var k=Object.keys(M).sort(function(a,b){return M[b]-M[a]})[0];
+  H.push('Motivo principal de no autorización: <b>'+esc(k)+'</b> ('+pctN(M[k],re.length)+'% de los casos).'+(k==='Por definir'?' Falta registrar el motivo real en varias.':''))}
+ var mA=ac.filter(function(x){return x.monto>0}),mR=re.filter(function(x){return x.monto>0});
+ if(mA.length>=5&&mR.length>=5){var med=function(L){var v=L.map(function(x){return+x.monto}).sort(function(a,b){return a-b});return v[Math.floor(v.length/2)]};
+  var d=Math.round((med(mR)/med(mA)-1)*100);if(Math.abs(d)>=15)H.push('Las cotizaciones no autorizadas son en mediana <b>'+Math.abs(d)+'% '+(d>0?'más altas':'más bajas')+'</b> que las autorizadas ('+mx(med(mR))+' vs '+mx(med(mA))+').')}
+ var seg=segmentos(statsClientes(C),Cprev);
+ if(seg.poco.length)H.push('Clientes que cotizan seguido y autorizan poco: <b>'+seg.poco.slice(0,3).map(function(a){return esc(a.nom)+' ('+a.n+' cotizaciones, '+(a.tasa==null?'0':Math.round(a.tasa*100))+'%)'}).join('; ')+'</b>. Revisar precio o si solo comparan.');
+ if(seg.dejaron.length)H.push('Clientes que cotizaban y en este periodo no han pedido: <b>'+seg.dejaron.slice(0,3).map(function(a){return esc(a.nom)}).join(', ')+'</b>. Vale la pena visitarlos.');
+ if(Tter){var c=Tter.filter(function(x){return x.a_tiempo!=null}),a=c.filter(function(x){return x.a_tiempo}).length;if(c.length)H.push('Se entregó a tiempo el <b>'+pctN(a,c.length)+'%</b> de las OT terminadas ('+a+' de '+c.length+').')}
+ if(Tact){var at=Tact.filter(function(x){return x.fecha_entrega<hoy()}).sort(function(a,b){return a.fecha_entrega<b.fecha_entrega?-1:1});
+  if(at.length)H.push('<b>'+at.length+'</b> OT activas están atrasadas; la más antigua es la OT '+esc(at[0].ot)+' con <b>'+dias(at[0].fecha_entrega)+' días</b> de atraso.')}
+ return H;
+}
+function seccionClientes(C,Cprev){
+ var S=statsClientes(C),g=segmentos(S,Cprev);
+ return'<div class="sec"><h4>Análisis de clientes</h4><div class="charts">'+
+  '<div class="ch"><h4>Clientes con más cotizaciones</h4><p class="dim">Y qué porcentaje autorizan</p><div class="tbl" style="border:0">'+tablaCli(g.mas,['n','tasa','ma'])+'</div></div>'+
+  '<div class="ch"><h4>Cotizan seguido y autorizan poco</h4><p class="dim">4+ cotizaciones y 30% o menos autorizado, o 5+ sin ninguna autorizada</p><div class="tbl" style="border:0">'+tablaCli(g.poco,['n','cont','tasa','motP'])+'</div></div>'+
+  '<div class="ch"><h4>Mayor tasa de autorización</h4><p class="dim">Con al menos 4 cotizaciones contestadas</p><div class="tbl" style="border:0">'+tablaCli(g.buenos,['cont','tasa','ma'])+'</div></div>'+
+  (Cprev?'<div class="ch"><h4>Dejaron de cotizar</h4><p class="dim">Cotizaron 3+ veces el periodo anterior y ninguna en este</p><div class="tbl" style="border:0">'+tablaCli(g.dejaron,['n','ma'])+'</div></div>':'')+
+ '</div></div>';
+}
+// ---------- presentaciones ----------
+function rangoDe(k){var h=hoy(),y=h.slice(0,4),d=new Date(h+'T12:00:00');
+ if(k==='ytd')return{d:y+'-01-01',h:h,t:'Año '+y+' al '+fd(h)};
+ if(k==='mes')return{d:h.slice(0,8)+'01',h:h,t:MESES[+h.slice(5,7)-1]+' '+y+' al '+fd(h)};
+ if(k==='sem'){var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return{d:d.toISOString().slice(0,10),h:h,t:'Semana del '+fd(d.toISOString().slice(0,10))+' al '+fd(h)}}
+ if(k==='u30'){d.setDate(d.getDate()-29);return{d:d.toISOString().slice(0,10),h:h,t:'Últimos 30 días al '+fd(h)}}
+ if(k==='todo')return{d:'1900-01-01',h:h,t:'Todo el historial al '+fd(h)};
+ return{d:k+'-01-01',h:k+'-12-31',t:'Año '+k};
+}
+function rangoPrevio(r){var a=new Date(r.d+'T12:00:00'),b=new Date(r.h+'T12:00:00'),n=Math.round((b-a)/864e5)+1;if(n>3000)return null;
+ var pb=new Date(a);pb.setDate(pb.getDate()-1);var pa=new Date(pb);pa.setDate(pa.getDate()-n+1);
+ if(n>=360){pa=new Date(a);pa.setFullYear(pa.getFullYear()-1);pb=new Date(b);pb.setFullYear(pb.getFullYear()-1)}
+ return{d:pa.toISOString().slice(0,10),h:pb.toISOString().slice(0,10)}}
+function enR(f,r){return!!f&&f>=r.d&&f<=r.h}
+function cubetas(r,L,fk,segf){
+ var n=Math.round((new Date(r.h)-new Date(r.d))/864e5)+1,keys=[],lab={},kf;
+ if(n<=31){kf=function(f){return f};for(var d=new Date(r.d+'T12:00:00');d.toISOString().slice(0,10)<=r.h;d.setDate(d.getDate()+1)){var k=d.toISOString().slice(0,10);keys.push(k);lab[k]=k.slice(8)}}
+ else if(n<=400){kf=mesKey;var d2=new Date(r.d.slice(0,7)+'-01T12:00:00');while(d2.toISOString().slice(0,7)<=r.h.slice(0,7)){var k2=d2.toISOString().slice(0,7);keys.push(k2);lab[k2]=MES3[+k2.slice(5)-1];d2.setMonth(d2.getMonth()+1)}}
+ else{kf=anioDe;var ys={};L.forEach(function(x){var f=fk(x);if(f)ys[anioDe(f)]=1});keys=Object.keys(ys).sort();keys.forEach(function(k){lab[k]=k})}
+ return keys.map(function(k){return{lab:lab[k],full:k.length===7?mesN(k):k,segs:segf(L.filter(function(x){return kf(fk(x)||'')===k}))}});
+}
+async function presentacion(){
+ var y=new Date().getFullYear();
+ var o=modal('<div class="mono">Dirección</div><h3>Generar presentación</h3>'+
+  '<label>¿De qué?</label><select class="inp" id="pA"><option value="ing">Ingeniería · todo el departamento</option><option value="cada">Ingeniería · una sección por cada ingeniero</option>'+INGS.map(function(i){return'<option value="'+i.user_id+'">Ingeniería · '+esc(i.nombre)+'</option>'}).join('')+'</select>'+
+  '<label>Periodo</label><select class="inp" id="pP"><option value="ytd">Año en curso, al día de hoy</option><option value="mes">Este mes</option><option value="sem">Esta semana</option><option value="u30">Últimos 30 días</option><option value="'+(y-1)+'">Año '+(y-1)+' completo</option><option value="todo">Todo el historial</option></select>'+
+  '<p class="dim" style="margin-top:10px">Se arma con los datos de este momento. Después puede imprimirla o guardarla como PDF. Cuando estén los demás departamentos aparecerán aquí.</p>'+
+  '<div class="acts"><button class="btn ghost" id="pX">Cancelar</button><button class="btn" id="pOk">Generar</button></div>');
+ var q=function(i){return o.querySelector('#'+i)};q('pX').onclick=function(){o.remove()};
+ q('pOk').onclick=async function(){this.disabled=true;this.textContent='Armando…';var al=q('pA').value,r=rangoDe(q('pP').value);o.remove();await armarPres(al,r)};
+}
+async function armarPres(al,r){
+ var D=await datos(),rp=rangoPrevio(r),now=new Date();
+ var cm=await todo(function(){return sb.from('intra_comentarios').select('ref_id,texto,clase,creado').eq('tipo','trabajo').order('creado')});var ult={};(cm.data||[]).forEach(function(c){ult[c.ref_id]=c});
+ var personas=al==='ing'?[null]:al==='cada'?[null].concat(INGS.map(function(i){return i.user_id})):[al];
+ var html='';
+ personas=personas.filter(function(u){return!u||D.C.some(function(x){return x.owner===u})||D.T.some(function(x){return x.owner===u})});
+ personas.forEach(function(u,ix){
+  var f=function(x){return!u||x.owner===u},nom=u?quien(u):'Ingeniería · todo el departamento';
+  var C=D.C.filter(function(x){return f(x)&&enR(x.fecha,r)}),Cp=rp?D.C.filter(function(x){return f(x)&&enR(x.fecha,rp)}):null,Ct=D.C.filter(f);
+  var Tt=D.T.filter(function(t){return f(t)&&t.estatus==='terminado'&&enR(t.terminado_en||t.fecha_entrega,r)}),Ta=D.T.filter(function(t){return f(t)&&t.estatus!=='terminado'});
+  var sum=function(L){return L.reduce(function(s,x){return s+(+x.monto||0)},0)};
+  var ac=C.filter(function(x){return x.estatus==='aceptada'}),re=C.filter(function(x){return x.estatus==='rechazada'}),ab=Ct.filter(function(x){return x.estatus==='abierta'});
+  var atr=Ta.filter(function(t){return t.fecha_entrega<hoy()}).sort(function(a,b){return a.fecha_entrega<b.fecha_entrega?-1:1});
+  var cA=Tt.filter(function(x){return x.a_tiempo!=null});
+  var H=hallazgos(C,Cp,Tt,Ta,Ct),S=statsClientes(C),g=segmentos(S,Cp);
+  var sl=function(t,b,n){return'<section class="slide"><div class="sh"><span>'+esc(t)+'</span><small>'+esc(nom)+' · '+esc(r.t)+'</small></div><div class="sb">'+b+'</div><div class="sf">Capricornio · Oleohidráulica Especializada de Irapuato · Confidencial · '+n+'</div></section>'};
+  var n=0,nx=function(){return++n};
+  html+='<section class="slide portada"><div><div class="mono">Reporte de Dirección</div><h1>'+esc(nom)+'</h1><p>'+esc(r.t)+'</p><p class="dim">Generado el '+now.toLocaleString('es-MX',{dateStyle:'long',timeStyle:'short'})+'</p></div><div class="sf">Capricornio · Oleohidráulica Especializada de Irapuato · Confidencial</div></section>';
+  html+=sl('Resumen ejecutivo',kpis([['Cotizado',mxc(sum(C)),C.length+' cotizaciones'],['Autorizado',mxc(sum(ac)),ac.length+' cotizaciones'],['Tasa de autorización',pct(ac.length,ac.length+re.length),'de las contestadas'],
+   ['Sin respuesta (hoy)',mxc(sum(ab)),ab.length+' cotizaciones'],['OT terminadas',Tt.length,cA.length?pct(cA.filter(function(x){return x.a_tiempo}).length,cA.length)+' a tiempo':''],['OT activas (hoy)',Ta.length,atr.length+' atrasadas']])+
+   '<div class="hall">'+(H.length?'<ul>'+H.map(function(h){return'<li>'+h+'</li>'}).join('')+'</ul>':'<p class="dim">Sin datos suficientes en el periodo.</p>')+'</div>',nx());
+  html+=sl('Cotizaciones',
+   '<div class="two2"><div class="ch"><h4>Monto cotizado y respuesta del cliente</h4>'+chartV(cubetas(r,C,function(x){return x.fecha},function(L){var s={a:0,b:0,c:0};L.forEach(function(x){s[x.estatus==='aceptada'?'a':x.estatus==='abierta'?'b':'c']+=+x.monto||0});return[{v:s.a,c:ST.aceptada,n:'Autorizado'},{v:s.b,c:ST.abierta,n:'Sin respuesta'},{v:s.c,c:ST.rechazada,n:'No autorizado'}]}),{fmt:mxc,tot:true,H:360})+leyenda([['Autorizado',ST.aceptada],['Sin respuesta',ST.abierta],['No autorizado',ST.rechazada]])+'</div>'+
+   '<div class="ch"><h4>Motivos de no autorización</h4>'+chartH(cuenta(re,function(x){return x.motivo_rechazo||'Sin motivo'}),null,'#257de0')+'</div></div>',nx());
+  html+=sl('Clientes',
+   '<div class="two2"><div class="ch"><h4>Principales clientes por monto autorizado</h4>'+chartH(topCli(ac),mxc,'#257de0')+'</div>'+
+   '<div class="ch"><h4>Cotizan seguido y autorizan poco</h4><div class="tbl" style="border:0">'+tablaCli(g.poco.slice(0,8),['n','tasa','motP'])+'</div></div></div>',nx());
+  html+=sl('Clientes · comportamiento',
+   '<div class="two2"><div class="ch"><h4>Clientes con más cotizaciones</h4><div class="tbl" style="border:0">'+tablaCli(g.mas.slice(0,8),['n','tasa','ma'])+'</div></div>'+
+   '<div class="ch"><h4>'+(g.dejaron.length?'Dejaron de cotizar vs. periodo anterior':'Mayor tasa de autorización')+'</h4><div class="tbl" style="border:0">'+(g.dejaron.length?tablaCli(g.dejaron,['n','ma']):tablaCli(g.buenos,['cont','tasa','ma']))+'</div></div></div>',nx());
+  if(!u){var I=INGS.map(function(i){var w=function(x){return x.owner===i.user_id};var c=C.filter(w),a=c.filter(function(x){return x.estatus==='aceptada'}),rr=c.filter(function(x){return x.estatus==='rechazada'}),t=Tt.filter(w),tc=t.filter(function(x){return x.a_tiempo!=null}),ta=Ta.filter(w);
+    return{i:i,c:c,a:a,rr:rr,t:t,tc:tc,ta:ta}}).filter(function(z){return z.c.length||z.ta.length||z.t.length});
+   html+=sl('Desempeño por ingeniero','<div class="two2"><div class="ch"><h4>Monto autorizado</h4>'+chartH(I.map(function(z){return{l:z.i.nombre,v:sum(z.a),c:colorIng(z.i.user_id)}}).sort(function(a,b){return b.v-a.v}),mxc)+'</div>'+
+    '<div class="ch"><h4>Comparativo</h4><div class="tbl" style="border:0"><table><tr><th>Ingeniero</th><th class="num">Cotiz.</th><th class="num">% autoriz.</th><th class="num">OT term.</th><th class="num">% a tiempo</th><th class="num">Atrasadas</th></tr>'+
+    I.map(function(z){return'<tr><td>'+esc(z.i.nombre)+'</td><td class="num">'+z.c.length+'</td><td class="num">'+pct(z.a.length,z.a.length+z.rr.length)+'</td><td class="num">'+z.t.length+'</td><td class="num">'+pct(z.tc.filter(function(x){return x.a_tiempo}).length,z.tc.length)+'</td><td class="num">'+z.ta.filter(function(x){return x.fecha_entrega<hoy()}).length+'</td></tr>'}).join('')+'</table></div></div></div>',nx())}
+  html+=sl('Entregas',
+   '<div class="two2"><div class="ch"><h4>OT terminadas: a tiempo vs. tarde</h4>'+chartV(cubetas(r,Tt,function(t){return t.terminado_en||t.fecha_entrega},function(L){var a=0,b=0;L.forEach(function(x){if(x.a_tiempo===true)a++;else if(x.a_tiempo===false)b++});return[{v:a,c:'#0aac23',n:'A tiempo'},{v:b,c:'#dc3c3d',n:'Tarde'}]}),{tot:true,H:360})+leyenda([['A tiempo','#0aac23'],['Tarde','#dc3c3d']])+'</div>'+
+   '<div class="ch"><h4>OT atrasadas hoy y por qué</h4><div class="tbl" style="border:0"><table><tr><th>OT</th><th>Cliente</th><th class="num">Días</th><th>¿Por qué?</th></tr>'+
+   (atr.slice(0,9).map(function(t){var w=ult[t.id],pq=t.estatus==='pausado'?'En pausa: '+(t.motivo_pausa||''):w?w.texto:(t.notas||'');return'<tr><td>'+esc(t.ot)+'</td><td>'+esc(cliN(t.cliente_id))+'</td><td class="num">'+dias(t.fecha_entrega)+'</td><td>'+(pq?esc(pq.slice(0,90)):'<span class="dim">Sin explicación</span>')+'</td></tr>'}).join('')||'<tr><td colspan="4" class="dim">Ninguna.</td></tr>')+'</table></div>'+(atr.length>9?'<p class="dim">y '+(atr.length-9)+' más</p>':'')+'</div></div>',nx());
+  var seg=ab.slice().sort(function(a,b){return(+b.monto||0)-(+a.monto||0)}).slice(0,10);
+  html+=sl('Seguimiento: cotizaciones sin respuesta','<div class="tbl"><table><tr><th>Folio</th><th>Cliente</th><th>Descripción</th><th class="num">Monto</th><th class="num">Días</th>'+(u?'':'<th>Ingeniero</th>')+'</tr>'+
+   (seg.map(function(x){return'<tr><td>'+esc(x.folio)+'</td><td>'+esc(cliN(x.cliente_id))+'</td><td>'+esc((x.descripcion||'').slice(0,60))+'</td><td class="num">'+mx(x.monto,x.moneda)+'</td><td class="num">'+dias(x.fecha)+'</td>'+(u?'':'<td>'+esc(quien(x.owner))+'</td>')+'</tr>'}).join('')||'<tr><td colspan="6" class="dim">Ninguna.</td></tr>')+'</table></div><p class="dim" style="margin-top:8px">Las 10 de mayor monto. Total sin respuesta: '+mx(sum(ab))+' en '+ab.length+' cotizaciones.</p>',nx());
+ });
+ var w=document.createElement('div');w.id='pres';
+ w.innerHTML='<div class="pbar"><b>Presentación</b><span style="flex:1"></span><button class="btn sm" id="prP">Imprimir / guardar PDF</button><button class="btn ghost sm" id="prX">Cerrar</button></div><div class="pdeck">'+html+'</div>';
+ document.body.appendChild(w);document.body.classList.add('con-pres');
+ w.querySelector('#prX').onclick=function(){w.remove();document.body.classList.remove('con-pres')};
+ w.querySelector('#prP').onclick=function(){window.print()};
+ A.log('presentacion',al+' · '+r.t);
+}
+
 // Resumen para la portada de Dirección
 async function mini(api,el){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
@@ -587,11 +929,12 @@ async function mini(api,el){
  var ac=C.filter(function(x){return x.estatus==='aceptada'}),re=C.filter(function(x){return x.estatus==='rechazada'}),ab=D.C.filter(function(x){return x.estatus==='abierta'});
  var act=D.T.filter(function(t){return t.estatus!=='terminado'}),atr=act.filter(function(t){return t.fecha_entrega<hoy()});
  var cols=[];for(var m=1;m<=12;m++){var k=y+'-'+(m<10?'0':'')+m,s=0,g=0;C.forEach(function(x){if(mesKey(x.fecha)===k){s+=+x.monto||0;if(x.estatus==='aceptada')g+=+x.monto||0}});
-  cols.push({lab:MES3[m-1],full:mesN(k),segs:[{v:g,c:ST.aceptada,n:'Ganado'},{v:s-g,c:'#3A3F47',n:'Cotizado no ganado'}]})}
- el.innerHTML=kpis([['Cotizado '+y,mxc(sum(C)),C.length+' cotizaciones'],['Ganado '+y,mxc(sum(ac)),'Aceptación '+pct(ac.length,ac.length+re.length)],['Sin respuesta del cliente',mxc(sum(ab)),ab.length+' abiertas (todos los años)'],['OT activas',act.length,atr.length+' atrasadas']])+
-  '<div class="charts"><div class="ch"><h4>Ingeniería · cotizado y ganado por mes, '+y+'</h4><p class="dim">Pase el cursor para ver montos</p>'+chartV(cols,{fmt:mxc,tot:true,aria:'Cotizado y ganado'})+leyenda([['Ganado',ST.aceptada],['Cotizado no ganado','#3A3F47']])+'</div>'+
-  '<div class="ch"><h4>Ganado por ingeniero, '+y+'</h4><p class="dim">Monto aceptado</p>'+chartH(INGS.map(function(i){return{l:i.nombre,v:sum(ac.filter(function(x){return x.owner===i.user_id})),c:colorIng(i.user_id)}}).filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v}),mxc)+'</div></div>'+
-  '<button class="btn ghost sm" id="mVer">Ver indicadores completos de Ingeniería →</button>';
+  cols.push({lab:MES3[m-1],full:mesN(k),segs:[{v:g,c:ST.aceptada,n:'Autorizado'},{v:s-g,c:'#3A3F47',n:'Cotizado sin autorizar'}]})}
+ el.innerHTML=kpis([['Cotizado '+y,mxc(sum(C)),C.length+' cotizaciones'],['Autorizado '+y,mxc(sum(ac)),'Tasa de autorización '+pct(ac.length,ac.length+re.length)],['Sin respuesta del cliente',mxc(sum(ab)),ab.length+' abiertas (todos los años)'],['OT activas',act.length,atr.length+' atrasadas']])+
+  '<div class="charts"><div class="ch"><h4>Ingeniería · cotizado y autorizado por mes, '+y+'</h4><p class="dim">Pase el cursor para ver montos</p>'+chartV(cols,{fmt:mxc,tot:true,aria:'Cotizado y autorizado'})+leyenda([['Autorizado',ST.aceptada],['Cotizado sin autorizar','#3A3F47']])+'</div>'+
+  '<div class="ch"><h4>Monto autorizado por ingeniero, '+y+'</h4><p class="dim">Cotizaciones autorizadas</p>'+chartH(INGS.map(function(i){return{l:i.nombre,v:sum(ac.filter(function(x){return x.owner===i.user_id})),c:colorIng(i.user_id)}}).filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v}),mxc)+'</div></div>'+
+  '<button class="btn ghost sm" id="mVer">Ver indicadores completos de Ingeniería →</button> <button class="btn sm" id="mPres">Generar presentación</button>';
+ el.querySelector('#mPres').onclick=presentacion;
  el.querySelector('#mVer').onclick=function(){TAB='ind';ANIO=y;ING='todos';var n=document.querySelector('.nav[data-a="ingenieria"]');if(n)n.click()};
 }
 
