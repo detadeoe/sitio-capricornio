@@ -146,7 +146,24 @@ function open(a){
  if(a==='resumen')return resumen();
  area(a);
 }
+function api(){return{sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs}}
+function direccion(){
+ $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Dirección</h2></div></div>'+
+  '<p style="color:var(--tx2);margin:-10px 0 24px">Herramientas de Dirección para ver toda la empresa.</p>'+
+  '<div class="grid" id="dirAcc">'+
+   '<div class="card" style="cursor:pointer" data-go="resumen"><span class="tag">Abrir</span><h3>Resumen general</h3><p>Números del año, gráficas y bitácora de accesos.</p></div>'+
+   '<div class="card" style="cursor:pointer" data-go="ind"><span class="tag">Abrir</span><h3>Indicadores de Ingeniería</h3><p>Cotizaciones, clientes, entregas y comparativo por ingeniero.</p></div>'+
+   '<div class="card" style="cursor:pointer" data-go="pres"><span class="tag">Abrir</span><h3>Generar presentación</h3><p>Reporte al día de hoy, de Ingeniería o por persona, para imprimir o guardar en PDF.</p></div>'+
+  '</div>'+
+  '<div class="sec"><h4>Documentos de Dirección</h4><p style="color:var(--tx3);font-size:.85rem;margin:-6px 0 12px">Carpeta privada: solo Dirección la ve. Úsela para actas, contratos, estados financieros, documentos legales o lo que quiera guardar aparte. No es obligatorio usarla.</p><div id="docs"></div></div>';
+ $('dirAcc').onclick=function(e){var c=e.target.closest('[data-go]');if(!c)return;var g=c.dataset.go;
+  if(g==='resumen')return open('resumen');
+  if(g==='ind'&&window.INGE){INGE.irA('ind');return open('ingenieria')}
+  if(g==='pres'&&window.INGE)INGE.presentar(api())};
+ docs();
+}
 function area(a){
+ if(a==='direccion')return direccion();
  if(a==='ingenieria'&&window.INGE){return INGE.render({sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs})}
  var A=AREAS.filter(function(x){return x.id===a})[0];
  var mods=MODULOS[a].filter(function(m){return m!=='Documentos'});
@@ -154,8 +171,8 @@ function area(a){
   '<div class="top"><div><div class="mono">Área</div><h2>'+esc(A.n)+'</h2></div></div>'+
   '<p style="color:var(--tx2);margin:-10px 0 24px">'+esc(A.d)+'</p>'+
   '<div class="sec"><h4>'+(esDir()?'Documentos por persona':'Mis documentos y fotos')+'</h4><p style="color:var(--tx3);font-size:.85rem;margin:-6px 0 12px">'+(esDir()?'Dirección ve las carpetas de todo el personal del área.':'Solo usted y Dirección pueden ver esta carpeta.')+'</p><div id="docs"></div></div>'+
-  '<div class="sec"><h4>Módulos del área</h4><div class="grid">'+
-   mods.map(function(m){return'<div class="card soon"><span class="tag gray">Próximamente</span><h3>'+esc(m)+'</h3><p>Este módulo lo iremos armando con el área.</p></div>'}).join('')+
+  '<div class="sec"><h4>Lo que tendrá esta área</h4><div class="grid">'+
+   mods.map(function(m){return'<div class="card soon"><span class="tag gray">En preparación</span><h3>'+esc(m)+'</h3><p>Esta parte del área aún no está activa; la armaremos junto con el personal del área.</p></div>'}).join('')+
   '</div></div>';
  docs();
 }
@@ -229,7 +246,7 @@ async function nuevaCarpeta(){
  if(r.error)alert(msg(r.error));else{log('carpeta',p.replace('/.carpeta',''));docs()}
 }
 async function subir(fl){
- if(!fl||!fl.length)return;if(esDir()&&!PATH){alert('Abra primero la carpeta de una persona o cree una carpeta.');return}var base=raiz()+'/'+(PATH?PATH+'/':''),k=0;
+ if(!fl||!fl.length)return;if(esDir()&&!PATH&&CUR!=='direccion'){alert('Abra primero la carpeta de una persona o cree una carpeta.');return}var base=raiz()+'/'+(PATH?PATH+'/':''),k=0;
  for(var f of fl){
   if(f.size>50*1024*1024){alert('“'+f.name+'” pesa más de 50 MB y no se subió.');continue}
   $('pg').style.width=Math.round(k/fl.length*100)+'%';

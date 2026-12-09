@@ -981,5 +981,6 @@ async function mini(api,el){
 }
 
 var _pendPrev=0;if(window.OFF)OFF.escucha(function(e){if(_pendPrev>0&&e.pendientes===0&&!e.enviando&&A&&document.getElementById('ibody'))render(A);_pendPrev=e.pendientes});
-window.INGE={render:render,mini:mini};
+async function prepara(api){A=api;sb=api.sb;$=api.$;esc=api.esc;await cargaClientes();if(!INGS.length){var cr=await sb.rpc('intra_companeros');INGS=(cr.data||[]).filter(function(x){return x.departamento==='ingenieria'&&x.user_id}).sort(function(a,b){return a.nombre<b.nombre?-1:1})}}
+window.INGE={render:render,mini:mini,irA:function(t){TAB=t},presentar:async function(api){await prepara(api);presentacion()}};
 })();
