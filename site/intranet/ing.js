@@ -37,7 +37,7 @@ var css=document.createElement('style');css.textContent=
 document.head.appendChild(css);
 
 var A, sb, $, esc, TAB='cot', FILT='abierta', Q='', CLIS=[], MIS=[];
-var MOTIVOS=['Precio','Tiempo de entrega','Se fue con otro proveedor','El cliente canceló el proyecto','Sin presupuesto del cliente','Especificación / alcance distinto','Otro'];
+var MOTIVOS=['Precio','Tiempo de entrega','Se fue con otro proveedor','El cliente canceló el proyecto','Sin presupuesto del cliente','Especificación / alcance distinto','Equipo sin reparación','Por definir','Otro'];
 function mx(n,m){if(n==null||n==='')return'—';return new Intl.NumberFormat('es-MX',{style:'currency',currency:m||'MXN',maximumFractionDigits:2}).format(n)}
 function fd(d){if(!d)return'—';var p=String(d).slice(0,10).split('-');return p[2]+'/'+p[1]+'/'+p[0]}
 function hoy(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
@@ -50,7 +50,8 @@ function modal(html){var o=document.createElement('div');o.className='ov';o.inne
  o.addEventListener('mousedown',function(e){if(e.target===o)o.remove()});document.body.appendChild(o);return o}
 function err(e){alert((e&&e.message)||e)}
 
-async function cargaClientes(){var r=await sb.from('intra_clientes').select('*').eq('activo',true).order('empresa').order('planta');CLIS=r.data||[]}
+async function todo(mk){var out=[],i=0;while(true){var r=await mk().range(i,i+999);if(r.error)return r;out=out.concat(r.data||[]);if(!r.data||r.data.length<1000)break;i+=1000}return{data:out}}
+async function cargaClientes(){var r=await todo(function(){return sb.from('intra_clientes').select('*').eq('activo',true).order('empresa').order('planta').order('id')});CLIS=r.data||[]}
 function selCli(id,sel){return'<select class="inp" id="'+id+'"><option value="">— Seleccione cliente / planta —</option>'+
  CLIS.map(function(c){return'<option value="'+c.id+'"'+(c.id==sel?' selected':'')+'>'+esc(c.empresa+(c.planta?' · '+c.planta:''))+'</option>'}).join('')+
  '<option value="__nuevo">+ Agregar cliente / planta nueva…</option></select>'}
@@ -75,7 +76,7 @@ function hookCli(sel){sel.addEventListener('change',async function(){if(sel.valu
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Ingeniería</h2></div></div>'+
-  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos activos'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
+  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos activos'],['hist','Historial 2019–2025'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
    return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="ibody"></div>';
  $('itabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await cargaClientes();
@@ -83,12 +84,13 @@ async function render(api){
  if(TAB==='trab')return trabajos();
  if(TAB==='cli')return clientes();
  if(TAB==='ind')return indicadores();
+ if(TAB==='hist')return historial();
  $('ibody').innerHTML='<p class="dim" style="margin:-6px 0 12px">'+(A.esDir()?'Dirección ve las carpetas de todo el personal del área.':'Solo usted y Dirección pueden ver esta carpeta.')+'</p><div id="docs"></div>';A.docs();
 }
 
 // ---------- cotizaciones ----------
 async function cotizaciones(){
- var r=await sb.from('intra_cotizaciones').select('*').order('fecha',{ascending:false}).order('id',{ascending:false}).limit(2000);
+ var r=await todo(function(){return sb.from('intra_cotizaciones').select('*').order('fecha',{ascending:false}).order('id',{ascending:false})});
  if(r.error)return $('ibody').innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';
  MIS=r.data||[];
  var n={abierta:0,aceptada:0,rechazada:0};MIS.forEach(function(x){n[x.estatus]++});
@@ -202,7 +204,10 @@ function verCot(id){
   '<div class="kv"><div>Cliente</div><div>'+esc(cliN(x.cliente_id))+'</div><div>Descripción</div><div>'+esc(x.descripcion)+'</div>'+
   '<div>Monto</div><div>'+mx(x.monto,x.moneda)+'</div><div>Fecha</div><div>'+fd(x.fecha)+'</div><div>Ingeniero</div><div>'+esc(quien(x.owner))+'</div>'+
   '<div>Estatus</div><div><span class="st '+(x.estatus==='abierta'?'ab':x.estatus==='aceptada'?'ac':'re')+'">'+x.estatus+'</span>'+(x.estatus==='abierta'?' <span class="dim">· '+dias(x.fecha)+' días sin respuesta</span>':'')+'</div>'+
-  (x.motivo_rechazo?'<div>Motivo de rechazo</div><div><b>'+esc(x.motivo_rechazo)+'</b>'+(x.detalle_rechazo?'<br>'+esc(x.detalle_rechazo):'')+'</div>':'')+'</div>'+
+  (x.motivo_rechazo?'<div>Motivo de rechazo</div><div><b>'+esc(x.motivo_rechazo)+'</b>'+(x.detalle_rechazo?'<br>'+esc(x.detalle_rechazo):'')+'</div>':'')+
+  (x.total_con_iva?'<div>Total con IVA</div><div>'+mx(x.total_con_iva,x.moneda)+'</div>':'')+(x.condiciones_pago?'<div>Pago</div><div>'+esc(x.condiciones_pago)+'</div>':'')+
+  (x.tiempo_entrega?'<div>Tiempo de entrega</div><div>'+esc(x.tiempo_entrega)+'</div>':'')+(x.revision?'<div>Revisión</div><div>'+esc(x.revision)+'</div>':'')+'</div>'+
+  '<div id="vPart"></div><div id="vMat"></div>'+
   '<div class="acts" style="justify-content:flex-start">'+(x.archivo?'<button class="btn ghost sm" id="vA">Ver archivo</button>':'')+
   (own&&x.estatus==='abierta'?'<button class="btn sm" id="vAc">✓ Aceptada</button><button class="btn ghost sm" id="vRe">✕ Rechazada</button><button class="btn ghost sm" id="vSg">Registrar seguimiento</button>':'')+
   (own?'<button class="btn ghost sm" id="vCo">'+(x.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+
@@ -211,7 +216,7 @@ function verCot(id){
  var q=function(i){return o.querySelector('#'+i)};
  q('vX').onclick=function(){o.remove()};
  if(q('vA'))q('vA').onclick=function(){abrirArchivo(x.archivo)};
- hilo('cotizacion',x.id,q('vH'));
+ hilo('cotizacion',x.id,q('vH'));detalleCot(x,q('vPart'),q('vMat'));
  if(q('vCo'))q('vCo').onclick=async function(){var r=await sb.from('intra_cotizaciones').update({compartida:!x.compartida}).eq('id',x.id);if(r.error)return err(r.error);o.remove();cotizaciones()};
  if(q('vDel'))q('vDel').onclick=async function(){if(!confirm('¿Eliminar la cotización '+x.folio+'? No se puede deshacer.'))return;
   var r=await sb.from('intra_cotizaciones').delete().eq('id',x.id);if(r.error)return err(r.error);if(x.archivo)await sb.storage.from('intranet').remove([x.archivo]);A.log('cotizacion_baja',x.folio);o.remove();cotizaciones()};
@@ -272,10 +277,10 @@ function semaforo(t){
  return'<span class="sem v"><i></i>A tiempo · '+d+' días</span>';
 }
 async function trabajos(){
- var r=await sb.from('intra_trabajos').select('*').order('fecha_entrega').limit(2000);
+ var r=await todo(function(){return sb.from('intra_trabajos').select('*').order('fecha_entrega').order('id')});
  if(r.error)return $('ibody').innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';
  TRAB=r.data||[];var byId={};TRAB.forEach(function(t){byId[t.id]=t});
- function falta(t){return !t.cotizacion_id||(t.autorizacion==='orden_compra'&&!t.oc_archivo)}
+ function falta(t){if(t.origen==='carga_inicial'&&t.estatus==='terminado')return false;return !t.cotizacion_id||(t.autorizacion==='orden_compra'&&!t.oc_archivo)}
  var c={curso:0,atr:0,pau:0,ter:0,doc:0};TRAB.forEach(function(t){if(falta(t))c.doc++;if(t.estatus==='terminado')c.ter++;else{c.curso++;if(t.estatus==='pausado')c.pau++;if(dias(hoy(),t.fecha_entrega)<0)c.atr++}});
  $('ibody').innerHTML='<div class="tool">'+[['curso','En curso',c.curso],['atr','Atrasados',c.atr],['pau','En pausa',c.pau],['ter','Terminados',c.ter],['doc','Faltan documentos',c.doc]].map(function(f){
    return'<button class="chip'+(TF===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<b>'+f[2]+'</b></button>'}).join('')+
@@ -297,8 +302,13 @@ function verTrab(id,byId){
   '<div class="kv"><div>Cliente</div><div>'+esc(cliN(t.cliente_id))+'</div><div>Descripción</div><div>'+esc(t.descripcion)+'</div>'+
   '<div>Autorización</div><div>'+({orden_compra:'Orden de compra',telefonica:'Telefónica',correo:'Correo / WhatsApp',mostrador:'Trabajo de la calle'}[t.autorizacion]||'—')+(t.oc_numero?' · OC '+esc(t.oc_numero):'')+'</div><div>Inicio</div><div>'+fd(t.fecha_inicio)+'</div><div>Entrega</div><div>'+fd(t.fecha_entrega)+' · '+semaforo(t)+'</div>'+
   (t.ot_asociada?'<div>Ligada a</div><div>OT '+esc(byId[t.ot_asociada]?byId[t.ot_asociada].ot:'#'+t.ot_asociada)+'</div>':'')+
+  (t.fecha_ingreso?'<div>Ingreso</div><div>'+fd(t.fecha_ingreso)+'</div>':'')+(t.plazo_dias?'<div>Plazo</div><div>'+t.plazo_dias+' días</div>':'')+
+  (t.revisor?'<div>Revisó</div><div>'+esc(t.revisor)+'</div>':'')+(t.tornero?'<div>Tornero</div><div>'+esc(t.tornero)+'</div>':'')+
+  (t.etapa?'<div>Etapa</div><div>'+esc({revision:'Revisión',autorizacion:'Autorización',produccion:'Producción',ensamble:'Ensamble',terminado:'Terminado'}[t.etapa])+'</div>':'')+
+  (t.estatus==='terminado'&&t.a_tiempo!=null?'<div>Entrega</div><div>'+(t.a_tiempo?'<span class="st ac">A tiempo</span>':'<span class="st re">Tarde</span>')+(t.terminado_en?' · '+fd(t.terminado_en):'')+'</div>':'')+
+  (t.notas?'<div>Notas</div><div>'+esc(t.notas)+'</div>':'')+
   '<div>Ingeniero</div><div>'+esc(quien(t.owner))+'</div><div>Estatus</div><div>'+(t.estatus==='pausado'?'<span class="st pa">En pausa</span> '+esc(t.motivo_pausa||''):t.estatus==='terminado'?'<span class="st te">Terminado</span>':'<span class="st ac">Activo</span>')+'</div></div>'+
-  '<div class="acts" style="justify-content:flex-start">'+(t.oc_archivo?'<button class="btn ghost sm" id="wA">Ver orden de compra</button>':'')+
+  '<div class="acts" style="justify-content:flex-start">'+(t.cotizacion_id?'<button class="btn ghost sm" id="wVc">Ver cotización</button>':'')+(t.oc_archivo?'<button class="btn ghost sm" id="wA">Ver orden de compra</button>':'')+
   (own&&!t.cotizacion_id?'<button class="btn sm" id="wAc">+ Adjuntar cotización</button>':'')+(own&&!t.oc_archivo?'<button class="btn sm" id="wAo">+ Adjuntar orden de compra / autorización</button>':'')+
   (own&&t.estatus==='activo'?'<button class="btn ghost sm" id="wP">Pausar</button>':'')+(own&&t.estatus==='pausado'?'<button class="btn sm" id="wR">Reanudar</button>':'')+
   (own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
@@ -308,6 +318,7 @@ function verTrab(id,byId){
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
+ if(q('wVc'))q('wVc').onclick=async function(){var r=await sb.from('intra_cotizaciones').select('*').eq('id',t.cotizacion_id).single();if(r.error)return err(r.error);MIS=[r.data];o.remove();verCot(r.data.id)};
  if(q('wAc'))q('wAc').onclick=function(){o.remove();adjCot(t)};
  if(q('wAo'))q('wAo').onclick=function(){o.remove();adjOc(t)};
  if(q('wP'))q('wP').onclick=function(){var m=prompt('¿Por qué se pausa la OT '+t.ot+'? (obligatorio)');if(!m||!m.trim())return;upd({estatus:'pausado',motivo_pausa:m.trim()},'Pausa: '+m.trim(),'pausa')()};
@@ -317,6 +328,28 @@ function verTrab(id,byId){
  if(q('wC'))q('wC').onclick=upd({compartida:!t.compartida});
 }
 
+async function detalleCot(x,bp,bm){
+ var p=await sb.from('intra_cot_partidas').select('cantidad,descripcion,importe').eq('cotizacion_id',x.id).order('orden');
+ if(p.data&&p.data.length)bp.innerHTML='<div class="mono" style="margin:14px 0 6px">Partidas</div><div class="tbl"><table><tr><th class="num">Cant.</th><th>Concepto</th><th class="num">Importe</th></tr>'+
+  p.data.map(function(r){return'<tr><td class="num">'+(r.cantidad==null?'':+r.cantidad)+'</td><td>'+esc(r.descripcion)+'</td><td class="num">'+(r.importe==null?'':mx(r.importe,x.moneda))+'</td></tr>'}).join('')+'</table></div>';
+ var m=await sb.from('intra_cot_materiales').select('cantidad,unidad,en_stock,descripcion,precio').eq('cotizacion_id',x.id).order('orden');
+ if(m.data&&m.data.length)bm.innerHTML='<div class="mono" style="margin:14px 0 6px">Materiales requeridos</div><div class="tbl"><table><tr><th class="num">Cant.</th><th>Unidad</th><th>Material</th><th>Stock</th><th class="num">Precio</th></tr>'+
+  m.data.map(function(r){return'<tr><td class="num">'+(r.cantidad==null?'':+r.cantidad)+'</td><td>'+esc(r.unidad||'')+'</td><td>'+esc(r.descripcion)+'</td><td>'+esc(r.en_stock||'')+'</td><td class="num">'+(r.precio==null?'':mx(r.precio))+'</td></tr>'}).join('')+'</table></div>';
+}
+var HQ='';
+async function historial(){
+ var r=await todo(function(){return sb.from('intra_historial_ot').select('*').order('fecha_ingreso',{ascending:false,nullsFirst:false}).order('id')});
+ if(r.error)return $('ibody').innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';
+ var H=r.data||[];
+ $('ibody').innerHTML='<div class="tool"><input class="inp" id="hq" placeholder="Buscar OT, cliente o descripción" style="flex:1;min-width:200px" value="'+esc(HQ)+'"><span class="dim">'+H.length+' OT · solo consulta</span></div><div class="tbl" id="ht"></div>';
+ $('hq').oninput=function(){HQ=this.value;pinta()};pinta();
+ function pinta(){var q=HQ.toLowerCase();
+  var L=H.filter(function(x){return!q||(x.ot+' '+cliN(x.cliente_id)+' '+(x.descripcion||'')).toLowerCase().indexOf(q)>=0}).slice(0,400);
+  if(!L.length){$('ht').innerHTML='<div class="empty">'+(H.length?'Sin resultados.':'No hay historial registrado.')+'</div>';return}
+  $('ht').innerHTML='<table><tr><th>OT</th><th>Cliente</th><th>Descripción</th><th>Ingreso</th><th>Autorización</th><th>Terminó</th><th>Estatus</th>'+(A.esDir()?'<th>Ingeniero</th>':'')+'</tr>'+L.map(function(x){
+   return'<tr><td><b>'+esc(x.ot)+'</b></td><td>'+esc(cliN(x.cliente_id))+'</td><td>'+esc(x.descripcion||'')+'</td><td>'+fd(x.fecha_ingreso)+'</td><td>'+fd(x.fecha_autorizacion)+'</td><td>'+fd(x.fecha_termino||x.fecha_entrega)+'</td><td>'+esc((x.estatus||'').replace(/_/g,' '))+'</td>'+(A.esDir()?'<td>'+esc(quien(x.owner))+'</td>':'')+'</tr>'}).join('')+'</table>'+(L.length===400?'<div class="dim" style="padding:8px">Mostrando 400; use el buscador para encontrar más.</div>':'');
+ }
+}
 function adjCot(t){
  var o=modal('<div class="mono">OT '+esc(t.ot)+'</div><h3>Adjuntar cotización</h3>'+
   '<label>Archivo de la cotización</label><input class="inp" type="file" id="aF" accept="application/pdf,.pdf,.xlsx,.xls,.docx,.doc"><div class="dim" id="aL" style="margin-top:6px"></div>'+
@@ -363,7 +396,7 @@ async function clientes(){
 
 // ---------- indicadores (Dirección) ----------
 async function indicadores(){
- var r=await sb.from('intra_cotizaciones').select('*').limit(10000);var C=r.data||[];
+ var r=await todo(function(){return sb.from('intra_cotizaciones').select('*').order('id')});var C=r.data||[];
  var t=await sb.from('intra_trabajos').select('*').neq('estatus','terminado');var T=t.data||[];
  var agr={},mot={};
  C.forEach(function(x){var k=cliN(x.cliente_id);var a=agr[k]=agr[k]||{n:0,ab:0,ac:0,re:0,mc:0,mg:0};a.n++;
