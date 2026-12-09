@@ -1,7 +1,7 @@
 (function(){
 'use strict';
-var SB_URL='https://bgabmvynkqjotmxezbso.supabase.co';
-var SB_KEY='sb_publishable_AkJ8Hb5SJY0HbQikjOsq3A_rrGImBEd';
+var SB_URL='https://fqtpohdevmycchiyvdzi.supabase.co';
+var SB_KEY='sb_publishable_Ifq_v6sDYar2iswegewsQA_epoD5VOa';
 // la sesión vive solo en esta pestaña: al cerrar el navegador se cierra la sesión
 var sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'cap-intra'}});
 var BUCKET='intranet';
