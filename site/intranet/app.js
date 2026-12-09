@@ -3,7 +3,7 @@
 var SB_URL='https://fqtpohdevmycchiyvdzi.supabase.co';
 var SB_KEY='sb_publishable_Ifq_v6sDYar2iswegewsQA_epoD5VOa';
 // la sesión vive solo en esta pestaña: al cerrar el navegador se cierra la sesión
-var sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'cap-intra'}});
+var sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'cap-intra'},global:{fetch:(window.OFF?OFF.fetch:window.fetch.bind(window))}});
 var BUCKET='intranet';
 var AREAS=[
  {id:'direccion',n:'Dirección',d:'Resúmenes, indicadores y documentos de dirección.'},
@@ -101,19 +101,36 @@ $('fReset').addEventListener('submit',async function(ev){ev.preventDefault();
  log('cambio_contrasena');route();
 });
 document.addEventListener('click',function(ev){ if(ev.target.closest('.aSalir')){ev.preventDefault();salir()} });
-async function salir(){ if(ME)log('salida'); ME=null; await sb.auth.signOut(); sessionStorage.clear(); show('vLogin'); }
+async function salir(sinPreguntar){
+  if(window.OFF&&!sinPreguntar){var n=await OFF.pendientes();if(n&&!confirm('Hay '+n+' cambio(s) guardados en este equipo que aún no se envían (sin internet).\n\nNo se pierden: se enviarán la próxima vez que entre en este equipo.\n\n¿Cerrar sesión de todos modos?'))return}
+  if(ME)log('salida'); ME=null; if(window.OFF)await OFF.salir(); try{await sb.auth.signOut()}catch(e){} sessionStorage.clear(); show('vLogin'); }
 sb.auth.onAuthStateChange(function(evt){ if(evt==='PASSWORD_RECOVERY'){sessionStorage.setItem('cap-recovery','1');show('vReset')} });
 
 // cierre automático por inactividad (20 min)
 var idle; function tick(){clearTimeout(idle);idle=setTimeout(function(){if(ME){alertarSalida()}},20*60*1000)}
-function alertarSalida(){salir().then(function(){$('eLogin').textContent='Su sesión se cerró por inactividad.'})}
+function alertarSalida(){salir(true).then(function(){$('eLogin').textContent='Su sesión se cerró por inactividad.'})}
 ['click','keydown','mousemove','touchstart'].forEach(function(e){document.addEventListener(e,tick,{passive:true})});
 
+async function verErrores(){if(!window.OFF)return;var L=(await OFF.errores()).filter(function(x){return ME&&x.uid===ME.user_id});if(!L.length)return;
+ var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="mdl"><div class="mono">Atención</div><h3>Cambios que no se pudieron guardar</h3><p style="color:var(--tx2);font-size:.9rem">El servidor rechazó estos cambios hechos sin internet (por ejemplo, un folio que otra persona registró primero). Revíselos y captúrelos de nuevo si hace falta; después márquelos como revisados.</p>'+
+  L.map(function(x){var b='';try{var j=JSON.parse(x.body||'null');b=JSON.stringify(Array.isArray(j)?j[0]:j).slice(0,220)}catch(e){b=(x.body||'').slice(0,220)}
+   return'<div style="border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.82rem"><b>'+esc(x.method)+' · '+esc(x.url.split('/v1/')[1]||x.url).slice(0,60)+'</b> <span style="color:var(--tx3)">'+new Date(x.creado).toLocaleString('es-MX')+'</span><div style="color:var(--tx2);margin:4px 0;word-break:break-all">'+esc(b)+'</div><div style="color:#FCA5A5">'+esc(x.detalle||('Error '+x.status))+'</div><button class="btn ghost sm" data-ok="'+x.id+'" style="margin-top:6px">Revisado</button></div>'}).join('')+
+  '<div class="acts"><button class="btn ghost" id="eX">Cerrar</button></div></div>';
+ document.body.appendChild(o);o.querySelector('#eX').onclick=function(){o.remove()};
+ o.onclick=async function(e){var b=e.target.closest('[data-ok]');if(b){await OFF.borrarError(+b.dataset.ok);b.parentNode.remove()}};
+}
+window.addEventListener('unhandledrejection',function(e){var m=(e.reason&&e.reason.message)||String(e.reason||'');if(/fetch|network/i.test(m))return;if(window.OFF)OFF.aviso('Ocurrió un error: '+m.slice(0,120),'err');try{if(ME)log('error_js',m.slice(0,300))}catch(x){}});
+window.addEventListener('error',function(e){if(!e.message)return;if(window.OFF)OFF.aviso('Ocurrió un error: '+String(e.message).slice(0,120),'err');try{if(ME)log('error_js',String(e.message).slice(0,300)+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)}catch(x){}});
 // ---------- portal ----------
 function esDir(){return ME&&(ME.rol==='direccion'||ME.departamento==='direccion')}
 function areaN(id){var a=AREAS.filter(function(x){return x.id===id})[0];return a?a.n:id}
 function start(){
  show('vApp');tick();
+ if(window.OFF){OFF.inicio(ME.user_id,async function(){var s=(await sb.auth.getSession()).data.session;return s&&s.access_token});
+  if(!$('netst')){var ns=document.createElement('div');ns.id='netst';ns.className='netst';var w=document.querySelector('.who');w.insertBefore(ns,w.querySelector('.aSalir'));
+   ns.onclick=verErrores;
+   OFF.escucha(function(e){var er=(e.errores||[]).filter(function(x){return x.uid===ME.user_id});ns.className='netst'+(er.length?' err':(!e.online||e.pendientes)?' off':'');
+    ns.innerHTML='<i></i><span>'+(er.length?er.length+' cambio(s) no se pudieron guardar · ver':!e.online?'Sin internet · '+(e.pendientes?e.pendientes+' cambio(s) guardados en este equipo':'puede seguir trabajando'):e.enviando?'Enviando cambios…':e.pendientes?e.pendientes+' cambio(s) por enviar':'En línea · todo guardado')+'</span>'})}}
  if(!sessionStorage.getItem('cap-logged')){log('ingreso');sessionStorage.setItem('cap-logged','1')}
  $('wNombre').textContent=ME.nombre;
  $('wDepto').textContent=areaN(ME.departamento)+(ME.rol==='jefe'?' · Jefe de área':ME.rol==='direccion'?' · Dirección':'');

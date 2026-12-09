@@ -197,9 +197,13 @@ function filaMes(k,ncol,extra){return'<tr class="mes"><td colspan="'+ncol+'">'+m
 // ---------- pendientes automáticos ----------
 async function pendientes(el){
  if(!el)return;
- var a=await Promise.all([todo(function(){return sb.from('intra_cotizaciones').select('id,folio,cliente_id,monto,moneda,fecha,estatus,owner,actualizado').in('estatus',['abierta','aceptada']).order('id')}),
-  todo(function(){return sb.from('intra_trabajos').select('id,ot,cliente_id,cotizacion_id,fecha_entrega,estatus,autorizacion,oc_archivo,owner,origen').neq('estatus','terminado').order('id')})]);
- var C=(a[0].data||[]).filter(deIng),T=(a[1].data||[]).filter(deIng),conOt={};T.forEach(function(t){if(t.cotizacion_id)conOt[t.cotizacion_id]=1});
+ var a=await Promise.all([todo(function(){return sb.from('intra_cotizaciones').select('id,folio,cliente_id,monto,moneda,fecha,estatus,owner,actualizado,motivo_rechazo').order('id')}),
+  todo(function(){return sb.from('intra_trabajos').select('id,ot,cliente_id,cotizacion_id,fecha_inicio,fecha_entrega,estatus,autorizacion,oc_archivo,owner,origen,terminado_en').order('id')})]);
+ var C=(a[0].data||[]).filter(deIng),TT=(a[1].data||[]).filter(deIng),conOt={};TT.forEach(function(t){if(t.cotizacion_id)conOt[t.cotizacion_id]=1});
+ var T=TT.filter(function(t){return t.estatus!=='terminado'}),hoyS0=hoy();
+ var malC=C.filter(function(x){return!x.fecha||x.fecha>hoyS0||x.fecha<'2015-01-01'});
+ var malT=TT.filter(function(t){return(t.terminado_en&&t.terminado_en>hoyS0)||(t.estatus==='terminado'&&!t.terminado_en)||(t.fecha_inicio&&t.fecha_inicio>hoyS0)||(t.fecha_entrega&&(t.fecha_entrega<'2015-01-01'||t.fecha_entrega>'2035-01-01'))});
+ var porDef=C.filter(function(x){return x.estatus==='rechazada'&&x.motivo_rechazo==='Por definir'});
  var hoyS=hoy(),it=[];
  var seg=C.filter(function(x){return x.estatus==='abierta'&&dias(x.fecha)>=7}).sort(function(a,b){return(+b.monto||0)-(+a.monto||0)});
  var vence=T.filter(function(t){var d=dias(hoyS,t.fecha_entrega);return d>=0&&d<=3});
@@ -211,6 +215,8 @@ async function pendientes(el){
  if(vence.length)it.push(['Se entregan en los próximos 3 días',lst(vence,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+' · '+fd(t.fecha_entrega)+'</a>'})]);
  if(atr.length)it.push(['Atrasados: registre por qué y la nueva fecha',lst(atr,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+' · '+dias(t.fecha_entrega)+' d</a>'})]);
  if(sinOt.length)it.push(['Aceptadas sin OT liberada',lst(sinOt,function(x){return'<a data-cot="'+x.id+'">'+esc(x.folio)+'</a>'})]);
+ if(malC.length||malT.length)it.push(['Datos por corregir: fechas imposibles o faltantes',lst(malC,function(x){return'<a data-cot="'+x.id+'">Cot. '+esc(x.folio)+' · '+fd(x.fecha)+'</a>'})+lst(malT,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+'</a>'})]);
+ if(porDef.length)it.push(['No autorizadas sin motivo real (“Por definir”): registre por qué',lst(porDef,function(x){return'<a data-cot="'+x.id+'">'+esc(x.folio)+'</a>'})]);
  if(doc.length)it.push(['Trabajos sin cotización u orden de compra adjunta',lst(doc,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+'</a>'})]);
  el.innerHTML=it.length?'<details class="pend" open><summary>Pendientes de hoy · el sistema detectó '+it.length+' tipo'+(it.length>1?'s':'')+' de pendiente</summary>'+it.map(function(x){return'<div class="pi"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>'}).join('')+'</details>':'';
  el.onclick=function(e){var t=e.target.closest('[data-cot],[data-trab]');if(t)abrir(t.dataset.cot?'cot':'trab',+(t.dataset.cot||t.dataset.trab))};
@@ -425,6 +431,7 @@ function subir(base){
   if(!D.folio)return alert('Escriba el número de cotización.');
   if(!D.cliente)return alert('Seleccione el cliente / planta.');
   if(!D.descripcion)return alert('Escriba la descripción.');
+  if(!fechaOk(D.fecha,sumaDias(hoy(),{d:7})))return alert('La fecha de la cotización no es válida (¿año mal escrito?).');
   var btn=this;btn.disabled=true;btn.textContent='Guardando…';
   var pz=plazoDe(D.entrega);
   var path='ingenieria/'+(up?base.owner:A.me().user_id)+'/cotizaciones/'+(D.fecha||hoy()).slice(0,7)+'/'+limpio(D.folio)+(up?'-'+sigRev(base.revision):'')+'__'+Date.now()+'__'+limpio(f.name);
@@ -481,7 +488,7 @@ function verCot(id){
   '<div class="acts" style="justify-content:flex-start">'+(x.archivo?'<button class="btn ghost sm" id="vA">Ver archivo</button>':'')+
   (own&&x.estatus==='abierta'?'<button class="btn sm" id="vAc">✓ Aceptada</button><button class="btn ghost sm" id="vRe">✕ Rechazada</button><button class="btn ghost sm" id="vSg">Registrar seguimiento</button>':'')+
   (own?'<button class="btn ghost sm" id="vCo">'+(x.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+
-  (own?'<button class="btn ghost sm" id="vUp">↻ Actualizar cotización (nueva versión)</button>':'')+(own&&x.estatus==='rechazada'?'<button class="btn ghost sm" id="vRa">Reabrir</button>':'')+
+  (own?'<button class="btn ghost sm" id="vUp">↻ Actualizar cotización (nueva versión)</button><button class="btn ghost sm" id="vEd">Corregir datos</button>':'')+(own&&x.estatus==='rechazada'?'<button class="btn ghost sm" id="vMo">Cambiar motivo</button>':'')+(own&&x.estatus==='rechazada'?'<button class="btn ghost sm" id="vRa">Reabrir</button>':'')+
   (own&&x.estatus==='abierta'?'<button class="btn ghost sm" id="vDel">Eliminar</button>':'')+'</div>'+
   '<div class="thread" id="vH"></div><div class="acts"><button class="btn ghost" id="vX">Cerrar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};
@@ -494,8 +501,42 @@ function verCot(id){
  if(q('vSg'))q('vSg').onclick=async function(){var t=prompt('¿Qué respondió el cliente o qué seguimiento se hizo?');if(!t)return;await nota('cotizacion',x.id,'seguimiento',t);hilo('cotizacion',x.id,q('vH'))};
  if(q('vRe'))q('vRe').onclick=function(){o.remove();rechazar(x)};
  if(q('vUp'))q('vUp').onclick=function(){o.remove();subir(x)};
+ if(q('vEd'))q('vEd').onclick=function(){o.remove();editarCot(x)};
+ if(q('vMo'))q('vMo').onclick=function(){o.remove();rechazar(x)};
  if(q('vRa'))q('vRa').onclick=async function(){if(!confirm('¿Reabrir la cotización '+x.folio+'? Quedará como activa, sin respuesta.'))return;var r=await sb.from('intra_cotizaciones').update({estatus:'abierta',motivo_rechazo:null,detalle_rechazo:null,fecha_respuesta:null,actualizado:new Date().toISOString()}).eq('id',x.id);if(r.error)return err(r.error);await nota('cotizacion',x.id,'sistema','Se reabrió la cotización.');o.remove();cotizaciones()};
  if(q('vAc'))q('vAc').onclick=function(){o.remove();aceptar(x)};
+}
+function fechaOk(f,max){if(!f)return true;if(f<'2015-01-01')return false;if(max&&f>max)return false;return true}
+function editarCot(x){
+ var o=modal('<div class="mono">Cotización '+esc(x.folio)+'</div><h3>Corregir datos</h3><p class="dim" style="margin-top:-8px">Para cambios de precio use “Actualizar cotización”, así queda la versión anterior.</p>'+
+  '<div class="two"><div><label>Fecha de la cotización</label><input class="inp" type="date" id="eFe" value="'+(x.fecha||'')+'"></div><div><label>Cliente / planta</label><div>'+selCli('eCl',x.cliente_id)+'</div></div></div>'+
+  '<label>Descripción</label><textarea class="inp" id="eDe">'+esc(x.descripcion||'')+'</textarea>'+
+  '<div class="two"><div><label>Tiempo de entrega</label><input class="inp" id="eEn" value="'+esc(x.tiempo_entrega||'')+'"></div><div><label>Condiciones de pago</label><input class="inp" id="ePg" value="'+esc(x.condiciones_pago||'')+'"></div></div>'+
+  (x.monto==null?'<label>Monto sin IVA (no estaba capturado)</label><input class="inp" id="eMo" inputmode="decimal">':'')+
+  '<div class="acts"><button class="btn ghost" id="eX">Cancelar</button><button class="btn" id="eOk">Guardar</button></div>');
+ var q=function(i){return o.querySelector('#'+i)};hookCli(q('eCl'));q('eX').onclick=function(){o.remove()};
+ q('eOk').onclick=async function(){var f=q('eFe').value;if(!fechaOk(f,sumaDias(hoy(),{d:7})))return alert('La fecha no es válida (no puede ser a futuro ni antes de 2015).');
+  var ch={fecha:f||x.fecha,cliente_id:+q('eCl').value||x.cliente_id,descripcion:q('eDe').value.trim()||x.descripcion,tiempo_entrega:q('eEn').value.trim()||null,condiciones_pago:q('ePg').value.trim()||null,actualizado:new Date().toISOString()};
+  var pz=plazoDe(ch.tiempo_entrega);ch.plazo_dias=pz?pz.d:null;
+  if(q('eMo')){var mo=nv(q('eMo').value);if(mo!=null)ch.monto=mo}
+  this.disabled=true;var r=await sb.from('intra_cotizaciones').update(ch).eq('id',x.id);if(r.error){this.disabled=false;return err(r.error)}
+  var dif=[];if(ch.fecha!==x.fecha)dif.push('fecha '+fd(x.fecha)+' → '+fd(ch.fecha));if(ch.cliente_id!==x.cliente_id)dif.push('cliente → '+cliN(ch.cliente_id));if(ch.monto!=null&&x.monto==null)dif.push('monto '+mx(ch.monto));
+  await nota('cotizacion',x.id,'sistema','Se corrigieron datos'+(dif.length?': '+dif.join(', '):'')+'.');o.remove();cotizaciones()};
+}
+function editarTrab(t){
+ var o=modal('<div class="mono">OT '+esc(t.ot)+'</div><h3>Corregir datos</h3>'+
+  '<div class="two"><div><label>Fecha de inicio</label><input class="inp" type="date" id="eIn" value="'+(t.fecha_inicio||'')+'"></div><div><label>Fecha de entrega comprometida</label><input class="inp" type="date" id="eEn" value="'+(t.fecha_entrega||'')+'"></div></div>'+
+  (t.estatus==='terminado'?'<div class="two"><div><label>Fecha en que se terminó / entregó</label><input class="inp" type="date" id="eTe" value="'+(t.terminado_en||'')+'"></div><div></div></div>':'')+
+  '<label>Cliente / planta</label><div>'+selCli('eCl',t.cliente_id)+'</div><label>Descripción</label><textarea class="inp" id="eDe">'+esc(t.descripcion||'')+'</textarea>'+
+  '<div class="acts"><button class="btn ghost" id="eX">Cancelar</button><button class="btn" id="eOk">Guardar</button></div>');
+ var q=function(i){return o.querySelector('#'+i)};hookCli(q('eCl'));q('eX').onclick=function(){o.remove()};
+ q('eOk').onclick=async function(){var fi=q('eIn').value,fe=q('eEn').value,te=q('eTe')?q('eTe').value:null;
+  if(!fechaOk(fi,hoy()))return alert('La fecha de inicio no es válida.');if(!fe||!fechaOk(fe,'2035-01-01'))return alert('La fecha de entrega no es válida.');if(te!==null&&(!te||!fechaOk(te,hoy())))return alert('La fecha de término no es válida (no puede ser a futuro).');
+  if(fi&&fe<fi)return alert('La entrega no puede ser antes del inicio.');
+  var ch={fecha_inicio:fi||t.fecha_inicio,fecha_entrega:fe,cliente_id:+q('eCl').value||t.cliente_id,descripcion:q('eDe').value.trim()||t.descripcion};if(te)ch.terminado_en=te;
+  if(te&&fe)ch.a_tiempo=te<=fe;
+  this.disabled=true;var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error){this.disabled=false;return err(r.error)}
+  await nota('trabajo',t.id,'sistema','Se corrigieron datos de la OT (fechas/cliente/descripción).');o.remove();trabajos()};
 }
 function rechazar(x){
  var o=modal('<div class="mono">Cotización '+esc(x.folio)+'</div><h3>Marcar como rechazada</h3>'+
@@ -525,7 +566,7 @@ function formTrabajo(pre,onOk){
  sb.rpc('intra_ots_activas').then(function(r){(r.data||[]).forEach(function(t){var op=document.createElement('option');op.value=t.id;op.textContent='OT '+t.ot+' · '+t.cliente+' · '+t.responsable;q('tAs').appendChild(op)})});
  q('tOk').onclick=async function(){
   var ot=q('tOt').value.trim(),fe=q('tFe').value,de=q('tDe').value.trim(),oc=q('tOc').value.trim(),f=q('tOf').files[0],cl=pre.cot?pre.cot.cliente_id:+q('tCl').value;
-  if(!ot)return alert('Escriba el número de OT.');if(!fe)return alert('Ponga la fecha de entrega.');if(!cl)return alert('Seleccione el cliente.');if(!de)return alert('Escriba la descripción.');
+  if(!ot)return alert('Escriba el número de OT.');if(!fe)return alert('Ponga la fecha de entrega.');if(!fechaOk(fe,'2035-01-01')||fe<hoy())return alert('La fecha de entrega no es válida (debe ser de hoy en adelante).');if(!cl)return alert('Seleccione el cliente.');if(!de)return alert('Escriba la descripción.');
   var au=q('tAu').value;if(pre.cot&&au==='orden_compra'&&(!oc||!f))return alert('Para liberar el trabajo adjunte la orden de compra (número y archivo).');
   this.disabled=true;var path=null;
   if(f){path='ingenieria/'+A.me().user_id+'/ordenes-compra/OT'+limpio(ot)+'__'+Date.now()+'__'+limpio(f.name);
@@ -589,13 +630,14 @@ function verTrab(id,byId){
   '<div class="acts" style="justify-content:flex-start">'+(t.cotizacion_id?'<button class="btn ghost sm" id="wVc">Ver cotización</button>':'')+(t.oc_archivo?'<button class="btn ghost sm" id="wA">Ver orden de compra</button>':'')+
   (own&&!t.cotizacion_id?'<button class="btn sm" id="wAc">+ Adjuntar cotización</button>':'')+(own&&!t.oc_archivo?'<button class="btn sm" id="wAo">+ Adjuntar orden de compra / autorización</button>':'')+
   (own&&t.estatus==='activo'?'<button class="btn ghost sm" id="wP">Pausar</button>':'')+(own&&t.estatus==='pausado'?'<button class="btn sm" id="wR">Reanudar</button>':'')+
-  (own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
+  (own?'<button class="btn ghost sm" id="wE">Corregir datos</button>':'')+(own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
   '<div class="reco" style="border-color:var(--line2);background:transparent">Próximamente en este trabajo: <b>lista de materiales con fechas → Compras</b>, <b>requisiciones</b>, <b>trabajadores asignados</b> y la <b>carpeta ISO automática</b>.</div>'+
   '<div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
+ if(q('wE'))q('wE').onclick=function(){o.remove();editarTrab(t)};
  if(q('wVc'))q('wVc').onclick=async function(){var r=await sb.from('intra_cotizaciones').select('*').eq('id',t.cotizacion_id).single();if(r.error)return err(r.error);MIS=[r.data];o.remove();verCot(r.data.id)};
  if(q('wAc'))q('wAc').onclick=function(){o.remove();adjCot(t)};
  if(q('wAo'))q('wAo').onclick=function(){o.remove();adjOc(t)};
@@ -938,5 +980,6 @@ async function mini(api,el){
  el.querySelector('#mVer').onclick=function(){TAB='ind';ANIO=y;ING='todos';var n=document.querySelector('.nav[data-a="ingenieria"]');if(n)n.click()};
 }
 
+var _pendPrev=0;if(window.OFF)OFF.escucha(function(e){if(_pendPrev>0&&e.pendientes===0&&!e.enviando&&A&&document.getElementById('ibody'))render(A);_pendPrev=e.pendientes});
 window.INGE={render:render,mini:mini};
 })();
