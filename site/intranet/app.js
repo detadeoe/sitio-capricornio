@@ -11,7 +11,8 @@ var AREAS=[
  {id:'calidad',n:'Calidad',d:'Inspecciones, certificados, reportes dimensionales y no conformidades.'},
  {id:'administracion',n:'Administración',d:'Facturación, cobranza, contratos y documentos administrativos.'},
  {id:'compras',n:'Compras',d:'Órdenes de compra, proveedores y cotizaciones recibidas.'},
- {id:'rh',n:'Recursos Humanos',d:'Expedientes, contratos, capacitación y vacantes.'}
+ {id:'rh',n:'Recursos Humanos',d:'Expedientes, contratos, capacitación y vacantes.'},
+ {id:'refacciones',n:'Refacciones',d:'Inventario, venta y control de refacciones.'}
 ];
 var MODULOS={
  direccion:['Resumen general','Indicadores','Documentos'],
@@ -19,7 +20,8 @@ var MODULOS={
  calidad:['Documentos','Inspecciones','Certificados'],
  administracion:['Documentos','Facturación','Cobranza'],
  compras:['Documentos','Órdenes de compra','Proveedores'],
- rh:['Documentos','Expedientes','Capacitación']
+ rh:['Documentos','Expedientes','Capacitación'],
+ refacciones:['Documentos','Inventario','Ventas y cotizaciones','Entradas y salidas']
 };
 var ME=null, CUR=null, PATH='';
 var $=function(id){return document.getElementById(id)};
