@@ -136,9 +136,10 @@ function start(){
  if(!sessionStorage.getItem('cap-logged')){log('ingreso');sessionStorage.setItem('cap-logged','1')}
  $('wNombre').textContent=ME.nombre;
  $('wDepto').textContent=areaN(ME.departamento)+(ME.rol==='jefe'?' · Jefe de área':ME.rol==='direccion'?' · Dirección':'');
- var items=esDir()?[{id:'resumen',n:'Resumen general'}].concat(AREAS):AREAS.filter(function(a){return a.id===ME.departamento});
+ var veMapa=esDir()||MAPA_DEPTOS.indexOf(ME.departamento)>=0;
+ var items=(veMapa?[{id:'mapa',n:'Mapa de planta'}]:[]).concat(esDir()?[{id:'resumen',n:'Resumen general'}].concat(AREAS):AREAS.filter(function(a){return a.id===ME.departamento}));
  $('navs').innerHTML=items.map(function(a){return'<div class="nav" data-a="'+a.id+'"><i></i>'+esc(a.n)+'</div>'}).join('');
- open(esDir()?'resumen':ME.departamento);
+ open(veMapa?'mapa':(esDir()?'resumen':ME.departamento));
 }
 $('navs').addEventListener('click',function(ev){var n=ev.target.closest('.nav');if(n){open(n.dataset.a);$('side').classList.remove('open')}});
 $('bMenu').addEventListener('click',function(){$('side').classList.toggle('open')});
@@ -146,7 +147,15 @@ function open(a){
  CUR=a;PATH='';
  [].forEach.call(document.querySelectorAll('.nav'),function(n){n.classList.toggle('on',n.dataset.a===a)});
  if(a==='resumen')return resumen();
+ if(a==='mapa')return mapaPlanta();
  area(a);
+}
+// Mapa de planta: lo primero que ve quien entra (Dirección y las áreas de esta lista)
+var MAPA_DEPTOS=['ingenieria','calidad'];
+function mapaPlanta(){
+ $('view').innerHTML='<div class="top"><div><div class="mono">Planta</div><h2>Mapa de <em>planta</em></h2></div></div><div id="mapaBox"></div>';
+ var go=function(){if(CUR!=='mapa')return;try{MAPA.render($('mapaBox'),{estado:{}})}catch(e){$('mapaBox').innerHTML='<div class="empty">No se pudo abrir el mapa en este equipo: '+esc(e.message||String(e))+'</div>'}};
+ if(window.MAPA)go();else{$('mapaBox').innerHTML='<div class="empty">Cargando mapa…</div>';window.addEventListener('mapa-listo',go,{once:true})}
 }
 function api(){return{sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs}}
 function direccion(){
