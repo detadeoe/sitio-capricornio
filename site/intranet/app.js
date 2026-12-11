@@ -155,12 +155,14 @@ function direccion(){
   '<div class="grid" id="dirAcc">'+
    '<div class="card" style="cursor:pointer" data-go="resumen"><span class="tag">Abrir</span><h3>Resumen general</h3><p>Números del año, gráficas y bitácora de accesos.</p></div>'+
    '<div class="card" style="cursor:pointer" data-go="ind"><span class="tag">Abrir</span><h3>Indicadores de Ingeniería</h3><p>Cotizaciones, clientes, entregas y comparativo por ingeniero.</p></div>'+
+   '<div class="card" style="cursor:pointer" data-go="mapa"><span class="tag">Abrir</span><h3>Mapa de planta</h3><p>La planta en 3D: qué máquinas y áreas tienen trabajo.</p></div>'+
    '<div class="card" style="cursor:pointer" data-go="pres"><span class="tag">Abrir</span><h3>Generar presentación</h3><p>Reporte al día de hoy, de Ingeniería o por persona, para imprimir o guardar en PDF.</p></div>'+
   '</div>'+
   '<div class="sec"><h4>Documentos de Dirección</h4><p style="color:var(--tx3);font-size:.85rem;margin:-6px 0 12px">Carpeta privada: solo Dirección la ve. Úsela para actas, contratos, estados financieros, documentos legales o lo que quiera guardar aparte. No es obligatorio usarla.</p><div id="docs"></div></div>';
  $('dirAcc').onclick=function(e){var c=e.target.closest('[data-go]');if(!c)return;var g=c.dataset.go;
   if(g==='resumen')return open('resumen');
   if(g==='ind'&&window.INGE){INGE.irA('ind');return open('ingenieria')}
+  if(g==='mapa'&&window.INGE){INGE.irA('mapa');return open('ingenieria')}
   if(g==='pres'&&window.INGE)INGE.presentar(api())};
  docs();
 }

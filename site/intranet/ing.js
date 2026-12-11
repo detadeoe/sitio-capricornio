@@ -121,7 +121,7 @@ function hookCli(sel){sel.addEventListener('change',async function(){if(sel.valu
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Ingeniería</h2></div></div>'+
-  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos (OT)'],['hist','Historial 2019–2025'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
+  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos (OT)'],['mapa','Mapa'],['hist','Historial 2019–2025'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
    return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="ifil"></div><div id="ibody"></div>';
  $('itabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await cargaClientes();
@@ -132,12 +132,13 @@ async function render(api){
  if(TAB==='cli')return clientes();
  if(TAB==='ind')return indicadores();
  if(TAB==='hist')return historial();
+ if(TAB==='mapa')return mapa();
  $('ibody').innerHTML='<p class="dim" style="margin:-6px 0 12px">'+(A.esDir()?'Dirección ve las carpetas de todo el personal del área.':'Solo usted y Dirección pueden ver esta carpeta.')+'</p><div id="docs"></div>';A.docs();
 }
 
 // ---------- filtros por año / ingeniero y búsqueda exacta ----------
 function filtros(){
- if(TAB==='cli'||TAB==='doc'){$('ifil').innerHTML='';return}
+ if(TAB==='cli'||TAB==='doc'||TAB==='mapa'){$('ifil').innerHTML='';return}
  var y=new Date().getFullYear(),ys=[];for(var i=y;i>=2019;i--)ys.push(String(i));
  $('ifil').innerHTML='<div class="fbar"><label>Año</label><select class="inp" id="fA"><option value="todos">Todos los años</option>'+ys.map(function(v){return'<option'+(v===ANIO?' selected':'')+'>'+v+'</option>'}).join('')+'</select>'+
   (A.esDir()?'<label style="margin-left:8px">Ingeniero</label><select class="inp" id="fI"><option value="todos">Todos</option>'+INGS.map(function(x){return'<option value="'+x.user_id+'"'+(x.user_id===ING?' selected':'')+'>'+esc(x.nombre)+'</option>'}).join('')+'</select>':'')+
@@ -220,6 +221,12 @@ async function pendientes(el){
  if(doc.length)it.push(['Trabajos sin cotización u orden de compra adjunta',lst(doc,function(t){return'<a data-trab="'+t.id+'">OT '+esc(t.ot)+'</a>'})]);
  el.innerHTML=it.length?'<details class="pend" open><summary>Pendientes de hoy · el sistema detectó '+it.length+' tipo'+(it.length>1?'s':'')+' de pendiente</summary>'+it.map(function(x){return'<div class="pi"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>'}).join('')+'</details>':'';
  el.onclick=function(e){var t=e.target.closest('[data-cot],[data-trab]');if(t)abrir(t.dataset.cot?'cot':'trab',+(t.dataset.cot||t.dataset.trab))};
+}
+// ---------- mapa de planta ----------
+function mapa(){
+ var b=$('ibody');
+ if(!window.MAPA){b.innerHTML='<div class="empty">Cargando mapa…</div>';window.addEventListener('mapa-listo',function(){if(TAB==='mapa')mapa()},{once:true});return}
+ try{MAPA.render(b,{estado:{}})}catch(e){b.innerHTML='<div class="empty">No se pudo abrir el mapa en este equipo: '+esc(e.message||String(e))+'</div>'}
 }
 // ---------- cotizaciones ----------
 async function cotizaciones(){
