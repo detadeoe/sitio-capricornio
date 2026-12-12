@@ -4,9 +4,17 @@
 import * as THREE from './three/three.module.min.js';
 import {OrbitControls} from './three/OrbitControls.js';
 const ST={libre:['Sin trabajo','#22C55E'],ocupada:['Con trabajo','#EF4444'],termina:['Por terminar','#EAB308']};
-const SIN=['nave','almacen','caseta','oficina','edificio','cuarto','jaula','compresor'];
+const SIN=['nave','bancos','escalera','almacen','caseta','oficina','edificio','cuarto','jaula','compresor'];
+const W=36,D=56,PW=34,PD=100,PX=-(PW+1); // nave Proforma: a la izquierda y más grande (medidas provisionales)
+const VIS={todo:{cx:(PX+W)/2,cz:PD/2,s:1.75,ox:6},oleo:{cx:W/2,cz:D/2,s:1,ox:24},prof:{cx:PX+PW/2,cz:PD/2,s:1.55,ox:10}};let VI='todo';
 const M=[
- {id:'prof',sn:'Proforma',n:'Nave Proforma',t:'nave',x:-49,z:2,w:46,d:72},
+ {id:'prof',sn:'Proforma',n:'Nave Proforma',t:'nave',x:PX+18,z:66,w:14,d:20},
+ {id:'pesc',sn:'Escalera / mezanine',n:'Escalera y mezanine (Proforma)',t:'escalera',x:PX+.6,z:.6,w:4.4,d:4},
+ {id:'pban',sn:'Bancos de trabajo',n:'Bancos y gabinetes de herramienta (Proforma)',t:'bancos',x:PX+.6,z:6,w:2.6,d:52},
+ {id:'prol',sn:'Roladora Stölting',n:'Roladora de placa Stölting',t:'roladora',x:PX+8.4,z:5,w:7,d:5},
+ {id:'pcor',sn:'Mesa de corte CNC',n:'Mesa de corte CNC (plasma / oxicorte)',t:'mesacorte',x:PX+8,z:12.5,w:6.6,d:11},
+ {id:'ptor',sn:'Torno grande',n:'Torno grande (Proforma)',t:'tornog',x:PX+8,z:26,w:3.6,d:20},
+ {id:'ppai',sn:'Pailería y soldadura',n:'Área de pailería y soldadura (Proforma)',t:'paileria',x:PX+18,z:20,w:12,d:16},
  {id:'cont',sn:'Contabilidad',n:'Contabilidad (edificio amarillo) y lockers',t:'edificio',x:0.6,z:0.6,w:5.6,d:3.8},
  {id:'alm',sn:'Almacén barra y tubo',n:'Almacén barra y tubo · material de recuperación',t:'almacen',x:6.4,z:0.6,w:7.6,d:3},
  {id:'sol',sn:'Soldadura',n:'Área de soldadura',t:'soldadura',x:0.6,z:4.6,w:6.6,d:7.6},
@@ -38,8 +46,6 @@ const M=[
  {id:'comp',sn:'Compresores',n:'Compresores',t:'compresor',x:11.6,z:43.6,w:1.8,d:2.6},
  {id:'sier',sn:'Sierra cinta',n:'Sierra cinta',t:'sierra',x:13.8,z:43.6,w:2.2,d:2.6},
 ];
-const W=36,D=56,PW=50,PD=76,PX=-(PW+1); // nave Proforma: a la izquierda y más grande (medidas provisionales)
-const VIS={todo:{cx:(PX+W)/2,cz:PD/2,s:1.7,ox:6},oleo:{cx:W/2,cz:D/2,s:1,ox:24},prof:{cx:PX+PW/2,cz:PD/2,s:1.3,ox:8}};let VI='todo';
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let actual=null;
 if(!document.getElementById('mp-css')){const st=document.createElement('style');st.id='mp-css';st.textContent='.mp{position:relative;height:calc(100vh - 230px);min-height:460px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0E1014}.mp canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}.mp-lb{position:absolute;inset:0;pointer-events:none;overflow:hidden}.mp-l{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:.68rem;font-weight:600;color:#E5E7EB;background:rgba(14,16,20,.6);border-left:3px solid var(--c);border-radius:6px;padding:2px 7px;pointer-events:none;transition:opacity .15s}.mp-l.gris{border-left-color:#6B7280;color:#B4BAC4}.mp-l.sel{background:rgba(14,16,20,.92);outline:1px solid var(--c);font-size:.75rem}.mp.mov .mp-l{opacity:0}.mp-top{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}.mp-top>*{pointer-events:auto}.mp-seg{display:inline-flex;background:rgba(23,26,32,.9);border:1px solid var(--line);border-radius:10px;padding:3px}.mp-seg button,.mp-b{border:0;background:none;color:var(--tx2);font:inherit;font-weight:600;font-size:.8rem;padding:7px 11px;border-radius:8px;min-height:34px;cursor:pointer}.mp-b{background:rgba(23,26,32,.9);border:1px solid var(--line)}.mp-seg button.on,.mp-b.on{background:var(--or);color:#111}.mp-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:.72rem;color:var(--tx2);background:rgba(23,26,32,.85);padding:7px 10px;border-radius:10px;pointer-events:none}.mp-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.mp-sum{position:absolute;left:10px;bottom:10px;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 200px);font-size:.75rem;color:var(--tx2);background:rgba(23,26,32,.85);padding:6px 10px;border-radius:10px;pointer-events:none}.mp-sum b{font-size:1rem}.mp-nav{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(4,38px);gap:6px}.mp-nav button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:rgba(23,26,32,.92);color:var(--tx);font-size:1rem;cursor:pointer;padding:0}.mp-nav button:active{background:var(--or);color:#111}.mp-pad{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,38px);grid-template-areas:". u ." "l h r" ". d .";gap:6px;justify-content:center}.mp-pad [data-n=up]{grid-area:u}.mp-pad [data-n=lf]{grid-area:l}.mp-pad [data-n=home]{grid-area:h}.mp-pad [data-n=rt]{grid-area:r}.mp-pad [data-n=dn]{grid-area:d}.mp-pn{position:absolute;top:58px;right:10px;width:min(320px,calc(100% - 20px));max-height:calc(100% - 68px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transform:translateX(115%);transition:transform .22s;z-index:2}.mp-pn.on{transform:none}.mp-pn h3{margin:10px 0 6px;font-size:1.1rem;padding-right:30px}.mp-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--tx);cursor:pointer}.mp-st{display:inline-flex;gap:6px;align-items:center;font-size:.78rem;font-weight:600;background:var(--card2);padding:3px 9px;border-radius:999px}.mp-st i{width:8px;height:8px;border-radius:50%;background:var(--c)}.mp-k{color:var(--tx3);font-size:.72rem;font-weight:700;text-transform:uppercase;margin:12px 0 4px}.mp-d{color:var(--tx2);font-size:.85rem}.mp-job{background:var(--card2);border-radius:10px;padding:10px}.mp-job p{margin:4px 0 0;color:var(--tx2);font-size:.85rem}@media(max-width:700px){.mp{height:calc(100vh - 190px);min-height:420px}.mp-leg{display:none}.mp-sum{max-width:calc(100% - 150px);font-size:.7rem}.mp-nav{grid-template-columns:repeat(4,32px);gap:5px}.mp-nav button{width:32px;height:32px}.mp-pad{grid-template-columns:repeat(3,32px)}.mp-pn{top:auto;bottom:0;right:0;left:0;width:auto;max-height:58%;border-radius:14px 14px 0 0;transform:translateY(110%)}}';document.head.appendChild(st)}
@@ -73,6 +79,16 @@ function render(cont,opts){
  box(13,.08,.5,'#FF7900',W-7.5,.05,-.3);
  box(PW+2,.2,PD+2,'#575b62',PX+PW/2,-.1,PD/2);box(PW+.4,1.6,.25,wm,PX+PW/2,.8,0);box(PW+.4,1.6,.25,wm,PX+PW/2,.8,PD);box(.25,1.6,PD,wm,PX,.8,PD/2);box(.25,1.6,PD,wm,PX+PW,.8,PD/2);
  for(let z=0;z<=PD;z+=8){[PX,PX+PW].forEach(x=>box(.35,7,.35,'#6e747c',x,3.5,z))}
+ // Proforma: pasillo junto al muro izquierdo, vía de máquinas, rieles de la grúa viajera
+ [[PX+3.6,2],[PX+5.6,2]].forEach(l=>box(.14,.02,PD-4,'#E0B21B',l[0],.02,PD/2));
+ box(.25,.03,PD-6,'#2a2c30',PX+7,.03,PD/2);
+ [PX+16.5,PX+31].forEach(x=>{box(.22,.05,PD-8,'#30333a',x,.03,PD/2)});
+ const gv=new THREE.Group();S.add(gv);
+ [PX+16.5,PX+31].forEach(x=>{box(.5,7,.5,'#F2A900',x,3.5,-1.4,gv);box(.5,7,.5,'#F2A900',x,3.5,1.4,gv);box(.8,.6,3.6,'#1d1d1d',x,.3,0,gv);box(.5,.5,3.2,'#F2A900',x,3.8,0,gv)});
+ box(15,.8,.6,'#F2A900',PX+23.75,7,-1,gv);box(15,.8,.6,'#F2A900',PX+23.75,7,1,gv);const gvc=box(1.6,.9,2.4,'#555',PX+23.75,6.3,0,gv);
+ gv.position.z=30;
+ const gp=new THREE.Group();S.add(gp);[PX+3,PX+16].forEach(x=>{box(.5,7.5,.5,'#E07A10',x,3.75,PD-12,gp)});box(13.5,.8,.8,'#E07A10',PX+9.5,7.6,PD-12,gp);
+
  for(let z=0;z<=D;z+=8){[0,W].forEach(x=>box(.3,5,.3,'#6e747c',x,2.5,z))}
  [0.45,7.75].forEach(x=>box(.18,.04,15,'#30333a',x,.03,19.6));
  const gan=new THREE.Group();S.add(gan);
@@ -80,6 +96,7 @@ function render(cont,opts){
  box(7.9,.6,.5,'#F2A900',4.1,5.2,-.9,gan);box(7.9,.6,.5,'#F2A900',4.1,5.2,.9,gan);box(1.2,.7,2,'#555',4.1,4.6,0,gan);gan.position.z=19;
  const jib=(x,z,r)=>{cyl(.18,5.5,'#F2A900',x,2.75,z);const a=box(4.5,.3,.3,'#F2A900',x+2.25*Math.cos(r),5.2,z+2.25*Math.sin(r));a.rotation.y=-r};
  [[0.5,8.4,0],[0.5,31,0],[0.5,40.5,0],[0.5,50.5,0],[35.5,16.6,Math.PI],[35.5,26,Math.PI],[35.5,36,Math.PI],[30.6,28,Math.PI],[28.1,34.4,Math.PI],[33.4,45.8,Math.PI],[21.4,55.5,-Math.PI/2],[30.8,55.5,-Math.PI/2]].forEach(j=>jib(...j));
+ [[PX+.5,22,0],[PX+.5,44,0],[PX+PW-.5,16,Math.PI],[PX+PW-.5,32,Math.PI],[PX+PW-.5,48,Math.PI],[PX+PW-.5,64,Math.PI],[PX+PW-.5,80,Math.PI]].forEach(j=>jib(...j));
  const VERDE='#6F9A84',VERDEO='#4E7563',BLANCO='#E7E9EC',GRIS='#9AA0A8';
  const spin=[];
  // ---- máquinas con detalle y movimiento (cada una agrega su animación a ANIM) ----
@@ -198,7 +215,25 @@ function render(cont,opts){
  function compresor(g,w,d){cyl(.45,1.8,'#3b82c4',0,.9,-.5,null,g);cyl(.45,1.8,'#3b82c4',0,.9,.6,null,g)}
  function sierra(g,w,d){box(1.6,.7,.8,VERDE,0,.35,0,g);const a=box(1.4,.5,.2,VERDEO,0,1,0,g);a.rotation.z=.4}
  function nave(g,w,d){}
-const F={nave,edificio,cuarto,maq1,taladro,ejes,jaula,compresor,sierra,torno,tornocnc,cnc,fresadora,mandriladora,honeadora,soldadura,armado,armadoeq,almacen,caseta,oficina};
+ function mesacorte(g,w,d){const L=Math.max(w,d),A=Math.min(w,d),q=grupo(g);if(w>d)q.rotation.y=Math.PI/2;const f=(fase+=.6);
+  box(A*.85,.75,L*.9,'#1f2226',0,.38,0,q);for(let i=0;i<10;i++)box(A*.8,.04,.06,'#5a5e64',0,.78,-L*.4+i*L*.09,q);
+  [-1,1].forEach(s=>box(.25,.2,L*.95,'#2b2f36',s*A*.45,.85,0,q));
+  const pu=grupo(q,0,0,0);box(A*.95,.35,.4,'#2b2f36',0,1.5,0,pu);[-1,1].forEach(s=>box(.3,.8,.5,'#2b2f36',s*A*.45,1.15,0,pu));
+  const an=grupo(pu,0,0,0);box(.3,.5,.3,'#c9ced4',0,1.3,.25,an);const ch=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:'#7fd7ff'}));ch.position.set(0,.86,.25);an.add(ch);
+  const con=grupo(q,A*.55,0,-L*.4);box(.6,1.3,.4,'#24272c',0,.65,0,con);box(.45,.3,.02,'#4fa3e0',0,1.05,.21,con);
+  ANIM.push(t=>{pu.position.z=Math.sin(t/3000+f)*L*.38;an.position.x=Math.sin(t/1100+f)*A*.35;ch.visible=((t/150)|0)%3>0});
+ }
+ function tornog(g,w,d){const s=1.9,q=grupo(g);q.scale.setScalar(s);torno(q,w/s,d/s)}
+ function roladora(g,w,d){const L=Math.max(w,d),A=Math.min(w,d),q=grupo(g);if(d>w)q.rotation.y=Math.PI/2;const f=(fase+=.4);const V='#3f8a57';
+  box(L*.8,.9,A*.6,V,0,.45,0,q);const rs=[];[[-.35,1.35],[.35,1.35],[0,1.85]].forEach(r=>{const rr=grupo(q,0,r[1],r[0]*A*.6);cyl(.28,L*.75,metal('#b8bdc4'),0,0,0,'x',rr);rs.push(rr)});
+  const fr=grupo(q,L*.42,0,0);box(.6,1.8,A*.7,V,0,.9,0,fr);[-1,1].forEach(z=>{const p=box(.3,3.6,.3,V,0,2.4,z*A*.25,fr);p.rotation.x=-z*.25});box(.5,.4,.5,V,0,4.1,0,fr);
+  box(.4,1.2,A*.5,'#2d6b45',-L*.42,.9,0,q);box(.02,.25,.6,'#e8e8e8',L*.42+.31,1.2,0,q);
+  ANIM.push(t=>{rs.forEach((r,i)=>r.rotation.x+=(i===2?-.02:.02)*Math.sin(t/4000+f))});
+ }
+ function bancos(g,w,d){const n=Math.floor(Math.max(w,d)/3.2);for(let i=0;i<n;i++){const z=-d/2+1.6+i*3.2;if(i%3===0)box(w*.7,1.4,.9,'#c4362f',0,.7,z,g);else box(w*.7,.9,1.6,'#5f656d',0,.45,z,g)}}
+ function paileria(g,w,d){for(let i=0;i<5;i++)box(3+i%2,.08+i*.05,1.6,'#4a4e55',-w*.25+i*.4,.05+i*.08,-d*.3,g);[-1,1].forEach(s=>{box(1.8,1.8,.06,'#c0262d',w*.15+s*1.2,.9,d*.05,g)});box(3,.8,1.4,'#7c5a2a',w*.2,.4,d*.3,g);cyl(.18,1.3,'#3f8a4f',-w*.3,.65,d*.25,null,g);for(let i=0;i<3;i++)box(2.4,.12,.6,'#8d939b',w*.05,.2+i*.14,-d*.05,g)}
+ function escalera(g,w,d){for(let i=0;i<10;i++)box(w*.5,.12,.45,'#cfd3d8',-w*.2,.25+i*.35,-d/2+.3+i*.33,g);box(w,.15,d*.35,'#cfd3d8',0,3.6,d*.3,g);box(.05,1,d,'#e8e8e8',w*.05,3.9,0,g)}
+const F={nave,mesacorte,tornog,roladora,bancos,paileria,escalera,edificio,cuarto,maq1,taladro,ejes,jaula,compresor,sierra,torno,tornocnc,cnc,fresadora,mandriladora,honeadora,soldadura,armado,armadoeq,almacen,caseta,oficina};
  // construir
  const items=[];
  M.forEach(m0=>{const m=Object.assign({},m0);const est=(opts.estado&&opts.estado[m.id])||{st:'libre'};m.st=est.st;m.info=est;
@@ -208,7 +243,7 @@ const F={nave,edificio,cuarto,maq1,taladro,ejes,jaula,compresor,sierra,torno,tor
   F[m.t](g,m.w,m.d,m.prensa);
   const hit=new THREE.Mesh(new THREE.BoxGeometry(m.w,3,m.d),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=m.t==='oficina'?4.6:1.5;hit.userData.m=m;g.add(hit);m.hit=hit;
   const el=document.createElement('div');el.className='mp-l'+(SIN.includes(m.t)?' gris':'');el.style.setProperty('--c',col);el.textContent=m.sn;L.appendChild(el);m.el=el;
-  const hgt={nave:1.2,oficina:6.2,caseta:3.2,almacen:2.2,armadoeq:4.4,mandriladora:4,cnc:3.4,cuarto:1.4,maq1:2.2,taladro:2.6,edificio:5.6,jaula:2.8,compresor:2.2,sierra:1.6,ejes:1.6}[m.t]||2.8;
+  const hgt={nave:1.2,mesacorte:2.2,tornog:4.2,roladora:4.6,bancos:1.8,paileria:2.2,escalera:4.4,oficina:6.2,caseta:3.2,almacen:2.2,armadoeq:4.4,mandriladora:4,cnc:3.4,cuarto:1.4,maq1:2.2,taladro:2.6,edificio:5.6,jaula:2.8,compresor:2.2,sierra:1.6,ejes:1.6}[m.t]||2.8;
   m.lp=new THREE.Vector3(m.x+m.w/2,hgt,m.z+m.d/2);items.push(m)});
  // resumen
  const cnt={libre:0,ocupada:0,termina:0};items.filter(m=>m.pad).forEach(m=>cnt[m.st]++);
@@ -260,7 +295,7 @@ const F={nave,edificio,cuarto,maq1,taladro,ejes,jaula,compresor,sierra,torno,tor
  // bucle (se detiene solo al salir de la pestaña)
  let raf=0,vivo=true;
  function frame(n){if(!vivo)return;if(!box0.isConnected){destroy();return}raf=requestAnimationFrame(frame);if(document.hidden)return;
-  if(anim)anim(n);O.update();ANIM.forEach(fn=>fn(n));gan.position.z=19.6+Math.sin(n/4000)*5.2;
+  if(anim)anim(n);O.update();ANIM.forEach(fn=>fn(n));gv.position.z=40+Math.sin(n/7000)*28;gan.position.z=19.6+Math.sin(n/4000)*5.2;
   items.forEach(m=>{if(m.st==='termina'&&m.pad)m.pad.material.opacity=.18+.16*(1+Math.sin(n/260))});
   R.render(S,C);if(!moviendo)etiquetas()}
  function destroy(){vivo=false;cancelAnimationFrame(raf);ro.disconnect();O.dispose();R.dispose();S.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});if(actual&&actual.box0===box0)actual=null}
