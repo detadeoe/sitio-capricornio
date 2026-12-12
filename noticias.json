@@ -1,10 +1,32 @@
 {
-"actualizado": "2026-12-11T15:00:23Z",
+"actualizado": "2026-12-12T09:30:41Z",
 "temas": [
 {
 "id": "minas",
 "nombre": "Minería",
 "items": [
+{
+"t": "El Congreso busca frenar préstamos a empresas ligadas a los Trump tras polémico proyecto minero",
+"s": "La Opinión",
+"u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM3JQbEtXeEhmMV9Fbzc0bnlka21VcU8zdURBTkFadVdLeDhENGtOeG1uT2FYWmw5ZFNQQjJZTHBybXc0Y1ZPM2RQdmdMR3kycVlKSlE3X210amE1ajRuQlM2VThqMElZSmxoNVB2a1hqY3FKcnVNWjJnUW13bWxHUW9ha242Z0RmQ0ExeEpja2ZBT2Y0VFJLNWlwSjhtYnlyM2lwcWl5VktQWmJ2VVRCdlFkV2lqTVNRUzRqTG9PaTVMQkVqN1R5LQ?oc=5",
+"d": "2026-12-11T16:15:00Z",
+"o": 6
+},
+{
+"t": "¡Día histórico para Zacatecas! Inicia operaciones el Sistema Integrado de Transporte Platabús (Video)",
+"s": "Zacatecas Hoy Noticias",
+"u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOY0U3Y091MXFPcV9VRmVzTHRlN3A2QWV0UDNQZDFVeFV3bTFVZlhuRTVkNTk0M2xfX2piczVjcWF4bmphenpZblo3cndmbmpLcndSRFAwUlU3Y1hXeHVFZGxwSnZvanN0Rl81LS1ic3gxN0U2d0hwRGZCcEFlLTJSd1EySVl1UElLZm5oLXh5YVFXczVpdmRodjBLZ1V1UmViaU1ReFNmZk9IZnFRbWtzODFIalhuWEhV?oc=5",
+"d": "2026-12-11T15:14:23Z",
+"o": 3,
+"c": 1
+},
+{
+"t": "Platabús inicia operaciones entre aplausos y molestias viales",
+"s": "Meganoticias.mx",
+"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZWRQaUdfakFlTDlRUmlEZXIxWndZUXdxWHJmRFRRVmdNRDBLMjNHS3JGS25ReGFYN0tLOWV1cDdjQlM5R3d3M2N6emRrT3Z4LWhGZUw4YndzaVJfdE0xbjlxbUtjWkM4bGJuR092UHZqQ1lxTTU2a2xVdmxCVTd6bzhqRHhMRHhZRUVRQThBTmJiSkNkQjZxOXJIQkUxazFsRGJ1YV9BX0NqUnJzWmxIWkNiXzE?oc=5",
+"d": "2026-12-11T14:31:00Z",
+"o": 3
+},
 {
 "t": "MSC Opera inicia operaciones anuales como puerto base en La Romana, República Dominicana",
 "s": "Expreso - Diario de viajes y turismo",
@@ -25,13 +47,6 @@
 "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNY0JnZXVyaG5pdjZtQktRSVluaEctakNfOXI2amlsLXRFSnI2cWhaQ1UtS29sa0R5V3BPNXFEU1pzS3lIQjFLM3kyTzRWY0NmYmFReFhnamhWSGJkbFhSMzdlcHViOFNtOE9jd0pnOVVnN3htTzNaVU80MkJqNU1pWm1RNEJLSVZuUnlLdnlVR0V4UVo5R3p6VlE0ZUVsYlRubnY1OEJCTXVFX1NYWmlISjA5bDJsQU9rUjJhQzVwRDZsZWxPbFVv?oc=5",
 "d": "2026-12-06T17:03:00Z",
 "o": 2
-},
-{
-"t": "Rescatan un rehén estadounidense tras ataque insurgente a proyecto minero en Pakistán",
-"s": "LatinUS",
-"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGdXV1h1RXBTYUxHcV95NDBSMC04dzNTQjBVc3RjUXFlbmpDWmUtb1JEVll6bTZyQnV2R3BVVnExcXBVYmZOblBDdVhOcGN6bEUzV3M5X0RtMEFnTkNXaXZvM09NMWNSeXBfcDc4Z21wV2lHcmFRWklqVHFQRE5rTmdFWUdyYTRJVEFMQ3ZXUEFhcU1Uckhnbm5DazdCSURocXNCNnBTblJOdTRZeUJPNGRSTW00eFYyaWFRaUJwNTJneXdYM0RCeTctcHc?oc=5",
-"d": "2026-12-06T13:44:33Z",
-"o": 6
 },
 {
 "t": "Empresa canadiense suspende operaciones en proyecto minero de Pakistán tras la muerte de 8 rehenes",
@@ -55,18 +70,18 @@
 "o": 6
 },
 {
+"t": "Ataque a proyecto minero en Pakistán deja al menos cinco muertos y más de 20 rehenes",
+"s": "Agencia de Periodismo Investigativo",
+"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOU9xdEZJS0J1cGRjZm1yaEdUOWNLQ2c1QkI4MVlsUWotRjB2WDR0Zlp0ZFJ4eVB0REZxdVZUUEV1T2FIUDRsUG1zbzF6elVFaEh2TWcyUjQwTUoxcVZvMGJaMXpqam9TeGNUNHBkdjlFQmFqd0NfMFVaQ2NrYUg4RzE0WkhZV3VYLUFEUmh5ZEZXUFBMZ0ZrNGxxSUxNTHhaYlg0M19EVWRKd1VBNl9GV254eGxUMHNDWVQxZVRn?oc=5",
+"d": "2026-12-05T13:43:55Z",
+"o": 6
+},
+{
 "t": "Tribunal Constitucional ratifica sentencia que ordenó detener exploración minera en la Cordillera Septentrional",
 "s": "Acento",
 "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUkJpMFI4QUNZUzU5aE5ENDFCTUpzWjgxVWpfbWQwcENLM05SUUIwMXRIYW81WG5WTjB6cXUwa0s2WFJLd1JKY0ZpeHpVbXV6SVNWdm1pdFpsNUxDUzJ3bGJhYURGdEtreXpIUzJGUk4xX1NOU29YblZiVXBCMWpFQlBBRUUydGhZMUNQazFPa1cwMzZaM2pMOTBSM1FjMjhFNVhrZHdnX3M1dHluQ3FCUFJBeldZeVE3Ylo4c3FLOHYxbUxTZng4a2hvbUZYcGRjdmdpTlZFWTc4NUduMFZjbW5ubjJUUkhMcU9V0gHrAUFVX3lxTFBSQmkwUjhBQ1lTNTloTkQ0MUJNSnNaODFVal9tZDBwQ0szTlJRQjAxdEhhbzVYblZOMHpxdTBrSzZYUkt3UkpjRml4elVtdXpJU1Z2bWl0Wmw1TENTMndsYmFhREZ0S2t5ekhTMkZSTjFfU05Tb1huVmJVcEIxakVCUEFFRTJ0aFkxQ1BrMU9rVzAzNlozakw5MFIzUWMyOEU1WGtkd2dfczV0eW5DcUJQUkF6V1l5UTdiWjhzcUs4djFtTFNmeDhraG9tRlhwZGN2Z2lOVkVZNzg1R24wVmNtbm5uMlRSSExxT1U?oc=5",
 "d": "2026-12-05T01:45:14Z",
 "o": 3
-},
-{
-"t": "Movilizaciones en Lambayeque rechazan proyecto minero Cañariaco y cuestionan al gobernador Jorge Pérez [VIDEO]",
-"s": "Lima Gris",
-"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQVUZMUFc3QXV0cHYzNHd5ckpUa3JMVVAzeW1ra0tXODhPMmtCdEltc3V3MllBN1VBQnVRSVNvMS1CeDh4UV93YmItN2NIREVsbXBleGhiamg0ZEU0MEMybHBWS3BlOU9keEEtNm9xNFUxTEM2V1ZrM09pbmQ2YU1INWFIeEtyaDZSMTI0MlZIYlhQS3ZCbjdzXzBxdkw1eUhGUG1heXV6R3dqUnhlQ1MyQndSa2pDZmREX2FkTEJNWDNjUDN2UW9sRmxn0gHPAUFVX3lxTE5EMEg1dXoxSURXbThuek1lMzZpWEU1SWdDUGl1Q3J1Z2lkaXlLbFg2WUxGWXJ6YmNtSWgwN2lzbTFFOWpHWW9HWm9yM21Pa3c5M19TZ0lLU1lXTklIeWhfTzJCLTNFRldkYjVCZ3RleWlaVzRGbjczZTlvbHp4Zm9RQkNicWoyVGVPak5lRHlXYnhhaE5qbTZTUXRjQWc2eXMzRnJwSEtOS1h6UTRUZ0RZRWpCUzZTSnJrY3ZQN09abldFTGtsYVNZRGUySVRMYw?oc=5",
-"d": "2026-12-04T19:35:13Z",
-"o": 6
 },
 {
 "t": "Procesos administrativos podrían retrasar 14 años la ejecución de un proyecto minero",
@@ -88,20 +103,6 @@
 "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWGgzd0ZNV1h3X3JFRVRKNU1IakE3X294ZU0yOUJfMjBOc1Jaa3h6SV9xVXVxdlRjLXhCaTRRczJIdUMtUVZRMThoeWpxTjJOQ2dpaVc0a3E3OVBDVWZyX2d0aC1KZFZnR2MtbUFlYWtSSk8zV3ZYYktTd3pvUnl4RzFOR1BGQ2RmaTBzaXg5eUNGTmFwSVBRMHVibDFVampwc3BYZmJLdE82OHU0bVRpLUpn?oc=5",
 "d": "2026-11-24T22:58:46Z",
 "o": 5
-},
-{
-"t": "Parral necesita segundo hospital del IMSS ante proyección de 2 mil nuevos empleos mineros: Canacintra",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOc1JhY3ZaSkxxNWx1ajdmNnczRlVWRjM5WS1qX2dQMkxVRkJ1Nkp5Q1ktaFRmOUt4WmlHSUhmNE5aQllJTkZ6LWM1SEdlOEFjdG1uajVxaDJRQ1VkSlRTRHVFODZ1cXVSbnJkc3A1dm1feHFzOTBUUGpCeWVDb3Q4QXQwcld4M3dfWVh2Q3IyRDVGYUlnSS1DNTVjYkN2QlFTblc2MGdWZFViVVkya2hNSlNkcjd3anhRUTllQ25HLXhwRk5kaUFzZE9jZDRaUkxyemxsVW0yMXhERXNUS1FpZ0xR?oc=5",
-"d": "2026-11-21T08:00:00Z",
-"o": 2
-},
-{
-"t": "México: Sonoro Gold avanza hacia la construcción de Cerro Caliche con ingeniería avanzada para proyecto de oro de US$83 millones",
-"s": "Revista Digital Minera REDIMIN",
-"u": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPcEZyczdoZ1NmSVB2YldWX1JkVXpKU1VkOEd6OE9CSjBIa2p6WHlkWm9PcjlOdlYyVGdFXzA3bUczd3ZTTlQ2SlVtTkRFX0xKMWlNb0RsbVNBUlFiNjBDY3ktWjB4eFBZd1RrR3FIZnhrclg1OXdGNHBtWVBMSDVkdWEyZTlaem54Sm5paTI0OXdxSDFDU2RGb2dheXRUUGRQbE1XUkwyeGpXeTlXd1JNZjVsX25UNUxBMjNuRnhKa0dIVTlET2hfQTY1eGZnYWtiVl9aZmlDRXZLWnVoTEtaMFI4bjg?oc=5",
-"d": "2026-11-20T19:22:16Z",
-"o": 7
 }
 ]
 },
@@ -109,6 +110,27 @@
 "id": "plantas",
 "nombre": "Inversiones industriales",
 "items": [
+{
+"t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
+"s": "T21",
+"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
+"d": "2026-12-11T19:31:15Z",
+"o": 3
+},
+{
+"t": "Moviliza fuga de gas a cuerpos de emergencia en parque industrial de Matamoros",
+"s": "MILENIO",
+"u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaE0taUFiYzh5LXNNbGZhVG1TUzRiLW1CU29Rb2djMzdvWVVDc3dYbFo3QzIwd0FSSHZCSkRKeC1SRE41dFlEd213dHEyODgzN1AzMTFpTjRlRTgxMDJwRVpOTlZQZkYtclp0b05nLW9vRWRXSVNrTUtqSzA0YVNQSTRYMNIBgwFBVV95cUxOS2FMdTJQbnFDbkNwNXNWbmppVnlJWmRTMjVHa2tuVHJnWmFlTWFRM0MwUlBNOFo5OG5xY01jdFVwclJuMm1BdUdLOWxUVFAtdG1qNEhHV1NJV240aktsUE9DekE3NXJnbWcxZnFsZjcwSldzbDhIQ0xrcTBVMUxTcVJPcw?oc=5",
+"d": "2026-12-11T15:44:00Z",
+"o": 4
+},
+{
+"t": "La nueva planta de Volvo refrenda la confianza de las empresas globales en México: ANPACT",
+"s": "Vanguardia Industrial",
+"u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTE4tNG51M0xpbDYzcU5OWnJZeUs1R20zd2U0VV9FZmF3R2xaUEJmekoxTHhnMGVfWDU1bWF2bjhtU3JnbWxmdERrUzh5Z3BEaVJxeEFFVXk4czl1aU9Xd2dOdXRCOE9ocFIwX2xiR3ZtY2FRbmpIZDdVWERQZlN6VWt1Vm5VeTdsRGpkbHM5TGtLTEI4YkRxT0ZZQzNjWDBZcFlhWDlhUkFFYnZxaGlkb1hoMmRSZFdYQnBpb0dRak0?oc=5",
+"d": "2026-12-11T15:35:02Z",
+"o": 4
+},
 {
 "t": "Incendio en bodegas del parque industrial de San Bartolomé Coatepec, Huixquilucan fue controlado",
 "s": "Infobae",
@@ -135,13 +157,6 @@
 "s": "Criterio Hidalgo",
 "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOM21PV003UkM1S2N1Y1NKV0JnYk5oSXlYUm91eENXY1lkRWw0YWtDenp3ZlV4a1lMX3haQm1JcGdCTXQ2OFludGt2MjBpSmx5OTVpU09HX1Z1V3hBMkdaRkRkVU5iQnpxREJwYU5tZTYta2Y5SEZlcTVkMjR0Y0phR2lXYmpGR09IX3lVYjE1Q3NibS04VmR1ZTNSMHVFZjFZeFVReVVMMWVEQkI3aDFrd2dB?oc=5",
 "d": "2026-12-11T01:35:11Z",
-"o": 4
-},
-{
-"t": "Se incendian bodegas en parque industrial de Huixquilucan",
-"s": "Capital Estado de México",
-"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNS1NoMVFRNmFSRHp3dUpJOXMyTlBRbUc4aW1sdTBCcm1RODVZNTNiTnVTM3JMN2JLdDB5X2N1bUJzWjNLR2FTRG5SUXI5OHc5Q3VfOUFjb0ZfeWRhWXM1VTJpbFhCQlR5WFBVTFVERjJSRlY5YkNqUDkwTnUtcjZZT1FzNTM0QzB6aUtCQTJza0tEOWptZXNBNDRJN3Vod9IBngFBVV95cUxNS1NoMVFRNmFSRHp3dUpJOXMyTlBRbUc4aW1sdTBCcm1RODVZNTNiTnVTM3JMN2JLdDB5X2N1bUJzWjNLR2FTRG5SUXI5OHc5Q3VfOUFjb0ZfeWRhWXM1VTJpbFhCQlR5WFBVTFVERjJSRlY5YkNqUDkwTnUtcjZZT1FzNTM0QzB6aUtCQTJza0tEOWptZXNBNDRJN3Vodw?oc=5",
-"d": "2026-12-10T22:53:20Z",
 "o": 4
 },
 {
@@ -173,31 +188,17 @@
 "o": 4
 },
 {
+"t": "Se Registra Fuerte Incendio en Bodegas de Parque Industrial en Huixquilucan",
+"s": "N+",
+"u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRjh5Q0VzQW9NV1otTGI4dTFIc3ZRRjdrT0pWQmhlS2NjTWxmaHk5X1RWeG5zNHhkRDlBdXBlYU92bkJKOVVzQ0FnaXRVZGFtN2xWOVB2ZEoxMEtPOFdpUDFLdlFVdzVMb2FlTG9UWVBjNXFRSV9YNEgyYjg1VHRFVTBTQk9Nb2pPVmZCVDJLU1ZWTTZTMlFBMG01RnByenlyNGtYMkl6Mm8xWTRQVl9QMHhISkc1Q0taZjBqOElpTWx4ak5pdGVpSzNsODNuUW9iaGNfNmtWRTdzWUU?oc=5",
+"d": "2026-12-10T12:08:40Z",
+"o": 4
+},
+{
 "t": "Incendio consume bodegas del Parque Industrial en Huixquilucan, Edomex, durante la madrugada",
 "s": "ADN 40",
 "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdnlRWG5GYVBwWGVqbWxxNHFFTjQ0T2F0X0RjUnB1N3ppY3Z6bTRsZzJCcjVHbndPLWZiLXd6OXJ5NS1heUVaOU5YMlhtQnk1emw2emctS09MRmxQVzhPME5OZHNzTlVidDRtTUN5bHZJQjVlRy1mNl9ldjRZNWRFM0ZPV2tFaUZ4VHlGbEJXcFhwNkt6R0plNGNwRUVDak1uN3VrNUswYlllNjhBZlVUVzIyV29DY1JpejM1TXVqR2ZsdzhzTUJnaUtn?oc=5",
 "d": "2026-12-10T12:08:37Z",
-"o": 4
-},
-{
-"t": "Se Registra Fuerte Incendio en Bodegas de Parque Industrial en Huixquilucan",
-"s": "N+",
-"u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRjh5Q0VzQW9NV1otTGI4dTFIc3ZRRjdrT0pWQmhlS2NjTWxmaHk5X1RWeG5zNHhkRDlBdXBlYU92bkJKOVVzQ0FnaXRVZGFtN2xWOVB2ZEoxMEtPOFdpUDFLdlFVdzVMb2FlTG9UWVBjNXFRSV9YNEgyYjg1VHRFVTBTQk9Nb2pPVmZCVDJLU1ZWTTZTMlFBMG01RnByenlyNGtYMkl6Mm8xWTRQVl9QMHhISkc1Q0taZjBqOElpTWx4ak5pdGVpSzNsODNuUW9iaGNfNmtWRTdzWUU?oc=5",
-"d": "2026-12-10T11:17:22Z",
-"o": 4
-},
-{
-"t": "Nueva planta de Volvo y Mack fortalece liderazgo mundial de la industria en México: ANPACT",
-"s": "Revista Movilidad3",
-"u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNNFN6MjU4enpUdEdUZEhvdmFrcjQyYmdMZUV6cnA4ZUhWc1FQWmxJTDI5dDFNYTBLZW83aU9oWk85OWJBLThLdDhfdG1QV2FBc2NzYm1mUENDQmJXemdSOFlvR05KbUkwUF9UcXNXSXlZQkU0UEN0Q25NM2R4U29DRTNuTGVhZktDeEwyckZ4S0M2OS00X19lTTZpNkpwUXB2cmtseV9RekptMHJwaC1JSUhNZW5xU1doZ1czWkItbzlPTWFCcXZDc00zWdIBywFBVV95cUxNNFN6MjU4enpUdEdUZEhvdmFrcjQyYmdMZUV6cnA4ZUhWc1FQWmxJTDI5dDFNYTBLZW83aU9oWk85OWJBLThLdDhfdG1QV2FBc2NzYm1mUENDQmJXemdSOFlvR05KbUkwUF9UcXNXSXlZQkU0UEN0Q25NM2R4U29DRTNuTGVhZktDeEwyckZ4S0M2OS00X19lTTZpNkpwUXB2cmtseV9RekptMHJwaC1JSUhNZW5xU1doZ1czWkItbzlPTWFCcXZDc00zWQ?oc=5",
-"d": "2026-12-09T22:37:17Z",
-"o": 4
-},
-{
-"t": "Supera parque industrial Zapa expectativas de cierre en 2026",
-"s": "El Diario de Coahuila",
-"u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZnUzWGNkbElkUmpVTktPRG1rbWtDNXBVY0haeU1wOU5NTWxka1RYUHpMcERXZU1YaE5YbE9qdG01MXBRZTdDTHNzcUVkS2ZBUS0zTWRoUnJyVDJwVmlWc0dMQjFPalJHXzQ0WlNXclBKNlYxeXVaTWtvZk1WNkhkbmlvWXZBRktiRldpZm5Jc09QMGllNTVvdXhmN2hNWXZSQVVLZVQwM3BNdw?oc=5",
-"d": "2026-12-09T00:20:39Z",
 "o": 4
 },
 {
@@ -222,13 +223,6 @@
 "o": 9
 },
 {
-"t": "MÁS AGUA PARA ISLA MUJERES: Aguakan invierte más de 30 millones de pesos en nueva planta desmineralizadora",
-"s": "Noticaribe",
-"u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZGlYYXlCTnZydW5xdWQ0YV9iU2V0NU1WdUNuUGhqSGpkWXRTVTN3dmlLLVhFWFBqUlpaaXY1MW9OZnVhN0J2V1paN0tYcFBwT1ZhYk5VX0g0S0Yzc1M5bGJPMlVXNmhoczlRRWFpVFJWUUFyZC03RzUydUlYYmlUMkxMWEhmQ0ZkNjFGRmxLMFlIVFY3WEtWQ3VZLWlTOS0xRndGc29senNaanF6aC1ncUNQbjNhUWVxdGhXTTBVaVVhTzJOcFNUYWJyQjdGcjdpSDNFeFA0aXBjTW8?oc=5",
-"d": "2026-12-08T14:15:16Z",
-"o": 8
-},
-{
 "t": "Vecinos de Malvas en Irapuato exigen seguridad y rehabilitación en acceso al Parque Industrial Apolo",
 "s": "Periódico AM",
 "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPb1M3QlBWQUZkakpjakx6V2FWNk5YenplWFhXUXlTWjJCTWp0R25RSC00dzFZLS1xLVVtUjBJS09rcmtZVXdadnpIOVpBTUo4djY1djlvREVlUVdPN2VLcmxLMFlKZzUyeHBmU2dlcmFGOG02WGFPRG9tbVBpaENPYkJLb3FJSEdMU2x4c2JORUEzb3hUbWNLV3AwRzJISzdfRmdlc3VLUE1uQy13TFhydU14aXp1ejhJb3htRFVuYk90QzRzS09nWWE1XzNUdGtnZWxKcEdVT0lKa1dMLU4wWldkTXFfSzBNVlpZ?oc=5",
@@ -242,13 +236,6 @@
 "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUFBZRTNKd0QzX3BGZ0tNeXBvUXpfLTVjQ25hTlNEWld0V0JVMjhxQ2tKUGlZT1RvYlltRUc1OFVKUENjQ2VNQkV3ZlJENzktb2dwZ0ZnN1VkUlZOMzBTUWV5RGhFWThac2tveklYcktKbktUOGdrT0NhWWVRUXdHMWhudG9maDZsWUhiaGxHbld0SFh0dGlj?oc=5",
 "d": "2026-12-08T08:00:00Z",
 "o": 3
-},
-{
-"t": "Más agua para Isla Mujeres: Aguakan invierte más de 30 MDP en nueva planta desmineralizadora",
-"s": "Quinta Fuerza",
-"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaVkwYlFWZVRLWU5BLTVjQndvZnQtXzAtLW11YkdKR0ktclpXWDFfUzBzdTJJSmF3eGJSYVU4VlZiUVR6eklYejVocnROVFYtUlQzU3hzckt5Nml0M0psSHF2WnBfUHZkTHNVbWRkT2Z2Q09TeUgwTzRiS1ZMNlJZcU41eVZQS2lQZFk3b0xZYmg4OGd4M3RLZzJYbGxKNFVNOWVlTERLa2pReUdDOWZiTnQxZ2pkWnJCQzZVQldtREdaUGdhRVZERFJB?oc=5",
-"d": "2026-12-08T03:04:26Z",
-"o": 8
 },
 {
 "t": "Parque Industrial Alianza atrae inversión nacional y extranjera",
@@ -279,17 +266,17 @@
 "o": 4
 },
 {
+"t": "Volvo inaugura en Nuevo León su planta más grande del mundo: Así es Monterrey Valley Operations",
+"s": "PLAYERS of Life",
+"u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTlpxQ3BMZ3E5cUpya1duWWZndm5ETExEbk10dWJBeV9haWZzVDl3NDNBS2xMYWVhdTNGVzg3RDdjckVYSllTRHFEWUVVTWdJM1FWTlltYlpIWFNPVXNVTnd3bTBKcWs3Yk5yZUlMdHV5QW1fYk9ZTEpJSGg4eUhWalJQQUsxeDNubW1OUGJTRWI?oc=5",
+"d": "2026-12-04T19:50:18Z",
+"o": 3
+},
+{
 "t": "Taxista arrolla a motociclista en el Parque Industrial Lagunero de Gómez Palacio",
 "s": "Telediario",
 "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbFZxUmdqSG9vZnF0VjN4T1RKbkV3Vk9wSzBJYzZ5TTJqVC1TdnNtRUlWMy1vV1RMNFJlaVYxNnBrMVNIakFPank5bUFURXpSamV6ME9aOG8tcjZoa3IwZE1vRjNuVTZKWjdkalJIV3BwMGdJVEt6QjV4Y3dyT0VIbWF0MFdqbllZTF9PSHQzSFMzczDSAZMBQVVfeXFMUE1ualFiOGMyUTJyLXloVGF4ZUZNbG1HZl9IaU53UDFhYUtpaHF6bV9ROER0Zm80M3hWTk1haXBoNmcyQWI2aEpvcXhfb19heV9QaE9scElDR21UTGtZMDNzR3VxdUZLU0NWTnlJWG9Fc1NGbzhxaDZXZVBhXzZmbkRId1lPT0VXellkVHJiUzBzQThJ?oc=5",
 "d": "2026-12-04T18:23:50Z",
-"o": 4
-},
-{
-"t": "Nueva planta de Volvo en México fortalece al sector de vehículos pesados: ANPACT",
-"s": "Transporte informativo",
-"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPR0RVeC1hWDY1NWJBRjJWRngzdXBiMGV4SXFpWjh0WGU1SVl2N0ltSW0wLVh6VWFmU2FFZm1hYjJzc1FmUFgtYktJNGJ4cHNCWWNJQUs2WkZEWWZGVmVRYUYwVVNOWFljeHhUQzhnNlRybVhLelBGUFMyNlFzUHMwOEo5OVM5T253Q18zV2ZrMEdqNmJkZ0RmYlNXcU04M1oza25LQ0t4M211ckVORmRWS2tYYzQ1NHZPVHVzX3ZB?oc=5",
-"d": "2026-12-03T23:30:48Z",
 "o": 4
 },
 {
@@ -314,11 +301,25 @@
 "o": 10
 },
 {
-"t": "Inaugura Samuel García nueva planta de Grupo Volvo en NL",
-"s": "Gobierno del Estado de Nuevo León",
-"u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPa2NKbFFuTDNFV3N3ZGlPWEZpbnVDdWhMREFac2FRRF9XUG9wUnBKVnpMQzF3VGktalFFamR5Q0dFcmdYT1pkT0xFT1YwbS1Ya1EyOUFCbnVibTVtVUcxYk9iSG1naWtybG1QX1FrSVJRZVZ2TTh5cVI2TGprQ0lGYmE2NXBDWWRUb0RDbkNva3VHaDdIWFE?oc=5",
-"d": "2026-12-03T20:18:07Z",
+"t": "Rotex® Group inaugura una nueva planta de fabricación en México para reforzar la atención al cliente en la región",
+"s": "Infobae",
+"u": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNZlFYVWxWbGM5cjMyWXk0LTRxaFYtRHZQQTJhMzB4YXBMU3VfUjJpV0NkaHNza1NONFVQWU1hLVMyNFlUMGNCakR5M0hFQU5NZnl2aWZGbXFlR2tFb2VmeHE2Y0lpNkRrNmdWeEphX1YwT29TNFJXaVFfX0d1SWZCRmtBYXRua2pfaFdqX0J1b2U5MmdqTlNoLWxWSnpLalh2ZklhMzlZSUZUZnVoU2tuMFJRQmZfNGVKM2paR21iZU9lcXpRNWdTYVltSUtCdGY5UllEb3QxS0hDMEZWR0VBVFpQcjJkOW94S1BEYjd2elBuUGNGUWRyVdIBkwJBVV95cUxQWXJsYzBfeld0TERNMzJmTlYxWm9rOVUtbGV3ZmpqemloRTFVaDRfOVloN0wxQUZvRTV3ZHdaYmpEdmY3MHY0X3Y1enhFbEVxZVI1dWwwcWU5TjFyYjJ1MWFnYlZhVVNrQWhyRGdoOVJtRHNySm13eEtmZkpjdHRPQVk3WWRLNktRU0hwLTdYSXZ1blhNQkV1TjFTYzFxRW0yUloxX04xQjVXN0NMYnQ0X3FLVVpYZWtLWU1tVXVkRjY3SXZjdmx0ZEFWX1luZ3U4cFRROEpCaWpqSVVYcURDc1VHZTVHdnI4R3VTSThPS2pNbl85bTIzVFRwNGt5UF96cFhtMUZhMElXYlJqa1BNclNINA?oc=5",
+"d": "2026-12-03T17:16:00Z",
 "o": 7
+},
+{
+"t": "Joven motociclista sufre graves fracturas tras chocar con tráiler en Parque Industrial Ferropuerto de Torreón",
+"s": "Telediario",
+"u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRzFycTBtVlBDYlZZV20zWjdVZDZ1Yjk2Z1hLWF95QlB4cHJSclItajVOVkFQV2xJSTdxVkNKUDlGNW9YQjZDTXZkdUFRZWprbGRyb05IbWE5ZS1DdTVRbVhrbmllTjRxN3N5ckJtdjNBaEg1RGtCdEdZZFRGRm9TZWNhdk1TWl9pOUtIVHVybEJUQ0hmcG5leNIBmAFBVV95cUxOeGJocW1paWxhM0xaOE5sV1otUzNad1ZwYkFrMFhDRTVHTTNHRHZLNmdLdkZQWTJmbldpYnlrbTJBX1JqRVJMaHJQMmc5QTBKd3VYdUhXZFhNUjNTbnN1RE1EMmNXV3ZJVlMtMHZXT0FTVFZ4Vlg3a3VSam9JME1hMVFyd1VmNkYwdi1NckRKaEtITWJBRzdTUQ?oc=5",
+"d": "2026-12-03T14:17:05Z",
+"o": 4
+},
+{
+"t": "Nemak fortalece su presencia en Norteamérica con nueva planta tecnológica en Georgia",
+"s": "Telediario",
+"u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMVZOVmE0Vk5GT3BDYTdKeUx1YWVmYW1ORXZoZGMzVjNjRTV3R0s4cXR0M3FLekF3Y1l5WlkzWUJHOU40a09QcG5VcmRSUVF3WGRZRlE1UTNOLWxaRTh0eEpaVXpOTC13azdGbkFJbmtPcmJjeU9lRThoZDFLenN4TNIBgAFBVV95cUxNd21Qd3J5VVgyV29CR3c3WkRlS0tFYlJLNEg1ZTlTeVIyVUtqb0syaU9yRERBMlVzZHJ3SGhaaXhsb2pzVnZOZlhLdW9Zek5GV0lSMTN0cXhoWTlTWXZpLXBGM1dUMGNEcmxXek1obWdpRVE1UC1LU2JndUxjd01tRw?oc=5",
+"d": "2026-12-03T13:58:00Z",
+"o": 4
 }
 ]
 },
@@ -326,13 +327,6 @@
 "id": "acero",
 "nombre": "Acero",
 "items": [
-{
-"t": "Invertirá DeAcero 1,200 mdd",
-"s": "Periodismo digital",
-"u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9sbG1odVhEd1VXVXg5QWF5eVNndGdfYnlqcXdEUkxLYkVaTEh1MEV6TjZxaVZMdVp2QnpXRVFaLXBEMnFBWWZQUWNnMFlpR0Ywbi1rWUNZbXY4a3l2SnhhSWR3cVM1MTZ3TGc?oc=5",
-"d": "2026-12-10T23:55:47Z",
-"o": 4
-},
 {
 "t": "DeAcero invertirá mil 200 mdd en Coahuila para fabricar vigas de acero rumbo al Plan México",
 "s": "24-horas",
@@ -375,17 +369,31 @@
 "nombre": "Licitaciones",
 "items": [
 {
+"t": "México pone precio al espectro 5G industrial desde 4,906 hasta 151.2 millones de pesos",
+"s": "El Economista",
+"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcEczRnk1ZEVDclZ4ZDR1b0xfYnlOX0hScHI4OUdYajB4MVJCTTQ3UU9naEtyek1QNHdHT2ZZU1RyVnJKY3Zlcm5zM1Z2MFFiSmdqamhPZ1g0SV9idzBYcGViRFhmZ0V3Z0JEQlF3Q3h6a01MSDJpSkk3c0lCcUc2OVBoLUpfclkyQWI4cVhWaHljd1B1X1UxY1VaNU0zR0JwVTZsTmlqb0VRLU0zeDVndEJKZFNsbHB5Yl9oTmJaODBJTWZuLXlPNWdn0gHPAUFVX3lxTFBjRjAzd21LRlJmV1JVOTNpd2FzZjBJcGJ5cFJnRnpFTEh3ZlVVb0JBelQwMXhZT1pYbkZ1aHo0cGxYcDZZNGo5aHpLUXJZUGhVZUpITDEwSzVaakVGaGJjUDBOSEgxc0dnZGFkV1cxWlEtX05JSDIwY3ZoUjZFWWpWb3lVb2VteVZIYkFyenFjRi1pSHJxb3BzTkFMbXhJc2hjTXR5WWFwS2dOZW1xVEdiempaUGUtTUlaYzZyTWlRTnU2aFFFY0VFZlpoeFpUZw?oc=5",
+"d": "2026-12-11T14:58:52Z",
+"o": 3
+},
+{
 "t": "Pemex detuvo sus licitaciones para nuevos proyectos debido a ajustado presupuesto, explica Banxico",
 "s": "El Imparcial",
 "u": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOaHVVSjdiNlZYM3ptalh6akE0em9iN3VCOTFmUmtkUm5RWGt4X2V5ZTBFYjJpQ2ZQNV8xTXU0NXdUVWc4SllnVjBCTHZzdHRkTDFsQko5OGZIdGYwV0g4SF81R0Nza1h1WlFDODE0RnNkSjE5OFZxVURUdVJsVXczcFBWdXB6V3dmdlA1T09YSFZpRVF6dkMxUlhGUTVwQ0VDUW1zVHo0bEk4ZW1sTTJmUWtkeXFyRWhoandOeDNGS3lUUkZwVmdzVlRYZkFVaThOMjVmU2hibG0ta1pW0gH3AUFVX3lxTFBIMnJkTkdKX2tWaW1nakVzaGJ0SzhWWjcyQTdOdzhqTzUxMElOcl9RVmVJTExEWjdEM2F6YUJYVFRyck9hQTZyUDJyQlhVdF9KZWpxZ0g0b1RFNVNmSzcxVkY1VXY4TFZBaXpXRV81Zk03ampzeDZuT19nY3ZoUkdCVUZEUk0yUjluUnZWQXlfVVRJZEpmMFBhT1FVWENqeDcwZU1WTWxGY0JudmpQNHVmWURZendkeU4xX2YwckxJbU1FLTBCOF9qS3RMVzVjQXZqV2RxRmxtUTRSbkpDN2dqejNORF9KNVlzSmJidzBjbFphNmtXS0U?oc=5",
-"d": "2026-12-11T00:36:50Z",
+"d": "2026-12-11T12:50:21Z",
 "o": 4
 },
 {
 "t": "Revela Banxico que Pemex frenó licitaciones por presupuesto",
-"s": "Reforma",
-"u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWFFvSnNOVDExdDlUc3ljaWNWenNZeWxOeHpyTHBtcTZ5RWNGSXpqb1Z1TzF2SmdaR01lc1I5bmtqSGI2SURiYUlEYU9zNThMRWpUSmVjZGc0SWNodUY1dGhaczBDLUt6MjlpLWd4WWtCVG8zRVZrazJnY3VXbEMyOGJmTnNkWnRScGExRE4zYkNLVllsNHdrYw?oc=5",
-"d": "2026-12-10T21:40:19Z",
+"s": "El Diario de Chihuahua",
+"u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNV2RVTy00R1dub2xNSERwTVBKQXVLOTBLRnY3cDN1WE1kdlRsRDFXNTE3bUNMdmdxMUxSSEpVX09DLWVNUUtROFBOM3VvYkpEOWdISVRCVWlYemZOR0lFTlRIazBybG5xSHR1UW9hOWFDdUxDRGluZFZ6bVNGZXRzdGZEbjZZUFYyTXJCWHFJMHRmMkdTVVotYjk2b0JaOGhZaUZBenN5UU1GLV9ac1NldEFXZk5HMTlzZGc5b3dla2NwSjBLTEHSAcsBQVVfeXFMTlN4MTlXbGNGQUNkS3JlWFk2YzNvejJxSGNZbFU4MDRwdHAyOGh1QnY5Zm9QbmZGcS1ZS2JjVnFKWG9CTjN6dVdIeUdMSmxDTVVicktGdHJKTy1rRTJHQzRLaWxDRmRwTFJXRk5zRG9mcHJlWXFOLUlFbDBwSXFEZXM0QUdUR2lsMWtqa0Z5b3lBX1VXUGJGSkxvcGdld3RYRUZ0ODFSOFZOelZHWUhxN2tCX2dyWDhzc2lhTDNJZVVIdEgtV0hyOUdvdDQ?oc=5",
+"d": "2026-12-10T21:46:00Z",
+"o": 3
+},
+{
+"t": "Alstom inicia fabricación de 47 trenes para México y prevé US$1.100 millones",
+"s": "BNamericas",
+"u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNV3FJYWxDS2hMOGNMZDNUbGNiZnBWS1U4bnNoZVp0NGFNXzNtNkhvRGZNVlRBOHJ5bXdZRF9qREJaVlYwc2RVeG9DcmxoSVZHS2t5ZnJrRHE2d1g5ajNOUUE4cHIyN0k2T1VLUzlQUk00QjYxc2tVaHVRb0s3TkdUQjZuQnlGa0xHQ28wZWRGSWRiTWRJSUdFOGc1NUltaGIwR2o2MHQwUi1IX29rbGRCUnk5dw?oc=5",
+"d": "2026-12-08T17:04:21Z",
 "o": 3
 },
 {
@@ -422,13 +430,6 @@
 "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQmd2NDdjNFc5RWJGaHNtMXJPUHhQRHBrRVJ5aGdnT25tcXc4NGVkQ1BfclZ2MGVWMFJOZXdWSkNxaUxESTdqSzc0QUUzeGhXQ3pJd1BfZjdQeDhUZUQ3MWxmbWxfUVBMTVotMUdXTzE3cWZyWGVFRGkxU0ZYcEx3OXg3ajJjR2RndjM4aWFIQVZkWjhybS1SSkg0UQ?oc=5",
 "d": "2026-11-23T08:00:00Z",
 "o": 6
-},
-{
-"t": "Segunda planta potabilizadora en Durango iniciará construcción en 2027",
-"s": "El Siglo de Durango",
-"u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdzZDeUxzVmtmSU9LelZyVXFtR1M4dURRZjNnOE9mSXlxM0ZBeHViSEpzODZYNnEzaFJQVk04Z0ZkYVJTWnFKM1BuZ0JtRm5lQUJqXy1PdXJHanlFVDJ5R1NhUXI0WnBpbmQtQWdSdUQ1eW9ma0FhYVZQUWgwTWR2RGtrZzNRbGJMcjRiY1V0ajBrNmxJOGcyTnZmUWxMZVIwdTdndlE2WWMxS2dDdEhiSXpBbmhlVEpETXFrc2tQd09TOWc?oc=5",
-"d": "2026-11-21T08:00:00Z",
-"o": 3
 }
 ]
 },
@@ -437,25 +438,11 @@
 "nombre": "Empresas del sector",
 "items": [
 {
-"t": "Sin ser inaugurado, Polideportivo de Fresnillo presenta daños por vandalismo y robo de cableado",
+"t": "Puente del Paseo del Mineral en Fresnillo requiere reconstrucción por daños estructurales",
 "s": "B15 Digital",
-"u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNWGhOUXlDWDg5VWkzTDBhZFdfUkJhYlNpdngwdFlvZExsMDctT0JteTNtbl9KOFFkTTVzN3E5TmtpeEI0ZE1IcGg2RkRDbm03WnJvVUctX0M1QndKeDdYcGVzREJqdk96a0FuZGVLb2FWUlB4RVJCTnpIU2J5RXQwWHZHWm1mWTAtNkozc0w1SW9WLUJvMml6V1FUM0RuNldicHBEc1dVazNiRUlDLTJYODcyWndSYWxVQkh2Y2lMcEhMX0tJWEkzRVptYTkwZw?oc=5",
-"d": "2026-12-10T19:02:27Z",
-"o": 3
-},
-{
-"t": "Inversión extranjera en minería metálica mexicana cae por primera vez en 20 años",
-"s": "Minería en Línea",
-"u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNRVB3X3hZb3B4ZW9ySkg1RzlQaXBmV1Rlc2dhdXFoN3k5ZzBXNGxXVmNEbnh5amgyNzhHMW9Jb012eWRyTERLZGowZTk1TFRrRFFnYWFxYkJUaDBjTE1qNDE4UkFWZGNGREg1aVJQU1hhdmxtaG5Md1dEMFI3SVRNVXFXMUtJV0kzdDZLcXM1bnYtOFEzNWtyLVlISkFjQXpsbl9jcXA5RHRDMzJuREJaWVk4WWZvc1E?oc=5",
-"d": "2026-12-09T01:32:49Z",
-"o": 3
-},
-{
-"t": "Contrato histórico: Peñoles y Atlas garantizan energía solar por dos décadas en Coahuila -",
-"s": "Petróleo y Energía",
-"u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxORU9QU1Q5WTlyS3FuTW82S3BKLWQtRzJ5UDB5SjRRdTM4THJ2YkphRDg2ekVxakt3dDlIX3FTZlNONlZVVnQ1b3lKcUthbHdKVlJ2ck9qTDdSRlM0VzZiOHpOeHN5eVpSb2pDdXJwb2NKRXN3bjNpOU1vWm1YVi1ZS2pVamNicGZWTjhUN3lpOXRUeTlqU2lYdjdWeVNic2F2N1FiVWxheTFlYkdHdTJPY2hfYkxKOENOcmhFWjZRYlBHVzQ?oc=5",
-"d": "2026-12-07T20:04:14Z",
-"o": 3
+"u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObUNKaGlHOHBva1pTX2hhMmJTY3dwSVp2ZnJrR1FrNEFOQWRRVWZRMUVGLV9NazhqQ19PZFVTczhXYkJ4UmctQ09UWGRnTmZ6MjRENUpPTjdIVFZXZ1hyRVZUUHpzZDE1QWxabXNERWZOQ2gzYTNWaGJwUXIzOVY3S2ZWTTAxY1BQUFk1VUdlZWw4RHNwTmxjbGgxZVlwVjE2d3RWc2pJck4yeHRkWWcyS19xeHVhSXVYQ2hqMEQzU29YV0FicHA0?oc=5",
+"d": "2026-12-11T19:00:04Z",
+"o": 4
 },
 {
 "t": "Nuevo León apuesta por la inversión industrial y la obra pública para generar empleos",
@@ -480,25 +467,11 @@
 "o": 3
 },
 {
-"t": "Atlas Renewable Energy construirá una central solar en Coahuila bajo el esquema mixto de CFE y busca crecer con empresas privadas como Peñoles",
-"s": "Expansión",
-"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTm9XelZzelBpYl9iM1Q4czhISGpRUWJUZ2U2b3hfVUgtckpqZjFUaVFMQm5NUHhoeVlRM3BXUW5STXNWWDRfWlAzZGNzZFpySlhYS2FGbUJsdFlCNk9XaFJDRk9XVlJJTUdSenR5SmhZWV9lTU1tWkExY2JQTGlyNm0zZHZxT2M0YnRYS0Q5WlJLYW1yY3dwYld5S280QdIBqwFBVV95cUxNVGxpd1JNaExHQ0MtZWRJc1N6Yjg0YTdSQzJKcXQ2X0d4a1ZuSS1mZ0VwV0JsbHJHNFQwY1FSeVJ4c1hwWXRVVS1EWm5Oc1Y1YXJxckIxc2dLZUFnM0JmZno5Qmg0V3ZNeThPZmdFS2haa0JGZkZhQW9wODVsQ3ZPT292OXBhTEU2OTZwTEEwb0VNVnFDd0xEbEU2czhEekJKdDlWakZ0OVNaME0?oc=5",
-"d": "2026-12-03T11:55:00Z",
-"o": 3
-},
-{
 "t": "Asegura Miguel Varela que obras del Platabus sí requieren permisos municipales",
 "s": "B15 Digital",
 "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdWo0UXV0SXg0WVh3RUZfaG9mWUg1SGtlNzFsNzBxSTZ5MDR6SzRKVjRGWXdPQUtCOHV5TVo0ckxocGlvY3Y3SG9NT2xOT0VMQjBYX1IxMjBWMTFzbzZwRnlqcTdjOEkwSkQzUkNOTGVNdXhja0VmOUhOcVBLd2NMQ1FYNDVjbXRfUS1BZnN6c3FIU2g0NGFES29ISTVTN0VNZWRpdFlBWG9wX2FsSTUyWFFUQmc0Sk9h?oc=5",
 "d": "2026-11-25T08:00:00Z",
 "o": 2
-},
-{
-"t": "Acería de Ternium México se prepara para arrancar en 2027 tras inversión de US$4.000 millones en tercera etapa",
-"s": "Valora Analitik",
-"u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOZEpQQ2RCUHduQUZUamp0V0syb3BwMWtqRzZTYTBSb1ppa013NXkzOXliQ0tyT0c5NjdFODJ3YndjU211VjlqcUxOdGJpNE5sa3RnRThMb0d2dVpHbVpNMTRJcUxoZ21xU0tWMnMwZUhqSUFZdElXNDIxYUVxdVBVTDdnbWpOeWlRTWtjWS1sN290STRScEI5OU1NVnBrY3RwZ1F5RTNzZFNLQS1qUkZSaXVjTloyQjgtMWV3X19fa09XNTB4T1MxUndiOW10anZjYTViUkoyZHPSAd4BQVVfeXFMT3RiSHRxWE5xY1JDNEkwZlJFYVM4Qm1NaFRsakV6OHN0eGJMVUE2Sm5kMWRYMDVlalh3dHc4UkV0VlBWNGNEaFNnZTEyeS1USGFtRHlDX3luYzRMWjgzN1RDSGczZVFKOHdZVzJIOFZFQUFsZ0JMeG1EbTVIcGdJZ2hDcDlOODlhZVRxNE5zcGZ4dXNpSllwcWZXSnJQT3ozR2kzcS0zMGx1SWpXaGowUDgwM0huekhPOUV4ZUIzemdwV2h4SERjOEN2YlNjblEwRU96WUVadTVac0VYRGR3?oc=5",
-"d": "2026-11-21T08:00:00Z",
-"o": 3
 }
 ]
 },
@@ -506,6 +479,45 @@
 "id": "bajio",
 "nombre": "Bajío",
 "items": [
+{
+"t": "Empresa surcoreana invertirá 60 millones de dólares en San Luis Potosí; generará 250 empleos",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMk13V3phNk41bUFCLUg3MUlYdDlseHdqTWdZa3NJM2RLMGM1ODFzaERJTElleXRTNURXUElPUXc2Z0RYaGRpcU5kYUZ1bGlQZWtXaWVqUkFfdzVWUFFycDRuQTBtYVNYVlducGpFSjQzNDRqbnlUaHk4RDNsWXVmWGtyU3lNYTBqSEVlN21WU21meHJEeWFiZ3hzZ1lkY3RIRUpaNkFvek9NUzhOQnBLLXVtbGdIb05FaV9xZGl4NzlYVHNQTDFxdUNNMFNmOTZ3eU9DYnZOVQ?oc=5",
+"d": "2026-12-12T08:01:46Z",
+"o": 4,
+"c": 1
+},
+{
+"t": "MEDAM inaugura planta de incineración en Celaya con inversión de 85 millones de pesos y genera más de 80 empleos",
+"s": "Eje Central",
+"u": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOdTNNVXVkRDIzaE5FSFdUbHVpVGpLd1pfZFdyaGZEakJiRmtReW1nS2wyb2ZJY2d1c3NSTjlPb0tsSnlKS1RQdWlKZ0U0bGpuMG4xNlNrVUt0MEt2cFpzMG10bW5BMmZiUkkyUC0xTFFCa3JXVXMzZjg3Rzk1ZmExYWt2UFlUMV80eFN4dzMyenlxalBfelBONnhjdzQtc3g3bm9Gb0ViWlpFRVNnVFVOUldyYUo5TXVJTDBxcW5Ycmx1eTB4NUhqTkt2YTJORG4yWTlQam9GVUVqM2RmY2RyaE1mYVZZM1ZwZWc?oc=5",
+"d": "2026-12-11T20:53:19Z",
+"o": 7,
+"c": 1
+},
+{
+"t": "MEDAM invierte 85 millones de pesos en Celaya y fortalece la atención de residuos industriales en el Bajío",
+"s": "Boletines Dependencias",
+"u": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPUmdoNUcwS2loZGQ4WGZiMnNqdWV3eHRIamVoS1FwSG9BSmRHSWtBNzY2WHp2WTZNQTR5QnN1ZUhmSHhlUjhNRnFySXlNYjBQcXAtdk9zLXlyMGc2UXdKNldXVkNUTXdkNFc1QWkwdTBlbXhzVXFSdHNuLUh4aE9lS01VczR3SWM1NE80ZktyVHFkMDJWdXNLdUFGT3Y0eDRvcFMwQTl2MWpOMFF4ckNUTEZULUg3ZmMwajVId0hnb0dXd2t1TkR4WFVQODh2LTVBZnMzT2dzc0ppb05pcjJmWUVfM3hzTnV2Ync?oc=5",
+"d": "2026-12-11T20:10:59Z",
+"o": 3,
+"c": 1
+},
+{
+"t": "Anuncian inversión de empresa surcoreana de más de mil 200 millones de pesos en San Luis Potosí",
+"s": "El Universal San Luis Potosí",
+"u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPT2xkdTNoVDJETERfNjRrZTNJX0V2WGhnYXRVS0podnZmdG5YbkhWVUd5N3FseHE3V2R0VFB0ZDZBSTFmNVZfQ094T2hQMGVqcThMTHc2TngxSGtzc3p6UUhKVW1xWklMZk5vaDc0WEpiZ0FaVmQ4R3RqSE5KU1dsbGV3RHpDTWxXZVkyZVhZanVKWmFWeEtJRnJPeDE1ZWVxWlFyTkdRdndDblRwNmJ4QUlMYVVOMHdFYi1lSjZ0RS1sU25yUnZ4YzF0ZGp1STRWeDRJRFRkWUtwTVNpU0VSTkZrdGlQZ9IB-gFBVV95cUxOT3pZckQwOE1PQzF6ejNRZDFJNjhva1I1TzlXVjMyLThLdE53WlhPU2J2WjFqdXhsYmNDcFZlRjFjYXliRFM5U2dpR0tCTjJBRG9SQjFYZWQ5S3NkQ2pBVXVkSU1TaDA4SUsxdWF5TUxjU2FMMmZ2d19FbXM0Wnd4OXFGbnJhMVZRQWxHbFhmWDFxZHVjTS1fdExCVmNNeS1fOHQ5U1NKUGpabkp5bFlQZ3hjeU9uaUZiOUFGNkIwYlZnemlFNXprRVYtU3pjNS1oSUZNMldCV0VOekFTYk9ISGFEOHhaeWF2OTVseEVlN0dlYTltbDBTYVN3?oc=5",
+"d": "2026-12-11T19:28:31Z",
+"o": 3,
+"c": 1
+},
+{
+"t": "Hubbell amplía su capacidad de manufactura con inversión de 50 mdd en Toluca",
+"s": "Cluster Industrial",
+"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNOURfaWFVa1dSOGpGYmdoaU9adXdqNU1TcmdLM1hyN2NLdzJvMzVMSXBaSWpKMW5jVkhMT0h4Y1oyUkxhUjg2LTkxQVBpRjkyc252WXFid2ZCVEZBTDB1aXJ5aW8tSnR6d2VyTzZUa3BtbWVCQU41OGtxMW1KVGkyajEzTjd5UzQ4ejhNUlNNWUhtaV9icWpvQlkwRllJZEFJeFNmWXZYcWlOODZWM284?oc=5",
+"d": "2026-12-11T18:45:51Z",
+"o": 6
+},
 {
 "t": "La planta de Honda en Celaya alcanza dos millones de vehículos en 2026 - El Sol del Bajío",
 "s": "El Sol de México",
@@ -594,29 +606,6 @@
 "c": 1
 },
 {
-"t": "Abren nueva planta de producción de ramen en Guanajuato ¿cuánto se consume en México? Aquí te decimos",
-"s": "MILENIO",
-"u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdlZJUjZnam9xUTlyZmRRV0NiOW9wUDNKam5ockhmR015djlDWkF3SnNDS2M0S2dNS1l2UVoxMFpITEJ4dG1fRXFDS3E0Ny0yRUxDazJlT1dMSHlLbl8xQkVEYUhKVEJMWUliZTk3el9RS2JlbE92bW1EelFWLXlQZWdQbEjSAYQBQVVfeXFMTlRJbTJudF9PS3dGRWFJZWNhNHRldGQwMUpRd0dIYXVTZmtlZmoxN3kxSmFjQ3RweTloRTV4QmVLWlQwbE1EbEdyTzlQMHRjLVNYS3lEV1B0YUdpOFV5YWxCQ3RKalhvOW1lNmg4MmVBSHdjWkQ2YTNlbTBmZUhUTWpGUkNM?oc=5",
-"d": "2026-11-26T08:00:00Z",
-"o": 4,
-"c": 1
-},
-{
-"t": "Así evoluciona la inversión extranjera en la cadena automotriz de Aguascalientes",
-"s": "Líder Empresarial",
-"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZ0lTaVlEY1lHRVcxQXQ5dVhRMUNrWXI0bjZkMTlGWC1jM3FSRk0zMVVKVWx1eGNRYUhTOWVRamtERFJ0cXF6UE03XzBGaXZUWWNsdHBvcldRMElpZzBjdGdHdHJWWTA3eG5yLUZLQ1k1NTIwYi1RTkJxZTBTaTJkYVNLbDJuN0hzbjM5ektuSlJzcXlZendLRTVuODljem5FZ040ckZXRFltZW5vN0ozU2RBRDI?oc=5",
-"d": "2026-11-26T08:00:00Z",
-"o": 3,
-"c": 1
-},
-{
-"t": "Nissin inaugura su segunda planta en México para abastecer al país y Centroamérica",
-"s": "Arena Pública",
-"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZmRGRUNsb2haVkpuUTBzUGtSaU8yY1Mtd0VyR3JOdnY0blRSNkI4STJzcWJ2QVgxWWtwOVB4eUVhTXExcXc2VHVFaW5SZEhycG1VbFRWMlNCZDZjdllCV1BON0MtUE1jZW44d2hCcHJjc3h4WE9fU3ZLclhzdndvYkZzdmJRSWlaVzF6Mkg4VWNyRnlqR2JIOW1VRTZuNUlaUExCOE5nbjA2eUpRcUpuZ1BkY2p2TEVaT2daY9IBwgFBVV95cUxPRmx6OThhYXE5bHl4OF9fWGhQTVV1Qmg5RjhMdDU2bGpqTTV6QXdROXJHTlpjR25RTi1icURWaVBXS2ZUVFJiQ1VOX1ctbjJsX09mZGpJb1pkSmNOaW1YOVJTRTM0eE9hOXFxYTJtYnFWQ3pwYVVCN2FnRm1NZzVERnNaakpKSzhab1VoYUhMblZYVlctdHpISy1BdkxZNjVXMmxWWDJOeE1ZQnlKaGdKdzhhdGNQQWliTllnVl9lVGVfZw?oc=5",
-"d": "2026-11-24T08:00:00Z",
-"o": 3
-},
-{
 "t": "Nissin Foods inaugura una planta en Guanajuato",
 "s": "Vanguardia Industrial",
 "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOM21KMGozV3hxZVgxWUx6bElqbDRFVjl0WG9NRl9FU0d4NjJFVG5GZ2FXZUliQkxwUnF3dmFtS3VUMGJrbVY0ZW9tdnh0RGs0OUNubl9YWWNiZTctOElpLWtHSUNfLXpHVGZOY0NlRWdUdllTUFJXeGZoUkZaUjVPZWoxaGk1T2NV?oc=5",
@@ -637,14 +626,6 @@
 "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSUVXYnlNQXpOVjJXVHg3c2tULWp3bTItanRySF8tZmU1UzByTnNsOGxLejZqVkFPZXhkRVJlLS1vaWNEbTBPZ1Yta1dadTJyWldibjFSUEpVTUdoWmdDNENsR3p3UEp2bWFkdThlclpDSUhzN3psamNhZGVIelI5endnZ0I1QUtpQzJTMDhRaE4tZkJXeXFwQ2F6VnJFVzJMMDNKS0JyazRyd2dGeG1IaERpTVp1QWVm?oc=5",
 "d": "2026-11-22T08:00:00Z",
 "o": 4
-},
-{
-"t": "Inauguran segunda planta de Nissin Foods en Guanajuato; producirá Cup Noodles y ramen",
-"s": "NPI - Noticias Por Internet",
-"u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQ2V4endhRmVidEQwUUdrcEJGX0tZZVNlcEZvQk9EeHRlUzkxeDllOEJ1UkZPZXVDWlhCUjBLSXpCd1Nhb2dIVm5Ub2VjYzZXZFBGb2NUWDFQd2NoVGdqV2xmUlVrTnhRbkRiSWVvWERETWxYdFFDME1BTV96NlZOUlltbXlJUk9WaW9Xci1MZmg3Q3Y5T1l0cGc4M1o3WmlUMlRBaWZJSzF1MkVnN3c?oc=5",
-"d": "2026-11-20T15:13:53Z",
-"o": 3,
-"c": 1
 }
 ]
 }
