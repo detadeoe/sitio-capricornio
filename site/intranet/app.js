@@ -105,7 +105,7 @@ $('fReset').addEventListener('submit',async function(ev){ev.preventDefault();
 document.addEventListener('click',function(ev){ if(ev.target.closest('.aSalir')){ev.preventDefault();salir()} });
 async function salir(sinPreguntar){
   if(window.OFF&&!sinPreguntar){var n=await OFF.pendientes();if(n&&!confirm('Hay '+n+' cambio(s) guardados en este equipo que aún no se envían (sin internet).\n\nNo se pierden: se enviarán la próxima vez que entre en este equipo.\n\n¿Cerrar sesión de todos modos?'))return}
-  if(ME)log('salida'); ME=null; if(window.OFF)await OFF.salir(); try{await sb.auth.signOut()}catch(e){} sessionStorage.clear(); show('vLogin'); }
+  if(ME)log('salida'); ME=null; if(window.AVISOS)AVISOS.ocultar(); if(window.OFF)await OFF.salir(); try{await sb.auth.signOut()}catch(e){} sessionStorage.clear(); show('vLogin'); }
 sb.auth.onAuthStateChange(function(evt){ if(evt==='PASSWORD_RECOVERY'){sessionStorage.setItem('cap-recovery','1');show('vReset')} });
 
 // cierre automático por inactividad (20 min)
@@ -139,7 +139,9 @@ function start(){
  var veMapa=esDir()||MAPA_DEPTOS.indexOf(ME.departamento)>=0;
  var items=(veMapa?[{id:'mapa',n:'Mapa de planta'}]:[]).concat(esDir()?[{id:'resumen',n:'Resumen general'}].concat(AREAS):AREAS.filter(function(a){return a.id===ME.departamento}));
  $('navs').innerHTML=items.map(function(a){return'<div class="nav" data-a="'+a.id+'"><i></i>'+esc(a.n)+'</div>'}).join('');
- open(veMapa?'mapa':(esDir()?'resumen':ME.departamento));
+ var h=(location.hash||'').slice(1);
+ open(h&&items.some(function(x){return x.id===h})?h:(veMapa?'mapa':(esDir()?'resumen':ME.departamento)));
+ if(window.AVISOS)AVISOS.init(api(),function(a){if(items.some(function(x){return x.id===a}))open(a)});
 }
 $('navs').addEventListener('click',function(ev){var n=ev.target.closest('.nav');if(n){open(n.dataset.a);$('side').classList.remove('open')}});
 $('bMenu').addEventListener('click',function(){$('side').classList.toggle('open')});
