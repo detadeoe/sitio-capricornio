@@ -22,11 +22,14 @@ var css=document.createElement('style');css.textContent=
 '.rf-vv{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.rf-vv .h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:11px 14px;cursor:pointer;font-size:.86rem}.rf-vv .h .cl{flex:1;min-width:140px;color:var(--tx2)}.rf-vv .d{padding:0 8px 8px}.rf-vv.nuevo{border-color:rgba(249,115,22,.6);box-shadow:0 0 0 1px rgba(249,115,22,.3)}.rf-vv.canc{opacity:.6}.hide{display:none!important}'+
 '.charts{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))!important}'+
 '@media(max-width:640px){.two{grid-template-columns:1fr!important}.ov{padding:10px 6px!important}.mdl{padding:18px 14px!important;border-radius:16px!important}.tabs{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch}.tabs .tab{white-space:nowrap}.kpis{grid-template-columns:1fr 1fr!important}.kpi h3{font-size:1.25rem}.fbar{gap:6px}.rf-dona svg{margin:0 auto}.acts{flex-wrap:wrap}.acts .btn{flex:1}.top h2{font-size:1.9rem}}'+
+'.iva{display:block;font-size:.72em;line-height:1.25;color:var(--tx3);font-weight:500;white-space:nowrap}.kpi .iva{font-size:.5em;margin-top:2px}.rf-tot .iva{font-size:.55em;text-align:right}.sem .iva,.st .iva,.rf-semx .iva{display:inline;margin-left:4px}'+
 '.rf-semx .r{background:rgba(239,68,68,.15);color:#FCA5A5}.rf-semx .a{background:rgba(234,179,8,.15);color:#FDE047}.rf-semx .v{background:rgba(34,197,94,.15);color:#86EFAC}';
 document.head.appendChild(css);
 
 var A,sb,$,esc,TAB='inicio',P=null,RG=null,PV=null,OTS=null,FI='todos',FC='',DIA=null,CF='todas',MV={d:7,t:'todos'};
-function money(n){return'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function money0(n){return'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}
+// Todos los importes del sistema son sin IVA; se muestran también con IVA (16 %)
+function money(n){return money0(n)+'<small class="iva">'+money0(Number(n||0)*1.16)+' con IVA</small>'}
 function num(n){var x=Number(n||0);return x.toLocaleString('es-MX',{maximumFractionDigits:3})}
 function pct(n){return n==null?'—':(Math.round(n*10)/10).toLocaleString('es-MX')+' %'}
 function hoyStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -232,7 +235,7 @@ async function editarCot(q,pp0){
   return'<tr><td><input class="inp" list="qpl" data-k="codigo" data-i="'+i+'" value="'+esc(r.codigo)+'"></td><td><input class="inp" data-k="descripcion" data-i="'+i+'" value="'+esc(r.descripcion)+'"></td>'+
    '<td class="n"><input class="inp" type="number" step="any" data-k="cantidad" data-i="'+i+'" value="'+r.cantidad+'"></td><td class="n"><input class="inp" type="number" step="any" data-k="precio" data-i="'+i+'" value="'+r.precio+'"></td>'+
    (dir?'<td>'+(!ev||ev.s==='g'?'<span class="dim">sin costo</span>':sem(ev.s,'Costo '+money(p.costo)+' · '+pct(ev.m)))+'</td>':'')+'<td><button class="btn ghost" data-x="'+i+'" style="padding:4px 9px">×</button></td></tr>'}).join('');
-  o.querySelector('#qT').textContent=money(t)}
+  o.querySelector('#qT').innerHTML=money(t)}
  tb.addEventListener('input',function(e){var x=e.target;if(!x.dataset.k)return;var r=rows[+x.dataset.i];r[x.dataset.k]=x.value;
   if(x.dataset.k==='codigo')o.querySelector('#qpl').innerHTML=buscaP(x.value,15).map(function(p){return'<option value="'+esc(p.codigo)+'">'+esc(p.descripcion)+'</option>'}).join('')});
  tb.addEventListener('change',function(e){var x=e.target;if(!x.dataset.k)return;var r=rows[+x.dataset.i];
@@ -307,7 +310,7 @@ async function tablero(){
    '<div class="kpi"><p>Piezas vendidas</p><h3>'+num(R.piezas)+'</h3><small>'+(R.ventas?num(Math.round(R.piezas/R.ventas*10)/10)+' por venta':'—')+'</small></div>'+
    (pe?'<div class="kpi"><p>Vendido (sin IVA)</p><h3>'+money(R.neto)+'</h3><small>'+(R.ventas?money(R.neto/R.ventas)+' por venta':'—')+'</small></div><div class="kpi"><p>Utilidad</p><h3>'+(ut==null?'—':money(ut))+'</h3><small>'+(ut!=null&&R.neto>0?pct(ut/R.neto*100)+' sobre venta':'')+'</small></div>':
     '<div class="kpi"><p>Piezas sin movimiento</p><h3>'+num(X.sin_mov_total)+'</h3><small>con existencia y sin venta en 6 meses</small></div><div class="kpi"><p>En o debajo del mínimo</p><h3>'+num(X.bajo_minimo)+'</h3><small>piezas por resurtir</small></div>')+
-  '</div>'+(dias.length>1?'<div class="ch" style="margin-bottom:14px"><h4>'+(pe?'Vendido por '+(dias.length>45?'mes':'día'):'Piezas vendidas por '+(dias.length>45?'mes':'día'))+'</h4>'+barras(dias,pe?'neto':'piezas',pe?function(v){return v>=1000?'$'+Math.round(v/1000)+'k':money(v)}:pz)+'</div>':'')+
+  '</div>'+(dias.length>1?'<div class="ch" style="margin-bottom:14px"><h4>'+(pe?'Vendido por '+(dias.length>45?'mes':'día'):'Piezas vendidas por '+(dias.length>45?'mes':'día'))+'</h4>'+barras(dias,pe?'neto':'piezas',pe?function(v){return v>=1000?'$'+Math.round(v/1000)+'k':money0(v)}:pz)+'</div>':'')+
   '<div class="charts">'+
    '<div class="ch"><h4>Lo más vendido (piezas)</h4>'+dona(X.top,'piezas',function(x){return x.codigo+' · '+x.descripcion},pz)+'</div>'+
    '<div class="ch"><h4>Ventas por persona de mostrador</h4>'+dona(X.vendedores,'ventas',function(x){return x.nombre},pz)+'</div>'+
