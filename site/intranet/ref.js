@@ -64,7 +64,7 @@ function esDirR(){return A.esDir()}
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
  var tabs=esDirR()?[['tab','Tablero'],['vivo','Ventas en vivo'],['inicio','Resumen del día'],['alertas','Control y alertas'],['ana','Análisis'],['compra','Compra del mes'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['mov','Movimientos'],['prov','Proveedores'],['rangos','Márgenes']]
-  :[['tab','Tablero'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
+  :[['tab','Tablero'],['vivo','Ventas del día'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
  if(!tabs.some(function(t){return t[0]===TAB}))TAB=tabs[0][0];
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Refacciones</h2></div></div>'+
   '<div class="tabs" id="rtabs">'+tabs.map(function(t){return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="rbody"><div class="empty">Cargando…</div></div>';
@@ -273,7 +273,7 @@ async function editarCot(q,pp0){
 
 // ================= Tablero (Refacciones ve piezas y número de ventas; Dirección además ve pesos) =================
 var TB={p:'hoy',de:null,a:null},COL=['#F97316','#3B82F6','#22C55E','#EAB308','#A855F7','#06B6D4','#EC4899','#94A3B8'];
-function rangoTB(){var h=new Date(),f=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},a=f(h),d=new Date(h);
+function rangoTB(){if(!esDirR()){var dd=TB.de||hoyStr();return[dd,dd]}var h=new Date(),f=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},a=f(h),d=new Date(h);
  if(TB.p==='hoy')return[a,a];if(TB.p==='sem'){d.setDate(d.getDate()-6);return[f(d),a]}if(TB.p==='mes')return[a.slice(0,8)+'01',a];
  if(TB.p==='30'){d.setDate(d.getDate()-29);return[f(d),a]}if(TB.p==='anio'){d.setFullYear(d.getFullYear()-1);d.setDate(d.getDate()+1);return[f(d),a]}return[TB.de||a,TB.a||a]}
 function dona(L,campo,etq,fmt){L=(L||[]).filter(function(x){return Number(x[campo])>0});if(!L.length)return'<p class="dim">Sin datos en este periodo.</p>';
@@ -292,33 +292,35 @@ function barras(L,campo,fmt){if(!L||!L.length)return'';var G=L;
  return'<div class="rf-bar">'+G.map(function(x){var v=Number(x[campo])||0;return'<div class="b" title="'+et(x.dia)+': '+fmt(v)+'"><span>'+(v?fmt(v):'')+'</span><i style="height:'+Math.max(v?3:0,v/mx*100)+'%"></i><small>'+et(x.dia)+'</small></div>'}).join('')+'</div>'}
 async function tablero(){
  var rg=rangoTB(),dir=esDirR();
- $('rbody').innerHTML=(dir?'':await estadoSync())+'<div class="fbar"><label>Periodo</label>'+[['hoy','Hoy'],['sem','7 días'],['mes','Este mes'],['30','30 días'],['anio','12 meses'],['otro','Fechas…']].map(function(x){return'<button class="btn '+(TB.p===x[0]?'':'ghost ')+'sm" data-p="'+x[0]+'">'+x[1]+'</button>'}).join('')+
-  (TB.p==='otro'?'<input type="date" class="inp" id="tbD" value="'+rg[0]+'"><input type="date" class="inp" id="tbA" value="'+rg[1]+'">':'')+'<span class="dim">'+ff(rg[0])+(rg[0]!==rg[1]?' al '+ff(rg[1]):'')+'</span></div><div id="tbB"><div class="empty">Calculando…</div></div>';
+ $('rbody').innerHTML=(dir?'':await estadoSync())+(dir?'<div class="fbar"><label>Periodo</label>'+[['hoy','Hoy'],['sem','7 días'],['mes','Este mes'],['30','30 días'],['anio','12 meses'],['otro','Fechas…']].map(function(x){return'<button class="btn '+(TB.p===x[0]?'':'ghost ')+'sm" data-p="'+x[0]+'">'+x[1]+'</button>'}).join('')+
+  (TB.p==='otro'?'<input type="date" class="inp" id="tbD" value="'+rg[0]+'"><input type="date" class="inp" id="tbA" value="'+rg[1]+'">':'')+'<span class="dim">'+ff(rg[0])+(rg[0]!==rg[1]?' al '+ff(rg[1]):'')+'</span></div>':
+  '<div class="fbar"><label>Día</label><input type="date" class="inp" id="tbJ" value="'+rg[0]+'" max="'+hoyStr()+'"><button class="btn ghost sm" id="tbH">Hoy</button></div>')+'<div id="tbB"><div class="empty">Calculando…</div></div>';
  [].forEach.call($('rbody').querySelectorAll('[data-p]'),function(b){b.onclick=function(){TB.p=b.dataset.p;tablero()}});
+ if($('tbJ')){$('tbJ').onchange=function(){TB.de=this.value;tablero()};$('tbH').onclick=function(){TB.de=null;tablero()}}
  if($('tbD')){$('tbD').onchange=function(){TB.de=this.value;tablero()};$('tbA').onchange=function(){TB.a=this.value;tablero()}}
  var r=await sb.rpc('ref_tablero',{desde:rg[0],hasta:rg[1]});if(TAB!=='tab')return;var X=r.data;
  if(r.error||!X){$('tbB').innerHTML='<div class="empty">No se pudo calcular: '+esc(r.error?r.error.message:'')+'</div>';return}
- var R=X.resumen,dias=X.por_dia||[],ut=R.neto!=null&&R.costo>0?R.neto-R.costo:null;
+ var R=X.resumen,dias=X.por_dia||[],pe=R.neto!=null,ut=R.neto!=null&&R.costo>0?R.neto-R.costo:null;
  function pz(n){return num(n)}
  $('tbB').innerHTML='<div class="kpis">'+
    '<div class="kpi"><p>Ventas</p><h3>'+num(R.ventas)+'</h3><small>notas / remisiones en CONTPAQi</small></div>'+
    '<div class="kpi"><p>Piezas vendidas</p><h3>'+num(R.piezas)+'</h3><small>'+(R.ventas?num(Math.round(R.piezas/R.ventas*10)/10)+' por venta':'—')+'</small></div>'+
-   (dir?'<div class="kpi"><p>Vendido (sin IVA)</p><h3>'+money(R.neto)+'</h3><small>'+(R.ventas?money(R.neto/R.ventas)+' por venta':'—')+'</small></div><div class="kpi"><p>Utilidad</p><h3>'+(ut==null?'—':money(ut))+'</h3><small>'+(ut!=null&&R.neto>0?pct(ut/R.neto*100)+' sobre venta':'')+'</small></div>':
+   (pe?'<div class="kpi"><p>Vendido (sin IVA)</p><h3>'+money(R.neto)+'</h3><small>'+(R.ventas?money(R.neto/R.ventas)+' por venta':'—')+'</small></div><div class="kpi"><p>Utilidad</p><h3>'+(ut==null?'—':money(ut))+'</h3><small>'+(ut!=null&&R.neto>0?pct(ut/R.neto*100)+' sobre venta':'')+'</small></div>':
     '<div class="kpi"><p>Piezas sin movimiento</p><h3>'+num(X.sin_mov_total)+'</h3><small>con existencia y sin venta en 6 meses</small></div><div class="kpi"><p>En o debajo del mínimo</p><h3>'+num(X.bajo_minimo)+'</h3><small>piezas por resurtir</small></div>')+
-  '</div>'+(dias.length>1?'<div class="ch" style="margin-bottom:14px"><h4>'+(dir?'Vendido por '+(dias.length>45?'mes':'día'):'Piezas vendidas por '+(dias.length>45?'mes':'día'))+'</h4>'+barras(dias,dir?'neto':'piezas',dir?function(v){return v>=1000?'$'+Math.round(v/1000)+'k':money(v)}:pz)+'</div>':'')+
+  '</div>'+(dias.length>1?'<div class="ch" style="margin-bottom:14px"><h4>'+(pe?'Vendido por '+(dias.length>45?'mes':'día'):'Piezas vendidas por '+(dias.length>45?'mes':'día'))+'</h4>'+barras(dias,pe?'neto':'piezas',pe?function(v){return v>=1000?'$'+Math.round(v/1000)+'k':money(v)}:pz)+'</div>':'')+
   '<div class="charts">'+
    '<div class="ch"><h4>Lo más vendido (piezas)</h4>'+dona(X.top,'piezas',function(x){return x.codigo+' · '+x.descripcion},pz)+'</div>'+
    '<div class="ch"><h4>Ventas por persona de mostrador</h4>'+dona(X.vendedores,'ventas',function(x){return x.nombre},pz)+'</div>'+
   '</div><div class="charts">'+
-   '<div class="ch"><h4>Quién vende más</h4><div class="tbl" style="border:0"><table><thead><tr><th>Persona</th><th class="num">Ventas</th><th class="num">Piezas</th>'+(dir?'<th class="num">Vendido</th>':'')+'</tr></thead><tbody>'+
-    ((X.vendedores||[]).map(function(v,i,L){var mx=L[0]?Number(L[0].ventas):1;return'<tr><td>'+esc(v.nombre)+'<div class="rf-mini"><i style="width:'+Math.round(v.ventas/mx*100)+'%"></i></div></td><td class="num">'+num(v.ventas)+'</td><td class="num">'+num(v.piezas)+'</td>'+(dir?'<td class="num">'+money(v.neto)+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="dim">Sin ventas.</td></tr>')+'</tbody></table></div></div>'+
-   '<div class="ch"><h4>Más movido</h4><div class="tbl" style="border:0"><table><thead><tr><th>Pieza</th><th class="num">Piezas</th><th class="num">Veces</th>'+(dir?'<th class="num">Vendido</th><th class="num">Utilidad</th>':'')+'</tr></thead><tbody>'+
-    ((X.top||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.piezas)+'</td><td class="num">'+num(t.veces)+'</td>'+(dir?'<td class="num">'+money(t.neto)+'</td><td class="num '+(Number(t.utilidad)<0?'rf-neg':'')+'">'+money(t.utilidad)+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="5" class="dim">Sin ventas.</td></tr>')+'</tbody></table></div></div>'+
+   '<div class="ch"><h4>Quién vende más</h4><div class="tbl" style="border:0"><table><thead><tr><th>Persona</th><th class="num">Ventas</th><th class="num">Piezas</th>'+(pe?'<th class="num">Vendido</th>':'')+'</tr></thead><tbody>'+
+    ((X.vendedores||[]).map(function(v,i,L){var mx=L[0]?Number(L[0].ventas):1;return'<tr><td>'+esc(v.nombre)+'<div class="rf-mini"><i style="width:'+Math.round(v.ventas/mx*100)+'%"></i></div></td><td class="num">'+num(v.ventas)+'</td><td class="num">'+num(v.piezas)+'</td>'+(pe?'<td class="num">'+money(v.neto)+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="dim">Sin ventas.</td></tr>')+'</tbody></table></div></div>'+
+   '<div class="ch"><h4>Más movido</h4><div class="tbl" style="border:0"><table><thead><tr><th>Pieza</th><th class="num">Piezas</th><th class="num">Veces</th>'+(pe?'<th class="num">Vendido</th><th class="num">Utilidad</th>':'')+'</tr></thead><tbody>'+
+    ((X.top||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.piezas)+'</td><td class="num">'+num(t.veces)+'</td>'+(pe?'<td class="num">'+money(t.neto)+'</td><td class="num '+(Number(t.utilidad)<0?'rf-neg':'')+'">'+money(t.utilidad)+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="5" class="dim">Sin ventas.</td></tr>')+'</tbody></table></div></div>'+
   '</div><div class="charts">'+
    '<div class="ch"><h4>Menos movido (se vendió poco)</h4><div class="tbl" style="border:0"><table><thead><tr><th>Pieza</th><th class="num">Piezas</th><th class="num">Veces</th></tr></thead><tbody>'+
     ((X.menos||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.piezas)+'</td><td class="num">'+num(t.veces)+'</td></tr>'}).join('')||'<tr><td colspan="3" class="dim">Sin ventas.</td></tr>')+'</tbody></table></div></div>'+
-   '<div class="ch"><h4>Sin movimiento: hay existencia y no se vende hace 6 meses</h4><p class="dim">'+num(X.sin_mov_total)+' pieza(s) en total'+(dir?'; ordenadas por dinero detenido':'')+'.</p><div class="tbl" style="border:0;max-height:420px"><table><thead><tr><th>Pieza</th><th class="num">Hay</th><th>Última venta</th>'+(dir?'<th class="num">Dinero detenido</th>':'')+'</tr></thead><tbody>'+
-    ((X.sin_movimiento||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.existencia)+'</td><td>'+(t.ultima_venta?ff(t.ultima_venta):'nunca')+'</td>'+(dir?'<td class="num">'+(t.valor!=null?money(t.valor):'—')+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="dim">Nada.</td></tr>')+'</tbody></table></div></div>'+
+   '<div class="ch"><h4>Sin movimiento: hay existencia y no se vende hace 6 meses</h4><p class="dim">'+num(X.sin_mov_total)+' pieza(s) en total'+(pe?'; ordenadas por dinero detenido':'')+'.</p><div class="tbl" style="border:0;max-height:420px"><table><thead><tr><th>Pieza</th><th class="num">Hay</th><th>Última venta</th>'+(pe?'<th class="num">Dinero detenido</th>':'')+'</tr></thead><tbody>'+
+    ((X.sin_movimiento||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.existencia)+'</td><td>'+(t.ultima_venta?ff(t.ultima_venta):'nunca')+'</td>'+(pe?'<td class="num">'+(t.valor!=null?money(t.valor):'—')+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="dim">Nada.</td></tr>')+'</tbody></table></div></div>'+
   '</div>';
 }
 
@@ -326,7 +328,7 @@ async function tablero(){
 var VV={dia:null,vistos:{},t:null};
 async function vivo(){
  var d=VV.dia||hoyStr();clearInterval(VV.t);
- $('rbody').innerHTML=(await estadoSync())+'<div class="fbar"><label>Día</label><input type="date" class="inp" id="vvD" value="'+d+'"><span class="dim">Cada venta que se captura en CONTPAQi, con quién la hizo, cantidades, precio, costo y margen. Se actualiza sola cada minuto.</span></div><div id="vvB"><div class="empty">Cargando…</div></div>';
+ $('rbody').innerHTML=(await estadoSync())+'<div class="fbar"><label>Día</label><input type="date" class="inp" id="vvD" value="'+d+'" max="'+hoyStr()+'"><span class="dim">Cada venta que se captura en CONTPAQi, con quién la hizo, cantidades, precio, costo y margen. Se actualiza sola cada minuto.</span></div><div id="vvB"><div class="empty">Cargando…</div></div>';
  $('vvD').onchange=function(){VV.dia=this.value;vivo()};
  async function carga(){if(TAB!=='vivo'||!$('vvB')){clearInterval(VV.t);return}
   var r=await sb.rpc('ref_ventas_vivo',{lim:300,dia:d});var L=r.data||[];if(TAB!=='vivo'||!$('vvB'))return;
