@@ -327,6 +327,36 @@ async function tablero(){
    '<div class="ch"><h4>Sin movimiento: hay existencia y no se vende hace 6 meses</h4><p class="dim">'+num(X.sin_mov_total)+' pieza(s) en total'+(pe?'; ordenadas por dinero detenido':'')+'.</p><div class="tbl" style="border:0;max-height:420px"><table><thead><tr><th>Pieza</th><th class="num">Hay</th><th>Última venta</th>'+(pe?'<th class="num">Dinero detenido</th>':'')+'</tr></thead><tbody>'+
     ((X.sin_movimiento||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.existencia)+'</td><td>'+(t.ultima_venta?ff(t.ultima_venta):'nunca')+'</td>'+(pe?'<td class="num">'+(t.valor!=null?money(t.valor):'—')+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="dim">Nada.</td></tr>')+'</tbody></table></div></div>'+
   '</div>';
+ if(dir){var gx=document.createElement('div');gx.id='tbG';$('tbB').insertBefore(gx,$('tbB').children[1]||null);gastosCard(rg)}
+}
+
+// ================= Gastos fijos y punto de equilibrio (Dirección) =================
+async function gastosCard(rg){
+ var e=$('tbG');if(!e)return;var r=await sb.rpc('ref_gastos_resumen',{desde:rg[0],hasta:rg[1]});var G=r.data;e=$('tbG');if(!e)return;
+ if(r.error||!G){e.innerHTML='';return}
+ var un=G.utilidad_neta,falta=G.equilibrio_periodo!=null?G.equilibrio_periodo-G.venta:null,sinc=G.venta>0?1-G.venta_con_costo/G.venta:0,av=G.equilibrio_periodo?Math.round(G.venta/G.equilibrio_periodo*100):0;
+ e.innerHTML='<div class="ch" style="margin-bottom:14px"><h4>Gastos fijos y punto de equilibrio <button class="btn sm" id="gfEd" style="float:right">Ver / editar gastos</button></h4>'+
+  '<div class="kpis">'+
+   '<div class="kpi"><p>Gastos fijos del periodo</p><h3>'+money0(G.periodo)+'</h3><small>'+money0(G.mensual)+' al mes'+(Number(G.periodo)!==Number(G.mensual)?' · parte proporcional a '+G.dias+' día(s)':'')+'</small></div>'+
+   '<div class="kpi"><p>Margen sobre venta</p><h3>'+pct(G.margen_usado!=null?G.margen_usado*100:null)+'</h3><small>'+(G.margen_usado===G.margen?'de este periodo':'promedio de los últimos 3 meses')+'</small></div>'+
+   '<div class="kpi"><p>Hay que vender (sin IVA)</p><h3>'+(G.equilibrio_periodo!=null?money0(G.equilibrio_periodo):'—')+'</h3><small>para cubrir los gastos del periodo'+(G.equilibrio_mes!=null?' · '+money0(G.equilibrio_mes)+' al mes':'')+'</small></div>'+
+   '<div class="kpi"><p>'+(un!=null&&un<0?'Pérdida':'Ganancia')+' después de gastos</p><h3 class="'+(un!=null&&un<0?'rf-neg':'')+'">'+(un!=null?money0(un):'—')+'</h3><small>'+(falta!=null?(falta>0?'faltan '+money0(falta)+' de venta para no perder':'ya se cubrieron los gastos del periodo'):'')+'</small></div>'+
+  '</div>'+(G.equilibrio_periodo?'<div class="rf-mini" style="height:10px;margin:8px 0"><i style="width:'+Math.min(100,av)+'%"></i></div><p class="dim">Vendido '+money0(G.venta)+' de '+money0(G.equilibrio_periodo)+' necesarios ('+av+' %).'+(sinc>0.05?' '+Math.round(sinc*100)+' % de lo vendido no tiene costo registrado; su ganancia se estimó con el margen promedio.':'')+'</p>':'')+'</div>';
+ $('gfEd').onclick=function(){gastosEditar(rg)};
+}
+function gastosEditar(rg){
+ sb.from('ref_gastos_fijos').select('*').order('orden').then(function(r){var L=r.data||[];
+  function fila(g){return'<tr><td><input class="inp gfC" value="'+esc(g.concepto||'')+'"></td><td class="num"><input class="inp gfM" type="number" step="0.01" style="text-align:right;max-width:140px" value="'+(g.monto!=null?g.monto:'')+'"></td><td><button class="btn sm gfX" title="Quitar">✕</button></td></tr>'}
+  var o=modal('<span class="tag">Refacciones</span><h3>Gastos fijos mensuales</h3><p class="dim">Lo que cuesta mantener abierta la refaccionaria cada mes. Con esto se calcula cuánto hay que vender para no perder.</p><div class="tbl" style="border:0"><table><thead><tr><th>Concepto</th><th class="num">Monto al mes</th><th></th></tr></thead><tbody id="gfB">'+L.map(fila).join('')+'</tbody></table></div><p><button class="btn sm" id="gfAdd">+ Agregar gasto</button> <b style="float:right" id="gfT"></b></p><div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" id="gfCan">Cancelar</button><button class="btn pri" id="gfOk">Guardar</button></div>',true);
+  function tot(){var t=0;o.querySelectorAll('.gfM').forEach(function(i){t+=Number(i.value)||0});o.querySelector('#gfT').textContent='Total: '+money0(t)}
+  function bind(){o.querySelectorAll('.gfX').forEach(function(b){b.onclick=function(){b.closest('tr').remove();tot()}});o.querySelectorAll('.gfM').forEach(function(i){i.oninput=tot})}
+  bind();tot();
+  o.querySelector('#gfAdd').onclick=function(){o.querySelector('#gfB').insertAdjacentHTML('beforeend',fila({}));bind()};
+  o.querySelector('#gfCan').onclick=function(){o.remove()};
+  o.querySelector('#gfOk').onclick=async function(){var N=[];o.querySelectorAll('#gfB tr').forEach(function(tr,i){var c=tr.querySelector('.gfC').value.trim(),m=Number(tr.querySelector('.gfM').value);if(c)N.push({concepto:c,monto:isFinite(m)?m:0,orden:i+1})});
+   var b=this;b.disabled=true;var d=await sb.rpc('ref_gastos_guardar',{lista:N});if(d.error){alert('No se pudo guardar: '+d.error.message);b.disabled=false;return}
+   o.remove();gastosCard(rg)};
+ })
 }
 
 // ================= Ventas en vivo (Dirección) =================
