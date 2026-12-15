@@ -327,7 +327,37 @@ async function tablero(){
    '<div class="ch"><h4>Sin movimiento: hay existencia y no se vende hace 6 meses</h4><p class="dim">'+num(X.sin_mov_total)+' pieza(s) en total'+(pe?'; ordenadas por dinero detenido':'')+'.</p><div class="tbl" style="border:0;max-height:420px"><table><thead><tr><th>Pieza</th><th class="num">Hay</th><th>Última venta</th>'+(pe?'<th class="num">Dinero detenido</th>':'')+'</tr></thead><tbody>'+
     ((X.sin_movimiento||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.existencia)+'</td><td>'+(t.ultima_venta?ff(t.ultima_venta):'nunca')+'</td>'+(pe?'<td class="num">'+(t.valor!=null?money(t.valor):'—')+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="dim">Nada.</td></tr>')+'</tbody></table></div></div>'+
   '</div>';
- if(dir){var gx=document.createElement('div');gx.id='tbG';$('tbB').insertBefore(gx,$('tbB').children[1]||null);gastosCard(rg)}
+ if(dir){var gx=document.createElement('div');gx.id='tbG';$('tbB').insertBefore(gx,$('tbB').children[1]||null);gastosCard(rg);var px=document.createElement('div');px.id='tbPR';$('tbB').insertBefore(px,gx.nextSibling);precioReal(rg)}
+}
+
+// ================= Dinero real sin descuentos (Dirección) =================
+var PRF='Todos';
+async function precioReal(rg){
+ var e=$('tbPR');if(!e)return;e.innerHTML='<div class="ch" style="margin-bottom:14px"><h4>Dinero real sin descuentos</h4><p class="dim">Calculando…</p></div>';
+ var r=await sb.rpc('ref_precio_real',{desde:rg[0],hasta:rg[1]});e=$('tbPR');if(!e)return;var X=r.data;
+ if(r.error||!X){e.innerHTML='';return}
+ var T=X.totales,dif=Number(T.a_lista)-Number(T.cobrado);
+ function pint(){
+  var L=(X.partidas||[]).filter(function(p){return PRF==='Todos'||p.grupo===PRF||(PRF==='Precio cambiado a mano'&&/cambiado/.test(p.tipo))});
+  e.innerHTML='<div class="ch" style="margin-bottom:14px"><h4>Dinero real sin descuentos</h4><p class="dim">Cada pieza vendida comparada contra su precio de lista actual en CONTPAQi. Se separa el descuento capturado (el % que se ve en la nota) del <b>precio cambiado a mano</b> (cuando escriben un precio menor y no aparece como descuento). Importes sin IVA.</p>'+
+   '<div class="kpis">'+
+    '<div class="kpi"><p>Si se vendiera a precio de lista</p><h3>'+money(T.a_lista)+'</h3><small>'+num(T.partidas)+' partidas</small></div>'+
+    '<div class="kpi"><p>Lo que se cobró</p><h3>'+money(T.cobrado)+'</h3><small class="'+(dif>0?'rf-neg':'')+'">'+(dif>0?'Se dejó de cobrar '+money0(dif):'Se cobró '+money0(-dif)+' arriba de lista')+'</small></div>'+
+    '<div class="kpi"><p>Descuento capturado</p><h3>'+money0(T.por_desc)+'</h3><small>'+num(T.con_desc)+' partidas con % de descuento</small></div>'+
+    '<div class="kpi"><p>Precio cambiado a mano</p><h3 class="'+(Number(T.por_precio)>0?'rf-neg':'')+'">'+money0(T.por_precio)+'</h3><small>'+num(T.cambiadas)+' partidas con precio menor al de lista, sin descuento visible'+(Number(T.arriba)>0?' · '+money0(T.arriba)+' capturado arriba de lista':'')+'</small></div>'+
+   '</div><div class="charts">'+
+    '<div class="ch"><h4>Por tipo de cliente</h4><div class="tbl" style="border:0"><table><thead><tr><th>Cliente</th><th class="num">A lista</th><th class="num">Cobrado</th><th class="num">Diferencia</th><th class="num">Precio a mano</th></tr></thead><tbody>'+
+     (X.por_grupo||[]).map(function(g){var d=g.a_lista-g.cobrado;return'<tr><td>'+esc(g.grupo)+'</td><td class="num">'+money0(g.a_lista)+'</td><td class="num">'+money0(g.cobrado)+'</td><td class="num '+(d>0?'rf-neg':'')+'">'+(d>0?'−':'+')+money0(Math.abs(d))+'</td><td class="num">'+num(g.cambiadas)+'</td></tr>'}).join('')+'</tbody></table></div></div>'+
+    '<div class="ch"><h4>Por persona</h4><div class="tbl" style="border:0"><table><thead><tr><th>Persona</th><th class="num">Dejó de cobrar</th><th class="num">En mostrador</th><th class="num">Precio a mano</th></tr></thead><tbody>'+
+     (X.por_persona||[]).map(function(p){var d=Number(p.dif);return'<tr><td>'+esc(p.hizo)+'</td><td class="num '+(d>0?'rf-neg':'')+'">'+(d>0?money0(d):'—')+'</td><td class="num">'+(Number(p.mostrador_dif)>0?money0(p.mostrador_dif):'—')+'</td><td class="num">'+num(p.cambiadas)+' ('+money0(p.por_precio)+')</td></tr>'}).join('')+'</tbody></table></div></div>'+
+   '</div><div class="rf-sub" style="margin-top:12px">'+['Todos','Mostrador','Precio cambiado a mano','Oleohidráulica','Otros clientes'].map(function(f){return'<span class="'+(PRF===f?'on':'')+'" data-prf="'+f+'">'+f+'</span>'}).join('')+'</div>'+
+   (L.length?'<div class="tbl" style="border:0;max-height:460px"><table><thead><tr><th>Venta</th><th>Hizo</th><th>Cliente</th><th>Pieza</th><th class="num">Cant.</th><th class="num">Lista</th><th class="num">Cobrado c/u</th><th class="num">Menos</th><th class="num">Dejó de cobrar</th><th>Cómo</th></tr></thead><tbody>'+
+    L.map(function(p){var mano=/cambiado/.test(p.tipo);return'<tr class="ck" data-doc="'+p.id+'"><td><b>'+esc(p.folio)+'</b><br><span class="dim">'+ff(p.fecha)+'</span></td><td>'+esc(p.hizo||'')+'</td><td>'+esc(p.cliente||'')+'</td><td><b>'+esc(p.clave)+'</b> '+esc(p.descr||'')+'</td><td class="num">'+num(p.cant)+'</td><td class="num">'+money0(p.lista)+'</td><td class="num">'+money0(p.cobr)+(Number(p.dp)>0?'<br><span class="dim">'+money0(p.capt)+' −'+pct(p.dp*100)+'</span>':'')+'</td><td class="num">'+pct(p.pct)+'</td><td class="num"><b>'+money0(p.dif)+'</b></td><td>'+(mano?'<span class="st re">'+esc(p.tipo)+'</span>':'<span class="st te">'+esc(p.tipo)+'</span>')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="dim">Nada en este filtro.</p>')+
+   '<p class="dim" style="margin-top:8px">Se compara contra el precio de lista de hoy; si el precio de lista cambió después de la venta, la diferencia puede variar.</p></div>';
+  [].forEach.call(e.querySelectorAll('[data-prf]'),function(b){b.onclick=function(){PRF=b.dataset.prf;pint()}});
+  [].forEach.call(e.querySelectorAll('tr[data-doc]'),function(t){t.onclick=function(){verDoc(+t.dataset.doc)}});
+ }
+ pint();
 }
 
 // ================= Gastos fijos y punto de equilibrio (Dirección) =================
