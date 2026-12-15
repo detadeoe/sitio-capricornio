@@ -659,11 +659,13 @@ async function listaPrecios(){
 function lpExcel(){var X=LPR.X;if(!X)return;var wb=XLSX.utils.book_new(),G={};
  X.productos.forEach(function(p){(G[p.familia]=G[p.familia]||[]).push(p)});
  function r2(n){return n==null?'':Math.round(Number(n)*100)/100}
- Object.keys(G).sort().forEach(function(f){var ws=XLSX.utils.json_to_sheet(G[f].map(function(p){return{'Clave':p.codigo,'Descripción':p.descripcion,'Unidad':p.unidad,'Existencia':r2(p.existencia),
-  'Hercules USD':p.h_usd==null?'':Number(p.h_usd),'Costo Hercules MXN (sin IVA)':r2(p.h_mxn),'Fecha compra Hercules':p.h_f||'','Costo proveedor nacional (sin IVA)':r2(p.o_mxn),'Proveedor nacional':p.o_prov||'','Fecha compra nacional':p.o_f||'',
-  'Precio de venta actual (sin IVA)':r2(p.precio),'Precio actual con IVA':r2(p.precio*1.16),'Margen vs Hercules %':p.m_h==null?'':Number(p.m_h),'Margen vs nacional %':p.m_o==null?'':Number(p.m_o),'Existencia actual comprada con':p.fuente,
-  'RECOMENDADO normal (sin IVA)':r2(p.rec_normal),'RECOMENDADO normal con IVA':r2(p.rec_normal*1.16),'RECOMENDADO si viene de proveedor caro (sin IVA)':r2(p.rec_caro),'RECOMENDADO prov. caro con IVA':r2(p.rec_caro*1.16)}}));
-  ws['!cols']=[{wch:12},{wch:42}].concat(Array(17).fill({wch:16}));XLSX.utils.book_append_sheet(wb,ws,f.slice(0,31))});
+ Object.keys(G).sort().forEach(function(f){var ws=XLSX.utils.json_to_sheet(G[f].map(function(p){var cc=p.fuente==='Proveedor caro'?p.o_mxn:(p.h_mxn!=null?p.h_mxn:p.o_mxn);return{'Clave':p.codigo,'Descripción':p.descripcion,
+  'PRECIO DE COMPRA (sin IVA)':r2(cc),'PRECIO DE VENTA ACTUAL (sin IVA)':r2(p.precio),'PRECIO SUGERIDO (sin IVA)':r2(p.fuente==='Proveedor caro'?p.rec_caro:p.rec_normal),
+  'Precio de compra con IVA':r2(cc*1.16),'Precio de venta actual con IVA':r2(p.precio*1.16),'Precio sugerido con IVA':r2((p.fuente==='Proveedor caro'?p.rec_caro:p.rec_normal)*1.16),
+  'Margen actual %':cc>0&&p.precio>0?Math.round((p.precio-cc)/p.precio*1000)/10:'','Margen sugerido %':cc>0?Math.round(((p.fuente==='Proveedor caro'?p.rec_caro:p.rec_normal)-cc)/(p.fuente==='Proveedor caro'?p.rec_caro:p.rec_normal)*1000)/10:'',
+  'Compra Hercules USD':p.h_usd==null?'':Number(p.h_usd),'Compra Hercules MXN':r2(p.h_mxn),'Compra proveedor nacional':r2(p.o_mxn),'Proveedor nacional':p.o_prov||'',
+  'Existencia':r2(p.existencia),'Existencia actual comprada con':p.fuente,'Sugerido normal (Hercules)':r2(p.rec_normal),'Sugerido si viene de proveedor caro':r2(p.rec_caro)}}));
+  ws['!cols']=[{wch:12},{wch:44}].concat(Array(16).fill({wch:17}));XLSX.utils.book_append_sheet(wb,ws,f.slice(0,31))});
  XLSX.writeFile(wb,'Lista de precios Refacciones '+hoyStr()+'.xlsx')}
 
 function invDir(){var s=subTabs('inv',[['inv','Inventario'],['pr','Lista de precios'],['mg','Márgenes']],invDir);({inv:inventario,pr:listaPrecios,mg:rangos}[s])()}
