@@ -433,10 +433,83 @@ async function verDoc(id){
  [].forEach.call(o.querySelectorAll('tr[data-pid]'),function(x){x.onclick=function(){var p=+x.dataset.pid&&prod(+x.dataset.pid);if(p)editarP(p)}});
 }
 
+// ================= Auditoría de cobros (Dirección) =================
+var AU={de:new Date().getFullYear()+'-01-01',a:null,X:null,M:{}};
+var AU_EST=['Pendiente','Correcto, no pasa nada','Cancelar factura','Cancelar remisión','Preguntar','Ya se corrigió'];
+function auD(x){return x?String(x).slice(0,10).split('-').reverse().join('/'):''}
+function auDias(a,b){return Math.round(Math.abs(new Date(b)-new Date(a))/864e5)}
+async function auditoria(){
+ if(!AU.a)AU.a=hoyStr();
+ $('rbody').innerHTML='<div class="fbar"><label>Del</label><input type="date" class="inp" id="auDe" value="'+AU.de+'"><label>al</label><input type="date" class="inp" id="auA" value="'+AU.a+'"><button class="btn sm" id="auX" style="margin-left:auto">Descargar Excel</button><button class="btn sm" id="auP">Imprimir</button></div><div id="auB"><div class="empty">Revisando todos los documentos del periodo… (tarda unos segundos)</div></div>';
+ $('auDe').onchange=function(){AU.de=this.value;AU.X=null;auditoria()};$('auA').onchange=function(){AU.a=this.value;AU.X=null;auditoria()};
+ $('auX').onclick=auExcel;$('auP').onclick=function(){window.print()};
+ var r=await sb.rpc('ref_auditoria',{desde:AU.de,hasta:AU.a}),m=await sb.from('ref_aud_marcas').select('*');if(!$('auB'))return;
+ if(r.error||!r.data){$('auB').innerHTML='<div class="empty">No se pudo revisar: '+esc(r.error?r.error.message:'')+'</div>';return}
+ AU.X=r.data;AU.M={};(m.data||[]).forEach(function(x){AU.M[x.clave]=x});
+ var X=AU.X;X.dobles.forEach(function(d){var F=d.facturas||[],mn=1e9;for(var i=1;i<F.length;i++)mn=Math.min(mn,auDias(F[i-1].fecha,F[i].fecha));d.dias=F.length>1?mn:null;
+  d.sin_pagar=F.some(function(f){return Number(f.saldo)>0.5});d.prioridad=(d.dias!=null&&d.dias<=15)||Number(d.exceso_con_iva)>=10000?'Alta':d.dias!=null&&d.dias<=45?'Media':'Baja'});
+ X.dobles.sort(function(a,b){var p={Alta:0,Media:1,Baja:2};return p[a.prioridad]-p[b.prioridad]||b.exceso_con_iva-a.exceso_con_iva});
+ function sum(L,k){return L.reduce(function(s,x){return s+(Number(x[k])||0)},0)}
+ function est(cl){var e=AU.M[cl];return'<select class="inp auE" data-cl="'+esc(cl)+'" style="min-width:150px">'+AU_EST.map(function(o){return'<option'+((e?e.estado:'Pendiente')===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><input class="inp auN" data-cl="'+esc(cl)+'" placeholder="Nota" style="margin-top:4px;min-width:150px" value="'+esc(e&&e.nota||'')+'">'}
+ function dl(id,t){return'<a href="javascript:void 0" class="auDoc" data-doc="'+id+'" style="color:var(--orl)"><b>'+esc(t)+'</b></a>'}
+ function sec(tit,sub,L,cols){return'<div class="ch rf-sec" style="margin-bottom:14px"><h4>'+tit+' <span class="dim">('+L.length+')</span></h4><p class="dim">'+sub+'</p>'+(L.length?'<div class="tbl" style="border:0;max-height:560px"><table><thead><tr>'+cols.map(function(c){return'<th'+(c[2]?' class="num"':'')+'>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+
+  L.map(function(x){return'<tr>'+cols.map(function(c){return'<td'+(c[2]?' class="num"':'')+'>'+c[1](x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>':'<p class="dim">Nada en el periodo.</p>')+'</div>'}
+ var pr=function(x){return'<span class="st '+(x.prioridad==='Alta'?'re':x.prioridad==='Media'?'pa':'te')+'">'+x.prioridad+'</span>'};
+ $('auB').innerHTML='<div class="reco">Esta revisión compara cada factura contra su cotización y su remisión en CONTPAQi. <b>Es una lista para revisar, no una acusación:</b> una cotización vieja se puede reusar para un trabajo que se repite. Marque cada caso y anote qué le dijeron. Las facturas solo se pueden cancelar en CONTPAQi (y ante el SAT); aquí queda el registro de cuáles hay que cancelar.</div>'+
+  '<div class="kpis"><div class="kpi"><p>Facturado de más contra cotización</p><h3>'+money0(sum(X.dobles,'exceso_con_iva'))+'</h3><small>'+X.dobles.length+' cotizaciones · '+X.dobles.filter(function(d){return d.prioridad==='Alta'}).length+' de prioridad alta</small></div>'+
+  '<div class="kpi"><p>Cobrado arriba de lo cotizado</p><h3>'+money0(sum(X.sobreprecio,'diferencia'))+'</h3><small>'+X.sobreprecio.length+' partidas · sin IVA</small></div>'+
+  '<div class="kpi"><p>Remisiones vivas con factura cancelada</p><h3>'+money0(sum(X.remisiones_vivas,'total'))+'</h3><small>'+X.remisiones_vivas.length+' remisiones · inflan la venta</small></div>'+
+  '<div class="kpi"><p>Oleohidráulica debe</p><h3>'+money0(sum(X.oleo_saldo,'saldo'))+'</h3><small>'+X.oleo_saldo.length+' facturas con saldo</small></div></div>'+
+  sec('1. Mismas piezas facturadas más veces de lo cotizado','Dos o más facturas vigentes sacadas de la misma cotización que suman más piezas de las cotizadas. Prioridad alta: facturas a 15 días o menos una de otra, o más de $10,000 de diferencia.',X.dobles,[
+   ['Prioridad',pr],['Cotización',function(x){return'<b>'+esc(x.cotizacion)+'</b><br><span class="dim">'+auD(x.fecha_cot)+' · '+money0(x.total_cot)+'</span>'}],['Cliente',function(x){return esc(x.cliente)}],
+   ['Facturas vigentes',function(x){return(x.facturas||[]).map(function(f){return dl(f.id,f.factura)+' '+auD(f.fecha)+' · '+money0(f.total)+' · '+(Number(f.saldo)>0.5?'<span class="rf-neg">debe '+money0(f.saldo)+'</span>':'pagada')+' · '+esc(f.hizo||'')+' <span class="dim">(rem. '+esc(f.remision)+')</span>'}).join('<br>')}],
+   ['Piezas de más',function(x){return(x.piezas||[]).map(function(p){return'<b>'+esc(p.clave)+'</b> cot. '+num(p.cotizado)+' → fact. '+num(p.facturado)}).join('<br>')}],
+   ['Días entre facturas',function(x){return x.dias==null?'—':num(x.dias)},1],['De más (con IVA)',function(x){return'<b>'+money0(x.exceso_con_iva)+'</b>'},1],['Qué hacer',function(x){return est('dob:'+x.cotizacion)}]])+
+  sec('2. Facturas idénticas','Mismo cliente, mismo total y máximo 10 días de diferencia, ambas vigentes y de remisiones distintas.',X.identicas,[
+   ['Cliente',function(x){return esc(x.cliente)}],['Total',function(x){return money0(x.total)},1],['Factura 1',function(x){return dl(x.id_1,x.factura_1)+'<br><span class="dim">'+auD(x.fecha_1)+' · '+esc(x.hizo_1||'')+' · rem. '+esc(x.remision_1)+'</span>'}],
+   ['Factura 2',function(x){return dl(x.id_2,x.factura_2)+'<br><span class="dim">'+auD(x.fecha_2)+' · '+esc(x.hizo_2||'')+' · rem. '+esc(x.remision_2)+'</span>'}],['Pagadas',function(x){return(Number(x.pagado_1)>0?'1 sí':'1 no')+' · '+(Number(x.pagado_2)>0?'2 sí':'2 no')}],['Qué hacer',function(x){return est('ide:'+x.factura_1+'-'+x.factura_2)}]])+
+  sec('3. Cobrado arriba del precio cotizado','Partidas facturadas a un precio mayor que el de su cotización (más de 2 %).',X.sobreprecio,[
+   ['Factura',function(x){return dl(x.id,x.factura)+'<br><span class="dim">'+auD(x.fecha)+' · cot. '+esc(x.cotizacion)+'</span>'}],['Cliente',function(x){return esc(x.cliente)}],['Hizo',function(x){return esc(x.hizo||'')}],
+   ['Pieza',function(x){return'<b>'+esc(x.clave)+'</b> '+esc(x.descr||'')}],['Cant.',function(x){return num(x.cant)},1],['Cotizado',function(x){return money0(x.precio_cot)},1],['Facturado',function(x){return money0(x.precio_fact)},1],['De más (sin IVA)',function(x){return'<b>'+money0(x.diferencia)+'</b>'},1],['Qué hacer',function(x){return est('sob:'+x.factura+':'+x.clave)}]])+
+  sec('4. Remisiones vivas cuya factura se canceló','La factura se canceló pero la remisión sigue activa: cuenta como venta y descontó inventario. Si tiene "reemplazo", la venta se volvió a hacer en otra remisión y esta debe cancelarse.',X.remisiones_vivas,[
+   ['Remisión',function(x){return dl(x.id,x.remision)+'<br><span class="dim">'+auD(x.fecha)+'</span>'}],['Cliente',function(x){return esc(x.cliente)}],['Hizo',function(x){return esc(x.hizo||'')}],['Factura',function(x){return esc(x.facturas||'')}],['Reemplazo',function(x){return x.reemplazo?'<b>'+esc(x.reemplazo)+'</b>':'—'}],['Total',function(x){return money0(x.total)},1],['Qué hacer',function(x){return est('rem:'+x.remision)}]])+
+  sec('5. Ajustes de inventario que meten piezas justo antes de venderlas','Un ajuste de entrada (sin compra) seguido, en menos de 2 días, de una venta de la misma pieza. Así se puede vender algo que el sistema decía que ya no había.',X.ajustes,[
+   ['Ajuste',function(x){return auD(x.fecha_ajuste)+' '+String(x.fecha_ajuste).slice(11,16)+'<br><span class="dim">'+esc(x.hizo_ajuste||'')+'</span>'}],['Pieza',function(x){return'<b>'+esc(x.clave)+'</b> '+esc(x.descr||'')+' <span class="dim">+'+num(x.cant_ajuste)+'</span>'}],
+   ['Venta',function(x){return dl(x.id,x.remision)+' '+auD(x.fecha_venta)+' '+String(x.fecha_venta).slice(11,16)+'<br><span class="dim">'+esc(x.hizo_venta||'')+' · '+esc(x.cliente||'')+'</span>'}],['Cant. vendida',function(x){return num(x.cant_vendida)},1],['Importe',function(x){return money0(x.importe)},1],['Qué hacer',function(x){return est('aju:'+x.id_ajuste+':'+x.remision+':'+x.clave)}]])+
+  sec('6. Documentos y partidas borrados','Lo que se borró en CONTPAQi (no cancelado): quién lo hizo y quién lo borró. Una factura borrada puede seguir vigente ante el SAT.',X.borrados,[
+   ['Documento',function(x){return dl(x.id,(x.tipo||'')+' '+(x.documento||''))+'<br><span class="dim">'+auD(x.fecha)+'</span>'}],['Qué se borró',function(x){return esc(x.que)}],['Cliente',function(x){return esc(x.cliente||'')}],['Hizo',function(x){return esc(x.hizo||'')}],['Borró',function(x){return'<b>'+esc(x.borro||'')+'</b><br><span class="dim">'+auD(x.cuando)+'</span>'}],['Importe',function(x){return money0(x.total)},1],['Qué hacer',function(x){return est('bor:'+x.id+':'+x.que)}]])+
+  sec('7. Facturas canceladas','Quién la hizo, quién la canceló y cuándo.',X.canceladas,[
+   ['Factura',function(x){return dl(x.id,x.factura)+'<br><span class="dim">'+auD(x.fecha)+(x.remision?' · rem. '+esc(x.remision):'')+'</span>'}],['Cliente',function(x){return esc(x.cliente||'')}],['Hizo',function(x){return esc(x.hizo||'')}],['Canceló',function(x){return esc(x.cancelo||'')+'<br><span class="dim">'+auD(x.cuando)+'</span>'}],['Total',function(x){return money0(x.total)},1]])+
+  sec('8. Facturas de Oleohidráulica con saldo pendiente','Lo que la refaccionaria tiene por cobrar a Oleohidráulica. Revise contra Contabilidad antes de pagar las marcadas arriba.',X.oleo_saldo,[
+   ['Factura',function(x){return dl(x.id,x.factura)+'<br><span class="dim">'+auD(x.fecha)+' · rem. '+esc(x.remision)+(x.cotizacion?' · cot. '+esc(x.cotizacion):'')+'</span>'}],['Hizo',function(x){return esc(x.hizo||'')}],['Total',function(x){return money0(x.total)},1],['Pagado',function(x){return money0(x.pagado)},1],['Saldo',function(x){return'<b>'+money0(x.saldo)+'</b>'},1],['Qué hacer',function(x){return est('ole:'+x.factura)}]]);
+ [].forEach.call($('auB').querySelectorAll('.auDoc'),function(a){a.onclick=function(){verDoc(+a.dataset.doc)}});
+ function guarda(cl){var e=$('auB').querySelector('.auE[data-cl="'+cl.replace(/"/g,'\\"')+'"]'),n=$('auB').querySelector('.auN[data-cl="'+cl.replace(/"/g,'\\"')+'"]');
+  var row={clave:cl,estado:e.value,nota:n.value.trim()||null,cuando:new Date().toISOString()};AU.M[cl]=row;sb.from('ref_aud_marcas').upsert(row).then(function(r){if(r.error)alert('No se guardó: '+r.error.message)})}
+ [].forEach.call($('auB').querySelectorAll('.auE'),function(e){e.onchange=function(){guarda(e.dataset.cl)}});
+ [].forEach.call($('auB').querySelectorAll('.auN'),function(e){e.onchange=function(){guarda(e.dataset.cl)}});
+}
+function auExcel(){var X=AU.X;if(!X){alert('Espere a que termine la revisión.');return}
+ function m(cl,o){var e=AU.M[cl];o['Qué hacer']=e?e.estado:'Pendiente';o['Nota']=e&&e.nota||'';return o}
+ function n(v){return v==null||v===''?'':Math.round(Number(v)*100)/100}
+ var wb=XLSX.utils.book_new();function hoja(nom,L){var ws=XLSX.utils.json_to_sheet(L.length?L:[{'Sin casos':''}]);ws['!cols']=Object.keys(L[0]||{a:1}).map(function(){return{wch:18}});XLSX.utils.book_append_sheet(wb,ws,nom)}
+ var D=[];X.dobles.forEach(function(d){(d.facturas||[]).forEach(function(f,i){D.push(m('dob:'+d.cotizacion,{'Prioridad':d.prioridad,'Cotización':d.cotizacion,'Fecha cotización':auD(d.fecha_cot),'Total cotización':n(d.total_cot),'Cliente':d.cliente,'Factura':f.factura,'Remisión':f.remision,'Fecha factura':auD(f.fecha),'Total factura':n(f.total),'Pagado':n(f.pagado),'Saldo':n(f.saldo),'Hizo':f.hizo,
+  'Piezas de más':i?'':(d.piezas||[]).map(function(p){return p.clave+' cot '+p.cotizado+' → fact '+p.facturado}).join('; '),'Días entre facturas':i?'':d.dias,'De más con IVA (por cotización)':i?'':n(d.exceso_con_iva)}))})});
+ hoja('1 Facturado de más',D);
+ hoja('2 Facturas idénticas',X.identicas.map(function(x){return m('ide:'+x.factura_1+'-'+x.factura_2,{'Cliente':x.cliente,'Total':n(x.total),'Factura 1':x.factura_1,'Fecha 1':auD(x.fecha_1),'Hizo 1':x.hizo_1,'Remisión 1':x.remision_1,'Pagado 1':n(x.pagado_1),'Factura 2':x.factura_2,'Fecha 2':auD(x.fecha_2),'Hizo 2':x.hizo_2,'Remisión 2':x.remision_2,'Pagado 2':n(x.pagado_2)})}));
+ hoja('3 Arriba de cotización',X.sobreprecio.map(function(x){return m('sob:'+x.factura+':'+x.clave,{'Factura':x.factura,'Fecha':auD(x.fecha),'Remisión':x.remision,'Cotización':x.cotizacion,'Cliente':x.cliente,'Hizo':x.hizo,'Clave':x.clave,'Pieza':x.descr,'Cantidad':n(x.cant),'Precio cotizado':n(x.precio_cot),'Precio facturado':n(x.precio_fact),'De más sin IVA':n(x.diferencia)})}));
+ hoja('4 Remisiones vivas',X.remisiones_vivas.map(function(x){return m('rem:'+x.remision,{'Remisión':x.remision,'Fecha':auD(x.fecha),'Cliente':x.cliente,'Hizo':x.hizo,'Factura':x.facturas,'Reemplazo':x.reemplazo||'','Total':n(x.total)})}));
+ hoja('5 Ajustes antes de venta',X.ajustes.map(function(x){return m('aju:'+x.id_ajuste+':'+x.remision+':'+x.clave,{'Fecha ajuste':String(x.fecha_ajuste).slice(0,16).replace('T',' '),'Hizo ajuste':x.hizo_ajuste,'Clave':x.clave,'Pieza':x.descr,'Cant. ajuste':n(x.cant_ajuste),'Remisión':x.remision,'Fecha venta':String(x.fecha_venta).slice(0,16).replace('T',' '),'Hizo venta':x.hizo_venta,'Cliente':x.cliente,'Cant. vendida':n(x.cant_vendida),'Importe':n(x.importe)})}));
+ hoja('6 Borrados',X.borrados.map(function(x){return m('bor:'+x.id+':'+x.que,{'Tipo':x.tipo,'Documento':x.documento,'Fecha':auD(x.fecha),'Qué se borró':x.que,'Cliente':x.cliente,'Hizo':x.hizo,'Borró':x.borro,'Cuándo':auD(x.cuando),'Importe':n(x.total)})}));
+ hoja('7 Canceladas',X.canceladas.map(function(x){return{'Factura':x.factura,'Fecha':auD(x.fecha),'Remisión':x.remision||'','Cliente':x.cliente,'Hizo':x.hizo,'Canceló':x.cancelo,'Cuándo':auD(x.cuando),'Total':n(x.total)}}));
+ hoja('8 Saldo Oleohidráulica',X.oleo_saldo.map(function(x){return m('ole:'+x.factura,{'Factura':x.factura,'Fecha':auD(x.fecha),'Remisión':x.remision,'Cotización':x.cotizacion||'','Hizo':x.hizo,'Total':n(x.total),'Pagado':n(x.pagado),'Saldo':n(x.saldo)})}));
+ XLSX.writeFile(wb,'Auditoría Refacciones '+AU.de+' a '+AU.a+'.xlsx');
+}
+
 // ================= Control: alertas, usuarios de CONTPAQi y movimientos =================
 async function control(){
- var s=subTabs('ctrl',[['al','Alertas'],['us','Usuarios de CONTPAQi'],['mv','Movimientos']],control);
+ var s=subTabs('ctrl',[['al','Alertas'],['au','Auditoría de cobros'],['us','Usuarios de CONTPAQi'],['mv','Movimientos']],control);
  if(s==='mv')return movimientos();
+ if(s==='au')return auditoria();
  var rg=perRango(CT);$('rbody').innerHTML=perNav(CT,'ctN')+'<div id="ctB"><div class="empty">Revisando…</div></div>';perBind(CT,'ctN',control);
  if(s==='us')return usuarios(rg);
  var r=await sb.rpc('ref_alertas2',{desde:rg[0],hasta:rg[1]});var X=r.data||{};if(!$('ctB'))return;
