@@ -121,7 +121,7 @@ function hookCli(sel){sel.addEventListener('change',async function(){if(sel.valu
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Ingeniería</h2></div></div>'+
-  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos (OT)'],['refa','Refacciones'],['mapa','Mapa'],['hist','Historial 2019–2025'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
+  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos (OT)'],['iso','Expedientes ISO'],['refa','Refacciones'],['mapa','Mapa'],['hist','Historial 2019–2025'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
    return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="ifil"></div><div id="ibody"></div>';
  $('itabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  if(window.REFA&&REFA.badgeIng)REFA.badgeIng(A);
@@ -134,13 +134,14 @@ async function render(api){
  if(TAB==='ind')return indicadores();
  if(TAB==='hist')return historial();
  if(TAB==='mapa')return mapa();
+ if(TAB==='iso'){if(window.ISO)return ISO.lista(A,$('ibody'),A.esDir()?'Expediente ISO (F-PLA-007) de cada OT. Toque una OT para ver, subir o llenar sus documentos; marque varias para descargarlas en un ZIP con una carpeta por OT.':'Expediente ISO (F-PLA-007) de sus OT. Toque una OT para subir o llenar sus documentos.');return}
  if(TAB==='refa'){if(window.REFA)return REFA.paraIng($('ibody'),A);$('ibody').innerHTML='<div class="empty">No disponible.</div>';return}
  $('ibody').innerHTML='<p class="dim" style="margin:-6px 0 12px">'+(A.esDir()?'Dirección ve las carpetas de todo el personal del área.':'Solo usted y Dirección pueden ver esta carpeta.')+'</p><div id="docs"></div>';A.docs();
 }
 
 // ---------- filtros por año / ingeniero y búsqueda exacta ----------
 function filtros(){
- if(TAB==='cli'||TAB==='doc'||TAB==='mapa'||TAB==='refa'){$('ifil').innerHTML='';return}
+ if(TAB==='cli'||TAB==='doc'||TAB==='mapa'||TAB==='refa'||TAB==='iso'){$('ifil').innerHTML='';return}
  var y=new Date().getFullYear(),ys=[];for(var i=y;i>=2019;i--)ys.push(String(i));
  $('ifil').innerHTML='<div class="fbar"><label>Año</label><select class="inp" id="fA"><option value="todos">Todos los años</option>'+ys.map(function(v){return'<option'+(v===ANIO?' selected':'')+'>'+v+'</option>'}).join('')+'</select>'+
   (A.esDir()?'<label style="margin-left:8px">Ingeniero</label><select class="inp" id="fI"><option value="todos">Todos</option>'+INGS.map(function(x){return'<option value="'+x.user_id+'"'+(x.user_id===ING?' selected':'')+'>'+esc(x.nombre)+'</option>'}).join('')+'</select>':'')+
@@ -641,11 +642,12 @@ function verTrab(id,byId){
   (own&&t.estatus==='activo'?'<button class="btn ghost sm" id="wP">Pausar</button>':'')+(own&&t.estatus==='pausado'?'<button class="btn sm" id="wR">Reanudar</button>':'')+
   (own?'<button class="btn ghost sm" id="wE">Corregir datos</button>':'')+(own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
-  '<div class="reco" style="border-color:var(--line2);background:transparent">Próximamente en este trabajo: <b>lista de materiales con fechas → Compras</b>, <b>requisiciones</b>, <b>trabajadores asignados</b> y la <b>carpeta ISO automática</b>.</div>'+
+  '<div class="acts" style="justify-content:flex-start"><button class="btn sm" id="wIso">📁 Expediente ISO (F-PLA-007)</button></div>'+
   '<div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
+ if(q('wIso'))q('wIso').onclick=function(){if(window.ISO)ISO.expediente(A,t)};
  if(q('wE'))q('wE').onclick=function(){o.remove();editarTrab(t)};
  if(q('wVc'))q('wVc').onclick=async function(){var r=await sb.from('intra_cotizaciones').select('*').eq('id',t.cotizacion_id).single();if(r.error)return err(r.error);MIS=[r.data];o.remove();verCot(r.data.id)};
  if(q('wAc'))q('wAc').onclick=function(){o.remove();adjCot(t)};

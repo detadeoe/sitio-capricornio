@@ -182,6 +182,7 @@ function area(a){
  if(a==='direccion')return direccion();
  if(a==='ingenieria'&&window.INGE){return INGE.render({sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs})}
  if(a==='refacciones'&&window.REFA){return REFA.render(api())}
+ if(a==='calidad'&&window.ISO){$('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Calidad</h2></div></div><div class="tabs"><div class="tab on">Expedientes ISO por OT</div></div><div id="isob"></div>';return ISO.lista(api(),$('isob'),'Expediente ISO (F-PLA-007) de cada OT con los formatos de Calidad. Toque una OT para ver, subir o llenar sus documentos; marque varias para descargarlas juntas (una carpeta por OT).')}
  var A=AREAS.filter(function(x){return x.id===a})[0];
  var mods=MODULOS[a].filter(function(m){return m!=='Documentos'});
  $('view').innerHTML=
