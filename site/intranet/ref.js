@@ -43,7 +43,7 @@ function aviso(t,k){if(window.OFF&&OFF.aviso)OFF.aviso(t,k);else alert(t)}
 function err(r){if(r&&r.error){aviso(r.error.message||'No se pudo guardar','err');return true}return false}
 function nom(u){return(A.nombres&&A.nombres[u])||''}
 async function todo(fn){var out=[],i=0;for(;;){var r=await fn(i,i+999);if(r.error){aviso(r.error.message,'err');break}out=out.concat(r.data||[]);if(!r.data||r.data.length<1000)break;i+=1000}return out}
-var COLP='id,id_externo,codigo,descripcion,categoria,marca,medida,unidad,ubicacion,costo,precio,existencia,minimo,activo,notas,ultimo_proveedor,fecha_costo,factor_compra,costo_dudoso,costo_nota';
+var COLP='id,id_externo,codigo,descripcion,categoria,marca,medida,unidad,ubicacion,costo,precio,existencia,minimo,activo,notas,ultimo_proveedor,fecha_costo,factor_compra,costo_dudoso,costo_nota,fuente_actual,precio_hoy';
 async function base(force){
  if(!P||force)P=esDirR()?await todo(function(a,b){return sb.rpc('ref_productos_dir').range(a,b)}):await todo(function(a,b){return sb.from('ref_productos').select(COLP).order('codigo').range(a,b)});
  if(esDirR()&&(!RG||force)){var r=await sb.from('ref_rangos').select('*').order('desde');RG=r.data||[]}else if(!RG)RG=[];
@@ -78,7 +78,7 @@ async function render(api){
  $('rtabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await base();
  if(window.REFA_ABRIR){var dd=window.REFA_ABRIR;window.REFA_ABRIR=null;if(esDirR())setTimeout(function(){verDoc(dd)},300)}
- ({res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos}[TAB]||cotizaciones)();
+ ({res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,ped:pedidos,mov:movimientos,prov:proveedores,rangos:rangos}[TAB]||cotizaciones)();
 }
 
 // ================= Resumen del día (con lo que llega de CONTPAQi) =================
@@ -613,7 +613,60 @@ async function verCliente(cod){
 
 // ================= Compras e Inventario (Dirección) con sub-pestañas =================
 function compras(){var s=subTabs('compras',[['ped','Pedidos a proveedores'],['cm','Compra recomendada del mes'],['pr','Proveedores']],compras);({ped:pedidos,cm:compraMes,pr:proveedores}[s])()}
-function invDir(){var s=subTabs('inv',[['inv','Inventario'],['mg','Márgenes']],invDir);({inv:inventario,mg:rangos}[s])()}
+// ================= Lista de precios por familia (Dirección) =================
+var LPR={X:null,fam:'',q:'',f:'todos'};
+function conIva(n){return n==null?'—':money0(Number(n)*1.16)}
+async function listaPrecios(){
+ $('rbody').innerHTML='<div id="lpB"><div class="empty">Armando la lista de precios de todas las piezas…</div></div>';
+ var r=await sb.rpc('ref_lista_precios');if(!$('lpB'))return;
+ if(r.error||!r.data){$('lpB').innerHTML='<div class="empty">No se pudo: '+esc(r.error?r.error.message:'')+'</div>';return}
+ LPR.X=r.data;var X=LPR.X,pr=X.param,P2=X.productos,fams={};P2.forEach(function(p){fams[p.familia]=(fams[p.familia]||0)+1});
+ $('lpB').innerHTML='<div class="reco"><b>Cómo se calcula.</b> Costo Hercules = última compra en dólares × <b>$'+num(pr.tc_usd)+'</b>. Costo nacional = última compra con cualquier otro proveedor. '+
+  '<b>Precio normal recomendado</b>: el precio actual, salvo que deje menos de <b>'+num(pr.f_herc)+'×</b> el costo Hercules (o '+num(pr.f_caro)+'× el costo nacional si nunca se compró a Hercules); entonces se sube y se redondea para que con IVA quede cerrado. '+
+  '<b>Precio si viene de proveedor caro</b>: al menos <b>'+num(pr.f_caro)+'×</b> lo que costó con ese proveedor. Cuando la existencia actual se compró con proveedor caro, el sistema lo detecta solo, se lo muestra a Jessy como "Cobrar hoy" y le avisa a usted si se vende más barato. Todos los precios son sin IVA; abajo de cada uno va con IVA.</div>'+
+  '<div class="fbar"><label>Dólar</label><input class="inp" id="lpTc" type="number" step="0.01" style="width:80px" value="'+pr.tc_usd+'"><label>× Hercules</label><input class="inp" id="lpFh" type="number" step="0.05" style="width:70px" value="'+pr.f_herc+'"><label>× prov. caro</label><input class="inp" id="lpFc" type="number" step="0.05" style="width:70px" value="'+pr.f_caro+'"><button class="btn sm" id="lpRe">Recalcular</button><span style="flex:1"></span><button class="btn sm" id="lpX">Descargar Excel</button></div>'+
+  '<div class="fbar"><select class="inp" id="lpF"><option value="">Todas las familias ('+P2.length+')</option>'+Object.keys(fams).sort().map(function(f){return'<option'+(f===LPR.fam?' selected':'')+'>'+esc(f)+'</option>'}).join('')+'</select><input class="inp" id="lpQ" placeholder="Buscar clave o descripción…" style="width:240px" value="'+esc(LPR.q)+'"></div>'+
+  '<div class="rf-sub">'+[['todos','Todas'],['sube','Hay que subir el precio'],['caro','Existencia de proveedor caro'],['doble','Llevan dos precios'],['sinc','Sin compras registradas']].map(function(f){return'<span class="'+(LPR.f===f[0]?'on':'')+'" data-lf="'+f[0]+'">'+f[1]+'</span>'}).join('')+'</div>'+
+  '<div class="kpis" id="lpK"></div><div class="tbl" style="max-height:640px"><table><thead><tr><th>Clave</th><th>Pieza</th><th class="num">Hercules USD</th><th class="num">Costo Hercules</th><th class="num">Costo nacional</th><th class="num">Precio actual</th><th class="num">Margen</th><th>Existencia de</th><th class="num">Recomendado normal</th><th class="num">Si viene de prov. caro</th></tr></thead><tbody id="lpT"></tbody></table></div><p class="dim" id="lpM"></p>'+
+  '<div class="acts" style="justify-content:flex-start"><button class="btn pri" id="lpOk">Aprobar los precios recomendados de esta vista</button><span class="dim">Guarda el precio normal y el de proveedor caro en el portal para usarlos en avisos y en lo que ve Jessy. No cambia CONTPAQi: el Excel sirve para actualizar la lista allá.</span></div>';
+ function filtro(){var q=LPR.q.toLowerCase();return P2.filter(function(p){if(LPR.fam&&p.familia!==LPR.fam)return false;
+  if(q&&(String(p.codigo)+' '+String(p.descripcion)).toLowerCase().indexOf(q)<0)return false;
+  if(LPR.f==='sube')return Number(p.rec_normal)>Number(p.precio)*1.001;if(LPR.f==='caro')return p.fuente==='Proveedor caro';
+  if(LPR.f==='doble')return Number(p.rec_caro)>Number(p.rec_normal)*1.001;if(LPR.f==='sinc')return p.h_mxn==null&&p.o_mxn==null;return true})}
+ function pinta(){var L=filtro(),S=L.slice(0,500),sube=L.filter(function(p){return Number(p.rec_normal)>Number(p.precio)*1.001}).length;
+  $('lpK').innerHTML='<div class="kpi"><p>Piezas</p><h3>'+num(L.length)+'</h3></div><div class="kpi"><p>Hay que subir</p><h3>'+num(sube)+'</h3><small>el precio actual deja muy poco margen</small></div><div class="kpi"><p>Llevan dos precios</p><h3>'+num(L.filter(function(p){return Number(p.rec_caro)>Number(p.rec_normal)*1.001}).length)+'</h3><small>cuando se compran con proveedor caro</small></div><div class="kpi"><p>Hoy con existencia de proveedor caro</p><h3>'+num(L.filter(function(p){return p.fuente==='Proveedor caro'}).length)+'</h3></div>';
+  $('lpT').innerHTML=S.map(function(p){var up=Number(p.rec_normal)>Number(p.precio)*1.001,dos=Number(p.rec_caro)>Number(p.rec_normal)*1.001,m=p.m_h!=null?p.m_h:p.m_o;
+   return'<tr><td><b>'+esc(p.codigo)+'</b><br><span class="dim">'+esc(p.familia)+'</span></td><td>'+esc(p.descripcion)+(Number(p.factor)!==1?'<br><span class="dim">se compra en paquete de '+num(p.factor)+'</span>':'')+'</td>'+
+    '<td class="num">'+(p.h_usd!=null?'US$'+num(p.h_usd):'—')+'</td><td class="num">'+(p.h_mxn!=null?money0(p.h_mxn)+'<br><span class="dim">'+ff(p.h_f)+'</span>':'—')+'</td>'+
+    '<td class="num">'+(p.o_mxn!=null?money0(p.o_mxn)+'<br><span class="dim">'+esc(String(p.o_prov||'').slice(0,22))+' · '+ff(p.o_f)+'</span>':'—')+'</td>'+
+    '<td class="num">'+(p.precio!=null?money0(p.precio)+'<br><span class="dim">'+conIva(p.precio)+' c/IVA</span>':'—')+'</td>'+
+    '<td class="num'+(m!=null&&m<30?' rf-neg':'')+'">'+(m==null?'—':pct(m))+'</td>'+
+    '<td>'+(p.fuente==='Proveedor caro'?'<span class="st re">Proveedor caro</span>':'<span class="dim">'+esc(p.fuente)+'</span>')+'</td>'+
+    '<td class="num'+(up?' rf-neg':'')+'"><b>'+(p.rec_normal!=null?money0(p.rec_normal):'—')+'</b><br><span class="dim">'+conIva(p.rec_normal)+' c/IVA</span>'+(Number(p.precio_normal)?'<br><span class="st ac">aprobado '+money0(p.precio_normal)+'</span>':'')+'</td>'+
+    '<td class="num">'+(dos?'<b>'+money0(p.rec_caro)+'</b><br><span class="dim">'+conIva(p.rec_caro)+' c/IVA</span>':'<span class="dim">el mismo</span>')+'</td></tr>'}).join('')||'<tr><td colspan="10" class="dim">Nada con este filtro.</td></tr>';
+  $('lpM').textContent=L.length>S.length?'Mostrando '+S.length+' de '+L.length+'. Use la familia o la búsqueda para ver el resto; el Excel trae todas.':''}
+ pinta();
+ $('lpF').onchange=function(){LPR.fam=this.value;pinta()};var tm;$('lpQ').oninput=function(){var v=this.value;clearTimeout(tm);tm=setTimeout(function(){LPR.q=v;pinta()},200)};
+ [].forEach.call($('lpB').querySelectorAll('[data-lf]'),function(b){b.onclick=function(){LPR.f=b.dataset.lf;[].forEach.call($('lpB').querySelectorAll('[data-lf]'),function(x){x.className=x===b?'on':''});pinta()}});
+ $('lpRe').onclick=async function(){var t=Number($('lpTc').value),h=Number($('lpFh').value),c=Number($('lpFc').value);if(!(t>0&&h>=1&&c>=1)){alert('Revise los valores.');return}
+  var u=await sb.from('ref_precio_param').update({tc_usd:t,f_herc:h,f_caro:c,actualizado:new Date().toISOString()}).eq('id',1);if(u.error){alert('No se guardó: '+u.error.message);return}listaPrecios()};
+ $('lpX').onclick=lpExcel;
+ $('lpOk').onclick=async function(){var L=filtro().filter(function(p){return p.rec_normal!=null});if(!L.length)return;
+  if(!confirm('¿Aprobar el precio normal y el de proveedor caro de '+L.length+' pieza(s)?'))return;
+  var r=await sb.rpc('ref_precios_aprobar',{lista:L.map(function(p){return{id:p.id,normal:p.rec_normal,caro:p.rec_caro}})});
+  if(r.error){alert('No se pudo: '+r.error.message);return}alert('Listo: '+r.data+' pieza(s) con precio aprobado.');listaPrecios()};
+}
+function lpExcel(){var X=LPR.X;if(!X)return;var wb=XLSX.utils.book_new(),G={};
+ X.productos.forEach(function(p){(G[p.familia]=G[p.familia]||[]).push(p)});
+ function r2(n){return n==null?'':Math.round(Number(n)*100)/100}
+ Object.keys(G).sort().forEach(function(f){var ws=XLSX.utils.json_to_sheet(G[f].map(function(p){return{'Clave':p.codigo,'Descripción':p.descripcion,'Unidad':p.unidad,'Existencia':r2(p.existencia),
+  'Hercules USD':p.h_usd==null?'':Number(p.h_usd),'Costo Hercules MXN (sin IVA)':r2(p.h_mxn),'Fecha compra Hercules':p.h_f||'','Costo proveedor nacional (sin IVA)':r2(p.o_mxn),'Proveedor nacional':p.o_prov||'','Fecha compra nacional':p.o_f||'',
+  'Precio de venta actual (sin IVA)':r2(p.precio),'Precio actual con IVA':r2(p.precio*1.16),'Margen vs Hercules %':p.m_h==null?'':Number(p.m_h),'Margen vs nacional %':p.m_o==null?'':Number(p.m_o),'Existencia actual comprada con':p.fuente,
+  'RECOMENDADO normal (sin IVA)':r2(p.rec_normal),'RECOMENDADO normal con IVA':r2(p.rec_normal*1.16),'RECOMENDADO si viene de proveedor caro (sin IVA)':r2(p.rec_caro),'RECOMENDADO prov. caro con IVA':r2(p.rec_caro*1.16)}}));
+  ws['!cols']=[{wch:12},{wch:42}].concat(Array(17).fill({wch:16}));XLSX.utils.book_append_sheet(wb,ws,f.slice(0,31))});
+ XLSX.writeFile(wb,'Lista de precios Refacciones '+hoyStr()+'.xlsx')}
+
+function invDir(){var s=subTabs('inv',[['inv','Inventario'],['pr','Lista de precios'],['mg','Márgenes']],invDir);({inv:inventario,pr:listaPrecios,mg:rangos}[s])()}
 
 // ================= Reporte para presentar =================
 function recomendaciones(R){var T=R.tablero||{},S=T.resumen||{},A=R.alertas||{},C=R.clientes||{},out=[],ut=S.neto-S.costo,mg=S.neto>0?ut/S.neto*100:null;
@@ -789,7 +842,7 @@ async function inventario(){
  function pinta(q){var M=q?buscaP(q,500).filter(function(p){return L.indexOf(p)>=0}):L;var S=M.slice(0,400);
   $('ib').innerHTML=S.map(function(p){var e=Number(p.existencia),ev=dir?evalua(p.costo,p.precio,p.margen_aut):null;
    return'<tr class="ck" data-p="'+p.id+'"><td><b>'+esc(p.codigo)+'</b></td><td>'+esc(p.descripcion)+'</td><td class="dim">'+esc(p.categoria)+'</td><td class="num'+(e<=0||(Number(p.minimo)>0&&e<=Number(p.minimo))?' rf-neg':'')+'">'+num(e)+' '+esc(p.unidad)+'</td><td class="num">'+(Number(p.minimo)?num(p.minimo):'—')+'</td><td class="dim">'+esc(p.ubicacion||'')+'</td>'+
-    '<td class="num">'+(Number(p.costo)?money(p.costo):'—')+'</td><td class="num">'+(Number(p.precio)?money(p.precio):'—')+'</td>'+(dir?'<td>'+(ev.s==='g'?'<span class="dim">—</span>':sem(ev.s,pct(ev.m)))+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="9" class="dim">Sin resultados.</td></tr>';
+    '<td class="num">'+(Number(p.costo)?money(p.costo):'—')+'</td><td class="num">'+(Number(p.precio)?money(p.precio):'—')+(p.fuente_actual==='Proveedor caro'&&Number(p.precio_hoy)>Number(p.precio)*1.001?'<div class="st re" style="margin-top:4px" title="La existencia actual se compró con un proveedor más caro">Cobrar hoy '+money0(p.precio_hoy)+' + IVA</div>':'')+'</td>'+(dir?'<td>'+(ev.s==='g'?'<span class="dim">—</span>':sem(ev.s,pct(ev.m)))+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="9" class="dim">Sin resultados.</td></tr>';
   $('im').textContent=M.length>S.length?'Mostrando '+S.length+' de '+M.length.toLocaleString('es-MX')+'. Use la búsqueda para encontrar una pieza.':''}
  var tm;$('iq').oninput=function(){var v=this.value;clearTimeout(tm);tm=setTimeout(function(){pinta(v)},150)};
  $('ic').onchange=function(){FC=this.value;inventario()};
