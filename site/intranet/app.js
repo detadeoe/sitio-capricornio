@@ -139,9 +139,10 @@ function start(){
  var veMapa=esDir()||MAPA_DEPTOS.indexOf(ME.departamento)>=0;
  var items=(veMapa?[{id:'mapa',n:'Mapa de planta'}]:[]).concat(esDir()?[{id:'resumen',n:'Resumen general'}].concat(AREAS):AREAS.filter(function(a){return a.id===ME.departamento}));
  $('navs').innerHTML=items.map(function(a){return'<div class="nav" data-a="'+a.id+'"><i></i>'+esc(a.n)+'</div>'}).join('');
+ function irA(hh){var p=String(hh||'').split('/'),a=p[0];if(p[1]==='doc'&&p[2])window.REFA_ABRIR=+p[2];if(items.some(function(x){return x.id===a})){open(a);return true}return false}
  var h=(location.hash||'').slice(1);
- open(h&&items.some(function(x){return x.id===h})?h:(veMapa?'mapa':(esDir()?'resumen':ME.departamento)));
- if(window.AVISOS)AVISOS.init(api(),function(a){if(items.some(function(x){return x.id===a}))open(a)});
+ if(!(h&&irA(h)))open(veMapa?'mapa':(esDir()?'resumen':ME.departamento));
+ if(window.AVISOS)AVISOS.init(api(),irA);
 }
 $('navs').addEventListener('click',function(ev){var n=ev.target.closest('.nav');if(n){open(n.dataset.a);$('side').classList.remove('open')}});
 $('bMenu').addEventListener('click',function(){$('side').classList.toggle('open')});

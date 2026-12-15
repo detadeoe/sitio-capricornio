@@ -1,7 +1,7 @@
 /* Avisos del portal: campana con la lista y avisos en la computadora o el teléfono (notificaciones push). */
 (function(){
 var VAPID='BN61yXp2DBMogz-pwKDce33rYNd876aOu1VqM4_C0QbdJvh9B7jCEvzqL1rMQ3b8jOE66dypQ8B8xuZ1ff9Un-w';
-var A=null, IR=null, L=[], T=null, btn=null, pan=null;
+var A=null, IR=null, L=[], T=null, btn=null, pan=null, FA=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function hace(t){var m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'ahora':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':new Date(t).toLocaleDateString('es-MX',{day:'2-digit',month:'short'})}
 function esIOS(){return/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
@@ -14,7 +14,8 @@ function css(){if(document.getElementById('avCss'))return;var st=document.create
  '.avB b{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:#ef4444;color:#fff;font:700 .72rem/20px Inter Tight,sans-serif;padding:0 5px}'+
  '.avP{position:fixed;top:66px;right:16px;z-index:31;width:min(380px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;background:#171a20;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:12px}'+
  '.avP h4{margin:4px 6px 10px;font-size:1rem}.avI{padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent}.avI:hover{background:rgba(255,255,255,.04)}.avI.n{border-color:rgba(249,115,22,.35);background:rgba(249,115,22,.06)}'+
- '.avI b{display:block;font-size:.9rem}.avI span{display:block;color:var(--tx3,#9aa);font-size:.82rem;margin-top:2px}.avI small{color:var(--tx3,#9aa);font-size:.72rem}'+
+ '.avI b{display:block;font-size:.9rem}.avI b em{font-style:normal;color:var(--or,#FF7900)}.avI span{display:block;color:var(--tx3,#9aa);font-size:.82rem;margin-top:2px}.avI small{color:var(--tx3,#9aa);font-size:.72rem}'+
+ '.avF{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 10px}.avF span{font-size:.75rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--tx2)}.avF span.on{background:var(--or,#FF7900);color:#fff;border-color:transparent}.avF b{background:#ef4444;color:#fff;border-radius:8px;padding:0 5px;font-size:.68rem}'+
  '.avD{margin:10px 2px 2px;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);font-size:.82rem;line-height:1.45}.avD .btn{margin-top:8px;width:100%}'+
  '@media (max-width:860px){.avB{top:12px;right:12px}.avP{top:62px;right:12px}}';document.head.appendChild(st)}
 
@@ -53,14 +54,18 @@ async function panel(){
   bloq:'<b>Los avisos están bloqueados en este navegador.</b><br>Actívelos en la configuración del sitio (candado junto a la dirección) → Notificaciones → Permitir.',
   ios:'<b>Para recibir avisos en iPhone:</b><br>1. Abra el portal en <b>Safari</b>.<br>2. Toque <b>Compartir</b> (cuadro con flecha) → <b>Agregar a pantalla de inicio</b>.<br>3. Abra el portal desde ese ícono y toque la campana → <b>Activar avisos aquí</b>.',
   no:'<b>Este navegador no permite avisos.</b> Use Chrome, Edge o Safari actualizados.'}[e.k];
- pan.innerHTML='<h4>Avisos</h4>'+(L.length?L.map(function(x){return'<div class="avI'+(x.leida?'':' n')+'" data-id="'+x.id+'" data-u="'+esc(x.url||'')+'"><b>'+esc(x.titulo)+'</b>'+(x.cuerpo?'<span>'+esc(x.cuerpo)+'</span>':'')+'<small>'+hace(x.creado)+'</small></div>'}).join(''):'<div class="avD">Todavía no tiene avisos.</div>')+
+ var AR={};L.forEach(function(x){AR[areaDe(x.titulo)]=1});var ars=Object.keys(AR);if(FA&&!AR[FA])FA=null;
+ var LV=L.filter(function(x){return!FA||areaDe(x.titulo)===FA});
+ pan.innerHTML='<h4>Avisos</h4>'+(ars.length>1?'<div class="avF"><span data-a=""'+(!FA?' class="on"':'')+'>Todos</span>'+ars.map(function(a){var n=L.filter(function(x){return!x.leida&&areaDe(x.titulo)===a}).length;return'<span data-a="'+esc(a)+'"'+(FA===a?' class="on"':'')+'>'+esc(a)+(n?' <b>'+n+'</b>':'')+'</span>'}).join('')+'</div>':'')+(LV.length?LV.map(function(x){return'<div class="avI'+(x.leida?'':' n')+'" data-id="'+x.id+'" data-u="'+esc(x.url||'')+'"><b>'+esc(x.titulo).replace(/^([^·]+·)/,'<em>$1</em>')+'</b>'+(x.cuerpo?'<span>'+esc(x.cuerpo)+'</span>':'')+'<small>'+hace(x.creado)+'</small></div>'}).join(''):'<div class="avD">Todavía no tiene avisos.</div>')+
   (noLeidas()?'<button class="btn ghost sm" id="avTodas" style="margin:8px 2px;width:calc(100% - 4px)">Marcar todas como leídas</button>':'')+
   '<div class="avD">'+dev+'</div>';
+ [].forEach.call(pan.querySelectorAll('.avF span'),function(s){s.onclick=function(ev){ev.stopPropagation();FA=s.dataset.a||null;panel()}});
  var b=pan.querySelector('#avAct');if(b)b.onclick=function(ev){ev.stopPropagation();activar()};
  var t=pan.querySelector('#avTodas');if(t)t.onclick=async function(ev){ev.stopPropagation();await A.sb.rpc('intra_notifs_marcar',{todas:true});L.forEach(function(x){x.leida=true});pinta()};
  [].forEach.call(pan.querySelectorAll('.avI'),function(el){el.onclick=async function(){var id=+el.dataset.id;await A.sb.rpc('intra_notifs_marcar',{todas:false,nid:id});L.forEach(function(x){if(x.id===id)x.leida=true});ir(el.dataset.u);cerrar()}});
 }
 function ir(u){var h=String(u||'').split('#')[1];if(h&&IR)IR(h)}
+function areaDe(t){var m=/^([^·]+)·/.exec(t||'');return m?m[1].trim():'General'}
 function fuera(ev){if(pan&&!pan.contains(ev.target)&&ev.target!==btn&&!btn.contains(ev.target))cerrar()}
 function cerrar(){if(pan){pan.remove();pan=null;document.removeEventListener('click',fuera,true)}pinta()}
 
