@@ -23,7 +23,7 @@ function fd(s){if(!s)return'';var p=String(s).slice(0,10).split('-');return p[2]
 function aviso(t,k){if(window.OFF&&OFF.aviso)OFF.aviso(t,k||'ok');else alert(t)}
 function err(e){aviso('Error: '+(e.message||e),'err');return true}
 function modal(h){var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="mdl wide">'+h+'</div>';document.body.appendChild(o);o.addEventListener('mousedown',function(e){if(e.target===o)o.remove()});return o}
-async function clientes(){if(window.__isoCli)return window.__isoCli;var r=await sb.from('intra_clientes').select('*');var m={};(r.data||[]).forEach(function(c){m[c.id]=c.nombre||c.razon_social||''});return window.__isoCli=m}
+async function clientes(){if(window.__isoCli)return window.__isoCli;var r=await sb.from('intra_clientes').select('*');var m={};(r.data||[]).forEach(function(c){m[c.id]=(c.empresa||c.nombre||c.razon_social||'')+(c.planta?' · '+c.planta:'')});return window.__isoCli=m}
 async function regs(ids){var out=[];for(var i=0;i<ids.length;i+=200){var r=await sb.from('intra_expediente').select('*').in('trabajo_id',ids.slice(i,i+200)).order('id');if(r.error)throw r.error;out=out.concat(r.data||[])}return out}
 // Estado por documento: si (tiene archivo o formato lleno), na, falta
 function estado(t,R,k){var L=R.filter(function(x){return x.doc===k});if(L.some(function(x){return x.estado==='na'}))return'na';
@@ -117,10 +117,10 @@ function planHTML(t,D,C){var E=D.etapas||[];return doc('Planeación OT '+t.ot,en
 function imprimir(html){var w=window.open('','_blank');if(!w)return aviso('Permita las ventanas emergentes','err');w.document.open();w.document.write(html);w.document.close();setTimeout(function(){try{w.focus();w.print()}catch(e){}},500)}
 
 // ---------- ZIP: una carpeta por OT, subcarpetas por documento ----------
-async function zip(TS,btn){
+async function zip(TS,btn,base,prog){
  if(!window.JSZip)return aviso('No se cargó la herramienta de ZIP','err');
- var C=await clientes(),z=new JSZip(),R=await regs(TS.map(function(t){return t.id})),n=0,tot=R.filter(function(x){return x.archivo}).length+TS.filter(function(t){return t.oc_archivo}).length,txt=btn&&btn.textContent;
- async function bajar(path){var u=await sb.storage.from('intranet').createSignedUrl(path,300);if(u.error)throw u.error;var r=await fetch(u.data.signedUrl);if(!r.ok)throw new Error('No se pudo descargar '+path);n++;if(btn)btn.textContent='Descargando '+n+' de '+tot+'…';return r.blob()}
+ var C=await clientes(),z=base||new JSZip(),R=await regs(TS.map(function(t){return t.id})),n=0,tot=R.filter(function(x){return x.archivo}).length+TS.filter(function(t){return t.oc_archivo}).length,txt=btn&&btn.textContent;
+ async function bajar(path){var u=await sb.storage.from('intranet').createSignedUrl(path,300);if(u.error)throw u.error;var r=await fetch(u.data.signedUrl);if(!r.ok)throw new Error('No se pudo descargar '+path);n++;if(prog)prog(n,tot);else if(btn)btn.textContent='Descargando '+n+' de '+tot+'…';return r.blob()}
  if(btn)btn.disabled=true;
  try{for(var i=0;i<TS.length;i++){var t=TS[i],RT=R.filter(function(x){return x.trabajo_id===t.id}),f=z.folder(limpio('OT '+t.ot+' - '+(C[t.cliente_id]||'')));
    f.file('00 F-PLA-007 Check list.html',checklistHTML(t,RT,C));
@@ -128,9 +128,10 @@ async function zip(TS,btn){
     if(d.k==='oc'&&t.oc_archivo){f.file(pre+'/'+limpio(t.oc_archivo.split('__').pop()),await bajar(t.oc_archivo))}
     for(var m=0;m<L.length;m++)f.file(pre+'/'+limpio(L[m].nombre||('archivo'+m)),await bajar(L[m].archivo));
     if(F)f.file(pre+'/'+limpio(d.n)+'.html',d.k==='rev'?revHTML(t,F.datos,C):planHTML(t,F.datos,C))}}
+  if(base)return true;
   var b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(TS.length===1?'Expediente OT '+TS[0].ot:'Expedientes ISO '+TS.length+' OT')+'.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
   if(A&&A.log)A.log('descarga','expedientes ISO: '+TS.map(function(t){return t.ot}).join(','));
- }catch(e){err(e)}
+ }catch(e){if(base)throw e;err(e)}
  if(btn){btn.disabled=false;btn.textContent=txt}
 }
 
@@ -166,5 +167,5 @@ async function lista(api,box,titulo){
 var st=document.createElement('style');st.textContent='.iso-d{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--card)}.iso-h{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.iso-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}'+
  '.iso-f{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:.82rem}.iso-f a{cursor:pointer;color:var(--tx)}.lnk{background:none;border:0;color:var(--tx3);cursor:pointer}.iso-q{margin-bottom:10px}.iso-q label{display:block;font-size:.85rem;margin-bottom:4px}'+
  '.iso-bar{height:6px;background:rgba(127,127,127,.2);border-radius:3px;width:120px}.iso-bar i{display:block;height:100%;border-radius:3px}';document.head.appendChild(st);
-window.ISO={expediente:expediente,lista:lista,zip:zip};
+window.ISO={expediente:expediente,lista:lista,zip:zip,init:function(api){A=api;sb=api.sb;esc=api.esc;$=api.$},regs:regs,avance:avance,clientes:clientes,DOCS:DOCS,checklistHTML:checklistHTML};
 })();
