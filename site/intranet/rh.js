@@ -25,10 +25,10 @@ function areas(){var m={};P.forEach(function(p){if(p.area)m[p.area]=1});return O
 async function render(api){
  A=api;sb=api.sb;esc=api.esc;$=api.$;
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Recursos Humanos</h2></div></div>'+
-  '<div class="tabs" id="rhT">'+[['per','Personal y contratos'],['vac','Vacaciones'],['inc','Incidencias'],['cap','Capacitación'],['rec','Reclutamiento'],['pue','Puestos'],['ind','Indicadores']].map(function(t){return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="rhB"><div class="empty">Cargando…</div></div>';
+  '<div class="tabs" id="rhT">'+[['per','Personal y contratos'],['vac','Vacaciones'],['inc','Incidencias'],['cap','Capacitación'],['iso','Temas ISO'],['rec','Reclutamiento'],['pue','Puestos'],['ind','Indicadores']].map(function(t){return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="rhB"><div class="empty">Cargando…</div></div>';
  $('rhT').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await Promise.all([cargarP(),cargarC()]);
- ({per:personal,vac:vacaciones,inc:incidencias,cap:capacitacion,rec:reclutamiento,pue:puestos,ind:indicadores}[TAB])();
+ ({iso:function(){RHISO.render({sb:sb,esc:esc,$:$,P:function(){return P},per:per,selPer:selPer,modal:modal,aviso:aviso,err:err,fd:fd,hoy:hoy,esDir:A.esDir,me:A.me,curso:curso})},per:personal,vac:vacaciones,inc:incidencias,cap:capacitacion,rec:reclutamiento,pue:puestos,ind:indicadores}[TAB])();
 }
 
 // ================= Personal (tarjetas con semáforo de contrato) =================
@@ -320,12 +320,12 @@ async function capacitacion(){
  $('cN').onclick=function(){curso(null)};
  $('rhB').querySelector('tbody').onclick=function(e){var tr=e.target.closest('tr[data-c]');if(tr)curso(C.find(function(c){return c.id===+tr.dataset.c}))};
 }
-function curso(c){
- var asis={};((c&&c.rh_curso_asist)||[]).forEach(function(x){asis[x.personal_id]=x});
+function curso(c,pre,onSave,nota){
+ pre=pre||{};var asis={};((c&&c.rh_curso_asist)||[]).forEach(function(x){asis[x.personal_id]=x});
  var o=modal('<span class="tag">Capacitación</span><h3>'+(c?esc(c.nombre):'Nuevo curso')+'</h3>'+
-  '<div class="two"><div><label>Nombre del curso</label><input class="inp" id="cNo" value="'+esc(c?c.nombre:'')+'"></div><div><label>Fecha</label><input class="inp" type="date" id="cF" value="'+(c?c.fecha||'':hoy())+'"></div></div>'+
-  '<div class="two"><div><label>Tipo</label><select class="inp" id="cT"><option'+(c&&c.tipo==='interna'?' selected':'')+'>interna</option><option'+(c&&c.tipo==='externa'?' selected':'')+'>externa</option></select></div><div><label>Instructor</label><input class="inp" id="cI" value="'+esc(c?c.instructor||'':'')+'"></div></div>'+
-  '<div class="two"><div><label>Horas</label><input class="inp" type="number" step="0.5" id="cH" value="'+(c?c.horas||'':'')+'"></div><div><label>Tema / área</label><input class="inp" id="cTe" value="'+esc(c?c.tema||'':'')+'"></div></div>'+
+  (nota?'<div class="reco" style="margin:6px 0">'+esc(nota)+'</div>':'')+'<div class="two"><div><label>Nombre del curso</label><input class="inp" id="cNo" value="'+esc(c?c.nombre:pre.nombre||'')+'"></div><div><label>Fecha</label><input class="inp" type="date" id="cF" value="'+(c?c.fecha||'':pre.fecha||hoy())+'"></div></div>'+
+  '<div class="two"><div><label>Tipo</label><select class="inp" id="cT"><option'+(c&&c.tipo==='interna'?' selected':'')+'>interna</option><option'+((c?c.tipo:pre.tipo)==='externa'?' selected':'')+'>externa</option></select></div><div><label>Instructor</label><input class="inp" id="cI" value="'+esc(c?c.instructor||'':pre.instructor||'')+'"></div></div>'+
+  '<div class="two"><div><label>Horas</label><input class="inp" type="number" step="0.5" id="cH" value="'+(c?c.horas||'':'')+'"></div><div><label>Tema / área</label><input class="inp" id="cTe" value="'+esc(c?c.tema||'':pre.tema||'')+'"></div></div>'+
   '<label><input type="checkbox" id="cD"'+(c&&c.dc3?' checked':'')+'> Se entrega constancia DC-3</label>'+
   '<h4 style="margin:14px 0 6px">Asistentes</h4><input class="inp" id="cB" placeholder="Filtrar por nombre o área…" style="margin-bottom:8px"><div class="rh-asis">'+P.filter(function(p){return p.estatus==='activo'||asis[p.id]}).map(function(p){var a=asis[p.id];return'<label data-n="'+esc((p.nombre+' '+(p.area||'')).toLowerCase())+'"><input type="checkbox" data-p="'+p.id+'"'+(a?' checked':'')+'> '+esc(p.nombre)+' <span class="dim">'+esc(p.area||'')+'</span><input class="inp" type="number" step="0.1" placeholder="Calif." data-cal="'+p.id+'" value="'+(a&&a.calificacion!=null?a.calificacion:'')+'"></label>'}).join('')+'</div>'+
   '<div class="acts"><button class="btn ghost" id="cX">Cancelar</button>'+(c?'<button class="btn ghost" id="cDel">Borrar curso</button>':'')+'<button class="btn" id="cG">Guardar</button></div>',true);
@@ -336,7 +336,7 @@ function curso(c){
   this.disabled=true;var r=c?await sb.from('rh_cursos').update(d).eq('id',c.id).select().single():await sb.from('rh_cursos').insert(d).select().single();if(err(r)){this.disabled=false;return}var cid=r.data.id;
   var sel=[].filter.call(o.querySelectorAll('[data-p]'),function(x){return x.checked}).map(function(x){var cal=o.querySelector('[data-cal="'+x.dataset.p+'"]').value;return{curso_id:cid,personal_id:+x.dataset.p,calificacion:cal===''?null:Number(cal)}});
   await sb.from('rh_curso_asist').delete().eq('curso_id',cid);if(sel.length){var r2=await sb.from('rh_curso_asist').insert(sel);if(err(r2)){this.disabled=false;return}}
-  aviso('Curso guardado','ok');o.remove();capacitacion()};
+  aviso('Curso guardado','ok');o.remove();if(onSave)onSave(r.data);else capacitacion()};
 }
 
 // ================= Reclutamiento =================
