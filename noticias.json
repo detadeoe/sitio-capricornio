@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-16T08:31:00Z",
+"actualizado": "2026-12-16T21:01:24Z",
 "temas": [
 {
 "id": "minas",
@@ -64,6 +64,13 @@
 "o": 6
 },
 {
+"t": "EDICTO: CONVOCATORIA A AUDIENCIA PÚBLICA – “E/IIA DE EXPLORACIÓN MINERA METALÍFERA DEL PROYECTO ‘SAN JOAQUÍN Y OTS’",
+"s": "MDZ Online",
+"u": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNMktjYmlZTlhwcnZ5LUZqS1FzWlVRNEtpelVEZmZEU21ocGZhR1lsTWYyVWNpRWZMXzgxZnVUeWprREtsNEVsSklhYU9HMWlPQl9wSlNRM2E0eENMX0NuLVpkbVc0ZnoxakNtdWhGNENlbnlyTkdadmhXQmttNXhaU1FtdnRrZGMtazIxOXJBcXRodGZKX0JoQ0s0XzV0V05heElaWmhxeUlGWmlEY0F3cGRFMEJ1QUZRb3dOdUVwZ2tuSFJ1YVBoVWpDbVFSejcybUFORDNhcjM1RWJKRWRCdUs0OG0zQk9DUkhjUHdkWTBVN2loWHJrMUlEc0hWTWFlbHJTV1VVTTNMZlVBZkZN?oc=5",
+"d": "2026-12-02T08:00:00Z",
+"o": 4
+},
+{
 "t": "En Veracruz, presidenta Sheinbaum inicia operaciones de planta de aprovechamiento de gas en campo Pemex Ixachi",
 "s": "Billie Parker Noticias",
 "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb2xTbjRyQ2ZsQzdrT3lHQmVseHRGWmVqLUEyeTZiN2hVNTFPRmozT0dHOVRGc3dlV3p6RkRQWTJzNmRWZm5lMF9fQXplYVJqcXRMeHVTMHF5WXFtNkFJWk1Qa0lBUGdrRXhTdy1PbWVobkJBOWpSb0FQeUFnYzhCOVQyTlV5T1VoclRrWmViT2lpdzlWS1QyOHllT1hjRUhwQzVRYWdCU05OZWJ3N2FCUGV5NGRhaVd0R2pEbzlhZkhvb1pZTnNzXzdyd2JrY25mR0tmZ2dIdDdNYnc?oc=5",
@@ -83,6 +90,28 @@
 "id": "plantas",
 "nombre": "Inversiones industriales",
 "items": [
+{
+"t": "Empresas suizas en México cierran con nuevas inversiones: SwissCham",
+"s": "La Crónica de Hoy",
+"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSzZVRkMxaG4xREhiNmZ4SW92NnZ5TDRJbkdPb1ByNzRtaElzbElQRGlNVk5CYXh4Ynp6aHJQTF9iaDl1TWZLeEt5dXNOdFRfWnRtdjNMTk9vYjNLZUJ4akdhcW92WGtoNXlTT2NBSTEzN0RpUGFIcEdkaDJaMG9DZ1hvWTNIbDUySkRIRDY4LTFSbnVaa3dNZHhhSXJ6VGpLTDRjdmIxZTVGbG4xaGxpcnJqS20?oc=5",
+"d": "2026-12-16T18:14:13Z",
+"o": 3
+},
+{
+"t": "HS Hyosung invierte 60 millones de dólares en nueva planta en San Luis Potosí -",
+"s": "Petróleo y Energía",
+"u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTVZrQS0zMGFmRmVVMWN1QXBCb0hpeE1EcV9hLVFFR1U2WlhXQXhuNTNXaDVwcU5rSEhPUXBJRlpLSVdXcG05ay1zY0locjVQckM2cmUwNkNXZzdfYTF2aVZwU1lFSDhObEdvbGltVzJxQlhMX3J1Q0dJdkpfWThndlRSeHR3VUdOc29PTUtEWG01LUNOWGVZMUx1blBUZmtxNmlzdks4QXlEekhjU1J2b0hyVVNJYmVyTUtSOVM4X01UTzR6dVlkdg?oc=5",
+"d": "2026-12-16T17:57:22Z",
+"o": 7,
+"c": 1
+},
+{
+"t": "Parque Industrial Alianza es el punto estratégico en el norte de México",
+"s": "Expansión",
+"u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOR0x1ZHI4N2UzQWFiUkNtNXlmQ1Y5bklwem1MYnkyTWJLaHRjT1NMaWtLeUlXZkpZTWVFcHJXLVc2d0ZYM05nd3hyWGNheWYzWk5ZWWJaRnRmOE5pbHB5WGxPYU5KMHRTeUlROHpDUVNJaGFGbTkwcGgtS1IyeEdrVTdydEZqWmx1NWJuRWJPVXk0SlhzT2VKcTRRSzJGVlZxdTU0V20yUm1mdWs1Q0JVRzVR?oc=5",
+"d": "2026-12-16T16:08:53Z",
+"o": 4
+},
 {
 "t": "Captan a oso atrapado en una palma y alerta a vecinos de parque industrial | VIDEO",
 "s": "Luz Noticias",
@@ -132,13 +161,6 @@
 "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWxURjlNV2hSX1BDUFJPbW1ZQ1FtS1RUQU1vN1UtVzRZV0s4cUlEb1JkUEdjVTBxR21FS2JtcFp1VnkwOG1iaHpwYmdMS2JFaEkyNjhHTERxSUVUWU9kM3puM0gyOU1BUWs4M1NVb042ZHV5dk1pNG9xQjMxWlQyeHphT2doZ0tVdWZEWkF0YW95Y2ZkMWhqVDlGT3F1NThZNmVHcVpDb21oVmxsd2RDQ2dwRDg?oc=5",
 "d": "2026-12-15T16:52:47Z",
 "o": 7
-},
-{
-"t": "Empresa surcoreana HS Hyosung invertirá 60 millones de dólares en planta automotriz en Villa de Pozos",
-"s": "Antena San Luis",
-"u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE82cF8wS3MweTZjREY4TUtjNnJocnlPOG90ZnpHN0tmVzR3Rmo1U1U1WDY3UjFmbXoybHBoOFJXUVZsN0ZDMEZJSFdqOGxXVTBFcVJGRDR3Qi1fRWtXSjNwWXI5YVoyLTJubWJzOC1NSzV3MUpxS2Nkeg?oc=5",
-"d": "2026-12-14T21:13:50Z",
-"o": 3
 },
 {
 "t": "¿Hacia dónde se mueve la inversión industrial en México y qué infraestructura necesitará en 2027?",
@@ -227,13 +249,6 @@
 "o": 8
 },
 {
-"t": "Nueva planta de Hubbell impulsará el empleo y la industria en Toluca",
-"s": "Agencia de Noticias MVT",
-"u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPU2YzX29oZGZEbF92YkkzWnprWHF0amYwVVI1b2c0bHVKYVNLVlhXQzhKSFR3UnhPM3I2cm9hOV9DVEtOMTFVdTZNWjlvVlhfTmJ0LU9EY29MTnlncWVydWxhM21DN2dOcC1Wb3g0VmdJT2tpME9OWEdlamdTMFJUeWllUnJubFlJVlFSc3hWOGZ2UQ?oc=5",
-"d": "2026-12-11T02:30:58Z",
-"o": 4
-},
-{
 "t": "Toluca suma 500 empleos proyectados con la nueva planta de Hubbell",
 "s": "LM Noticias",
 "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLUFLU1YtMW12b0ZzYktuMHBGNi0tNE0yZVhHbi13bTUtZHZnMlpGNVpYTmgxUklCNzRscWp6WnI4MzhraUkwdEZXN2V4VXhwNC1nRHJheVNfMnczN3lhYkdBV2ZBVGFNOUpGeWlPdmtKVnpxUFRndXJaOG5mZVktLXlQaGowWVdORHN2MmZxUzBiTUlOTmF2RU1DNkY3djRHUGMyTDVTVGh5QmtvaVcyZUhXRE0?oc=5",
@@ -269,13 +284,6 @@
 "o": 3
 },
 {
-"t": "Suspenden siete horas suministro de agua en parque industrial Intermex Sur",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNQ3lRVDc3VUpJQzdjX3NzLUVSLWFyckV4ME1zdFBUNW5YNDFpNEJzdjBVaFo0YUxuWnV2cUVQdGs0a2hTRFp2eUdPdllBLWJsWXVPdHZhQ2hCSzk5cTBnVkduczZ6TU91Z05UbXgzS3ZXTEJzQ3psVmxJTGRaNEVmdnBBTHAwc0htaF91ZDE3OHlLVDlXT2R0ejJpNUVlXzBBSkk5SU9zcnBhMFhtY3hla1BaSkhDajRWSjRGOG54WHVwbnB4?oc=5",
-"d": "2026-12-09T01:42:04Z",
-"o": 4
-},
-{
 "t": "Oye Cracks | Inversión industrial en México: ¿dónde están las oportunidades?",
 "s": "Yahoo",
 "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMm5IcUF5dmhyeHlKZnhpbkpZVUN3a1ZfSTlYSGZhekVaRTRjM1ZLQnV2NlluRlhPQklGR0ZPeU9xWGo3MndKWUxOaUhOZ21oLWZuczFLR0tweHpzMnY3VlQ0SVJEdEw4WjJEQzBIcmlLNDRmWjF1QXlUc0VPWkQwN1hCSDBucWs1ajJEZlJaTzZFNjZxRTlpbzBOZDY?oc=5",
@@ -303,11 +311,11 @@
 "nombre": "Acero",
 "items": [
 {
-"t": "Delitos frenan inversión de más de 200 mil empresas: México Evalúa",
-"s": "Buzos de la noticia",
-"u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdWNOS2VrRHJNbUE5RkpMaUtyaE1lMlJqbXlJTVN3R0FoVjJHWkk4ZlgxV1pweUswRFVreXk5Z0RrNmtJZ29aRkJtaTRiSHh5SmNIeFJTNkxHV2JwQ1M0TWd1Vi1oSE9Fa2xXcDNvOFpXdzA0YlBNeFZxYXFvb05aLXUwNzNWeDR1QVNfaTVDc0JPME9LSHNyWFVB?oc=5",
-"d": "2026-12-08T08:00:00Z",
-"o": 3
+"t": "El mayor fabricante de acero del país pondrá “a punto” el corazón de su planta industrial por u$s 35 millones",
+"s": "El Cronista",
+"u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQSGdrcXNqRVFYVTFJbF9vZXF4VU84dVhiQlVodVdOU2NPMlNYbVFGaFJianNSZVU5dWtwaVNfdHh0X3oyQ2NJbnZBLWVQajFsdGw1WlRrT25hVDRwY0J4QWlta0FWeU9xMjg0X3M5M3ZoOUsxVEVIeHdic1NybVNRZU1pbUZfT28tbVZUSUZMNnhSLW9zZ0lDeV9YUUg5LXIzRDhSOUltUGpDV2U5SFBLQVFiejBHVEd5SENfdG9nQVV2N3RJUmY0eXRmdzlZTFh5Tmg0bV8zUFLSAfMBQVVfeXFMTngxQzkzSnlrektYbVpfRUFZTTFlSFI1MUVQM1ZEbURWbE9ib3ZEcWJqdjJlVVJMSVRtSjExQXhsdTJLM3NwVXFNR1ZJdThiVHZvWmUzYlZxX0FWTUlJTlVhTTl5bzZ6UU41VmlGZmFZRHNtdDhCaGxLR1BVTmJFUWp6cFh6djFNYXNyYk1BV0J4SzJ3NW1SdUlFMUZWUXhnelpjRU5zTFhrX2s4aU0xNWxqVm9oYXhSa2FZa2wtOFdtd1FOZF9XMHNPU0MwZlBITzlZMTJhNEV1TzNLdHRhbFIyRUZ1V3ZCcG9jQkZQaFVkS2dR?oc=5",
+"d": "2026-12-16T12:05:59Z",
+"o": 4
 },
 {
 "t": "Inversiones industriales en México suman proyectos millonarios en manufactura",
@@ -419,6 +427,14 @@
 "nombre": "Bajío",
 "items": [
 {
+"t": "HS Hyosung invierte 60 millones de dólares en nueva planta en San Luis Potosí -",
+"s": "Petróleo y Energía",
+"u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTVZrQS0zMGFmRmVVMWN1QXBCb0hpeE1EcV9hLVFFR1U2WlhXQXhuNTNXaDVwcU5rSEhPUXBJRlpLSVdXcG05ay1zY0locjVQckM2cmUwNkNXZzdfYTF2aVZwU1lFSDhObEdvbGltVzJxQlhMX3J1Q0dJdkpfWThndlRSeHR3VUdOc29PTUtEWG01LUNOWGVZMUx1blBUZmtxNmlzdks4QXlEekhjU1J2b0hyVVNJYmVyTUtSOVM4X01UTzR6dVlkdg?oc=5",
+"d": "2026-12-16T17:57:22Z",
+"o": 7,
+"c": 1
+},
+{
 "t": "Van 30 revisiones a empresas aledañas al Parque Industrial Benito Juárez por malos olores en la zona",
 "s": "AlertaQro",
 "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRlAwbFFhR2dNdVVHeDJseFVpbG4xU0R5LVMySHJfbDB6QUExWTNnSzZONk9Pd21DYnpxUnh1aGZzMTFIZUhILVpJYWJSbEhVWXpzY2UwQ0hzeGJ6RURqeXlPd2lVSnBYT0V1NlZGSzV3eTZYWG9TNHVKUC1qb3dUZWhYeUFZU1V6NG1BWFNxQVVLeEdURmxYa2xYSjZhM1dSMllMbldyMEphZm9fMW1JQXRPVHdKTkdUcE5ZU29pdGUwYnFGYmNWLVZSY1kwSzhBb0piZlB3NHA4enVSZU44?oc=5",
@@ -453,14 +469,6 @@
 "u": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPYUFaV2JFUjg0c1d1Y2VJUjZfNFlrZGZPN241VVpGU2p0TkJaaWJFUUdER1BNQTBPQmZSU0tMTUVnUFc0NGR6RVFRb01iNDZLNFNlSFJ1WXByQU9nTl9ycDVZR1E0SGY1MEc3dGpyVzVkMklPaW5WREwwelVQRnlYV2J1dm96dm5tUGpFRUh6M0EwZGh4c2RZdGtRR3k5d2VIQ01zbVJ5ZW9yeVhIYUdlZ0Y2YUozUnU0NF93dHNtUF9Ud29Kalc3UmZrM1FhVmc3d0EyQ3BVTHhQTFdLbWp3U1hMaXMza2gwVWVqZGd4MXRWVHU2MmMzMFZfeEYwUQ?oc=5",
 "d": "2026-12-14T19:06:07Z",
 "o": 4,
-"c": 1
-},
-{
-"t": "Red Ambiental invierte 85 MDP en planta de incineración MEDAM en Celaya",
-"s": "Cluster Industrial",
-"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPb2Vrcloyb2lkMEJuRE5XQ3ZNbm1DZXJNLThaUGg5MHcyZHZYTEVIeXJ2ZmllT3dPLWRjZ2lIeDdvZUxVWk1nZi1jTTMwak1jeWRDWWlWR0owSzh0c0FDNTJEaXZKaTNhNFUyNndudGlTU1Nxbi1iX0JJenI0ck9qemJjT25kRk9SMzU0M0JfcnY5NjBsSDA2ekNnTTJFUlhWMkRBaGQySm0?oc=5",
-"d": "2026-12-14T18:02:27Z",
-"o": 3,
 "c": 1
 },
 {
@@ -511,6 +519,14 @@
 "c": 1
 },
 {
+"t": "La planta de Honda en Celaya alcanza dos millones de vehículos en 2026 - El Sol del Bajío",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTU81clJSbkxCTW40bktTSTNwbW9fZ3p6b0d5LVZPTGMySmNpM1hxUGNhRFZqTndteEFKNzZMSGRrN1dKeW5YSXBqX0dJWWlQM3BJRW14bWVuNXFDZFhzMkY2b1E1RVp3RlhvdXRNQ09OZm5wODNWRVNQVjZYRThyNzJXYTAySUloX1czM2loV0xQaHh5dGRnbTVJU091RElsLXRsM29EUHJFem9BaG1PRTNmTXBXcF9kRXc?oc=5",
+"d": "2026-12-11T12:04:50Z",
+"o": 3,
+"c": 1
+},
+{
 "t": "Celaya estrena planta para tratar residuos peligrosos con inversión de 85 MDP",
 "s": "TV4 Noticias Guanajuato",
 "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbzJ1ZENET0FsbjZpVTQwYWlINm1ZZzVGdDdkMkF5NW53ZkFYaFF6N2docmhLX1dOanBtUHZkclBybHpxUVdBMkVaLTJWN1U5TnpxTGNHamczdVJpLUJKaUIzS2hRTllJYmhxbUMxZWhfU0NCTU1KcndIWXc5X3Q4Q3hkd09PZm1wN04xUzM2Y2MzaXhKVktvQ1hpbFJMNFRDaHhFSA?oc=5",
@@ -527,19 +543,19 @@
 "c": 1
 },
 {
+"t": "Manufactura en Querétaro capta más de 12,200 millones de dólares en inversión extranjera",
+"s": "https://stornia.com/",
+"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPT2gzM25UT3NlMmpIQU8yVS1rNFB5VDdaMXZzSE9uTi1ESmRZZl9VNy1BMkhvOTlmYmVhVkwzTk0xX2MzbTBtTHhCNnJiTTNpa0R6cXpXVzUtOXkxaHBrMGEwNHFCYmpOUjRhWVEtZzhSQ24zSUJGZXBNcjVXSXVaUFd4MmhmX1lTcElKaGx6OGF6N2E1X3pTV1VkR1ZYZnpGeVM1ajJ0NEpvOHRXV2xLNXZoOElhUHNybzk4YjFMZXVfVmpvMFRnTkVIckZsTnEyVjBubW5Gb0hTRFV3SURfOQ?oc=5",
+"d": "2026-12-03T15:03:31Z",
+"o": 3,
+"c": 1
+},
+{
 "t": "VinFast comprará la planta COMPAS en Aguascalientes por 370 millones de dólares; Canacintra pide certeza sobre empleos",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQVm90X0x4c0FJUmNab3hkYnJqYjhxQW5zTEJDSUVLNTFHN2xFNHVxTWJuSWpKcEpXN3pWY3pYbDJjMHR6c1BPbC1wUDhrV0xTM0ZhSVhJYV9MRXJ0Q3J6emlOemo3Q0swbUxYaWNDRGYtcUw4RUtwa0tUeE01T00yRWppWGdHeTFneGd3T2Y1X2NGOE1OQmM1TmVqVkNQazQ2M09TTlhxSEZHVHFiNWZhUjZXVmhqakR3VHZEWjhIdjV5YV90SWsxcWxWVTgzR3RHcDd2MzNuam94dTZiaDRORVNDcmo4MGJFMWpacFlwSVU2M1RyNFZGaThKVmFoUQ?oc=5",
 "d": "2026-12-02T08:00:00Z",
 "o": 4,
-"c": 1
-},
-{
-"t": "Sheinbaum destaca inversión de Vietnam en México: VinFast comprará planta automotriz en Aguascalientes por 370 mdd",
-"s": "Por Esto!",
-"u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNMEIxd1poWVQ4OVh1SFRVRW9GRzBDUEotSG9MbFpUVlBnY2NQREdDNUxxRmhuNjR0ZF9EMjJ6bjFPRldaRXdSTkljYVhtUEItSFBKcVU0d2JQODF6MEtyZl84a0R0djhsZXRoZWh3cnJLaWo3eXk2aXY1azlmS2h5SnJTZ0U3NE5QS093Vl9uZFVyTEl4ZVBZc0JWa2I2ZGh6TFh2Z2hQdVg2bWxMdS1lVlpYd21hX0dhSEhVM3dHb3ZIelZNVk9QVmZuREczZmpTZXNWOC1EZ1BLUdIB3wFBVV95cUxORXBrYXVvNFJPNE83UGJ5Vlc0dGNKMXYxQWZTTzNTV3N6UWg5N1FYOFowRXhrSk1TZ1dEZmNHaTBnaF9ZeVpjSjlvTHdFVWtpYUkxa1RmdkFEamFvQTNsdWRhcnZSZm1SRUFkd1AxTWtkYzZiMmd0TXlGa2ozSUxwZ00wNHEzN1RBWVAtdXVNQTdvaE5KT2NrZUR1c01SR0lfbEQ5LXhuVU5nek5NT0VZSFl0SktGdGw4WWJ5aUg5bUhoZzYweXNwNFFTdjRYSzF3ZGE1dnBsRnFKNWl5Wk9n?oc=5",
-"d": "2026-12-01T16:39:13Z",
-"o": 3,
 "c": 1
 },
 {
@@ -559,12 +575,11 @@
 "c": 1
 },
 {
-"t": "Nissan vende planta de Aguascalientes a VinFast por 370 millones de dólares",
-"s": "La Silla Rota",
-"u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTDV0S21VRXhOc0pvSG1TR0hrWXp4enFnSHhHb3pKQjNRVGItbTJzSG4yQnkwLW1FRXVwVklzMi1Bakk1NDd2R2xjU3ZXTjMtdWFzbk4zb3I4MWdhb09sbGl1bHI4aWtvLVhTYk5aS3hwTkw1azNJRGgwVXRpQm5QRXBJTGxBZjdQdGctMzRXelVpNDJJYnA1Wi1MNHpfQmluUktubkFwUWVaaG14Vy1KS3BsZHVqT3I4STFOV09pVzRvZXVfV1FPODRDUQ?oc=5",
+"t": "VinFast comprará la planta de Nissan y Mercedes-Benz en México por 370 mdd",
+"s": "Industry & Energy Magazine",
+"u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVlJ2UTNHTkRURzNvQ01tek5OVWloLXVmRGN2X01OTmhMMmhiLUQxT1hFaVNhYUd0bXNxSnFBdVJoaWoxMF9IV01xRGhsRXE0VXlwV2ZiRWEwRVpHazlkWjYwdkFMNHlZM3pwUTFqWExYMmhEUGt2ek5oWEFrcFNWSFY3eVhuaHBzMzZXaWhTMURxSFZaenJxOGYxdU93S3RQTUJ2eHU1d3BxQQ?oc=5",
 "d": "2026-11-30T08:00:00Z",
-"o": 3,
-"c": 1
+"o": 3
 },
 {
 "t": "VinFast acuerda adquirir planta COMPAS en Aguascalientes por 370 mdd para fabricar vehículos eléctricos",
@@ -575,11 +590,12 @@
 "c": 1
 },
 {
-"t": "VinFast comprará la planta de Nissan y Mercedes-Benz en México por 370 mdd",
-"s": "Industry & Energy Magazine",
-"u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVlJ2UTNHTkRURzNvQ01tek5OVWloLXVmRGN2X01OTmhMMmhiLUQxT1hFaVNhYUd0bXNxSnFBdVJoaWoxMF9IV01xRGhsRXE0VXlwV2ZiRWEwRVpHazlkWjYwdkFMNHlZM3pwUTFqWExYMmhEUGt2ek5oWEFrcFNWSFY3eVhuaHBzMzZXaWhTMURxSFZaenJxOGYxdU93S3RQTUJ2eHU1d3BxQQ?oc=5",
+"t": "Nissan vende planta de Aguascalientes a VinFast por 370 millones de dólares",
+"s": "La Silla Rota",
+"u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTDV0S21VRXhOc0pvSG1TR0hrWXp4enFnSHhHb3pKQjNRVGItbTJzSG4yQnkwLW1FRXVwVklzMi1Bakk1NDd2R2xjU3ZXTjMtdWFzbk4zb3I4MWdhb09sbGl1bHI4aWtvLVhTYk5aS3hwTkw1azNJRGgwVXRpQm5QRXBJTGxBZjdQdGctMzRXelVpNDJJYnA1Wi1MNHpfQmluUktubkFwUWVaaG14Vy1KS3BsZHVqT3I4STFOV09pVzRvZXVfV1FPODRDUQ?oc=5",
 "d": "2026-11-30T08:00:00Z",
-"o": 3
+"o": 3,
+"c": 1
 },
 {
 "t": "Querétaro atrae más de 12 mil millones de dólares en inversión manufacturera",
