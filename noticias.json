@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-17T12:58:34Z",
+"actualizado": "2026-12-17T22:01:34Z",
 "temas": [
 {
 "id": "minas",
@@ -15,7 +15,7 @@
 },
 {
 "t": "Grupo ilao inicia operaciones en México; integra 7 aseguradoras en una misma plataforma",
-"s": "MILENIO",
+"s": "Milenio",
 "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ0J1NDJDTmR3QXlCTDJtOG5saFFUZUhJWEV0c1RYX3E2OWhVVEh4Y1hOcGl1TzVmLTBZLXEybEJnQzVyUEttemFsS3dpbVIwbVpjWWlEVUxTRVNVNGJLaTRTZUhWcFpTakdPMkVoeGp4bXRzQXFxSk5LdlFBY2NXSl9yLUhlQjJ0MnY1UWI3X3hDLXRSS0RsenZHdURnTFUtWGE40gGjAUFVX3lxTE1VMkZvY0FwcThxd2x6MjRQTGplNUpqZlFMdDg1cmtiRWVGbVJmUzdxc0ptZV91VEVZTHBqTHlTOW9JWER3X0xBQnJ0UTJGVl9ILXNQUmNWTVhCUmlqVmNQQjhPVE9FMUgzZ0VlVmFvQXVJcUVlUUsxcEY2bWI2Zi1zbUNUZnNrbHRkMDZMZ3JmMnB6Ny1ESWtWNlk0MVhZNUlOWUE?oc=5",
 "d": "2026-12-15T22:51:00Z",
 "o": 3
@@ -50,11 +50,11 @@
 "o": 3
 },
 {
-"t": "Platabús inicia operaciones con servicio gratuito",
-"s": "Las Noticias Ya",
-"u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMHR3bE5hc0tsZnBrVlR6S0p6dmZTbncwM3FNOHNEZW9OTWtzTXBEeWtMVXlTdGRYY3BXY3Y5SHloTFh0OW9hNFZPYkgxX1V3am45elZLcTlDSGVSZG9GbkNHT3pUMTE2bW1xbGVYUEtTY0xTSjVsc1hPNGM4eWFqOTJ3?oc=5",
-"d": "2026-12-10T18:26:28Z",
-"o": 3
+"t": "Rescatan un rehén estadounidense tras ataque insurgente a proyecto minero en Pakistán",
+"s": "LatinUS",
+"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGdXV1h1RXBTYUxHcV95NDBSMC04dzNTQjBVc3RjUXFlbmpDWmUtb1JEVll6bTZyQnV2R3BVVnExcXBVYmZOblBDdVhOcGN6bEUzV3M5X0RtMEFnTkNXaXZvM09NMWNSeXBfcDc4Z21wV2lHcmFRWklqVHFQRE5rTmdFWUdyYTRJVEFMQ3ZXUEFhcU1Uckhnbm5DazdCSURocXNCNnBTblJOdTRZeUJPNGRSTW00eFYyaWFRaUJwNTJneXdYM0RCeTctcHc?oc=5",
+"d": "2026-12-06T13:44:33Z",
+"o": 6
 },
 {
 "t": "Barrick confirma 8 muertos tras el ataque al proyecto minero en Pakistán y frena actividad",
@@ -90,6 +90,13 @@
 "id": "plantas",
 "nombre": "Inversiones industriales",
 "items": [
+{
+"t": "Motociclista sufre accidente cuando intentaba ingresar al Parque Industrial FINSA",
+"s": "RCG Media",
+"u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjY4VnJaM2d4bDVSdXNreU13REtXRXl3NTFZcURsLUF0OVlTM0tFTnpuTWhPOGpwclk5QlhEQVpQdFBsczVFZkJBc1Zidlc0NFhVZ2ZmbENsdkZlclhtSUYwVDdSWkI2cExfTzVPRl9admRhOGs1anUtQUw1ajRtdHZkM04wZ3lNaURicldaRWV1VG9QcXBtd2Z3S251UE96ZVdXag?oc=5",
+"d": "2026-12-17T14:05:11Z",
+"o": 4
+},
 {
 "t": "Va lenta nueva planta de Foxconn para Nvidia",
 "s": "MURAL | Periodismo independiente",
@@ -200,13 +207,6 @@
 "o": 4
 },
 {
-"t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
-"s": "T21",
-"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
-"d": "2026-12-11T19:31:15Z",
-"o": 3
-},
-{
 "t": "Capacidad eléctrica, clave para atraer inversión industrial al norte de México",
 "s": "realestatemarket.com.mx",
 "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOVzFIWk9iZjZhMkR5dTZsLW5OOWJpLWNjSUJrd2QtZHNNMlFTU3NLVGxWbmxRS3BqSEd0c3ppb1JkX05tWm41R2NHWTBGZjd1bmF2Zlh0T2ZWNWJOUDRYZFFETlZ0UEcxbU9xUE5BcVI5QS1aRmtGUHpWWkstR2w0WE5uLThUOVFOTUlRNmRVUEtFMGViUzRBRExmQm5pNFA5N3VPcFl5dEY4cmhwdzZpSDJKb2FQS3gtcGV5RE1sWEd1czB3TEJqNHd3ZXlOcXJKNnlCaXZoQTltQjJEeVE?oc=5",
@@ -242,7 +242,7 @@
 "o": 4
 },
 {
-"t": "Hubbell invertirá 50 millones de dólares en nueva planta en Toluca; generará 500 empleos - El Sol de Toluca",
+"t": "Hubbell invertirá mil millones de pesos en nueva planta en Toluca; generará 500 empleos",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNk9OS2xHcHREN1dmVXhLUmh3N2FsUmkzUW40azJIUVBKY1Z5ZU80SDF2OXIyUzFuWVpKUUZqZXZxSmRWRmN5UmNaOTRzMnVxSzhWV3V0UmRhVXhiZTlaZFk4ME9OUllWMEtVR19tekd6ZGxGZ21CX3g4R3NDS1dMYThWa0hvTFhDRmhoRFpGa2ZCYndVdHRrX2dhM0VLcWpOeGtnTjFTSEYwZDdhUW1VT3k5aWZESDFUaWFuWGRQZUdPN3M5eXh4dTIwaThLNm5B?oc=5",
 "d": "2026-12-11T04:11:05Z",
@@ -291,18 +291,18 @@
 "o": 7
 },
 {
-"t": "Oye Cracks | Inversión industrial en México: ¿dónde están las oportunidades?",
-"s": "Yahoo",
-"u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMm5IcUF5dmhyeHlKZnhpbkpZVUN3a1ZfSTlYSGZhekVaRTRjM1ZLQnV2NlluRlhPQklGR0ZPeU9xWGo3MndKWUxOaUhOZ21oLWZuczFLR0tweHpzMnY3VlQ0SVJEdEw4WjJEQzBIcmlLNDRmWjF1QXlUc0VPWkQwN1hCSDBucWs1ajJEZlJaTzZFNjZxRTlpbzBOZDY?oc=5",
-"d": "2026-12-08T16:26:08Z",
-"o": 3
+"t": "Audi aprueba construcción de nueva planta en EU; aún requiere aval de Volkswagen Group",
+"s": "La Jornada de Oriente",
+"u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOREMyZ29jV2tiMm1rdnlJNl9mOHhQQWQ2T3I1VjJNT1Z5RmxCZUJUMWpVa05PVUhDc0xnR2VaYTJIbTZzYTU1bl9lQ3A5eFp2TU8ydjZLTnlNXzhuWXAwa0dSZ0JOZWVub2NmUzEwT2NYLVhsV3dfWDZlb2FoUVpEMXVFc0JxTEhZYnE3R1hZSm9Bc2NhV0R2TG9SZjZkLXlpTGgxSFJMM0tQWmRRcEE?oc=5",
+"d": "2026-12-08T08:00:00Z",
+"o": 9
 },
 {
-"t": "Volvo y Mack fortalecen su producción en Norteamérica con nueva planta en Nuevo León",
-"s": "Radio Fórmula",
-"u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORHZZNHdiWTU3YkdaSWN4U09XX3k5S3pNbDZoTEl5MXdiUi00U1BXSkZiQmVTby1hc3I4OWNtR3dSTThwX2NEVFIzd2FfZW9qNXltMWdlOWtWaXNrR3JwMFlFZ2RrbzRJZDZpMm9YazNzM3lEUEZpUzFWa3VXOVNNX3BOci1VUmZOcGh3bGNZVU1YNy1GQnFBS3FlZE0yVTAxdnQwMkoxNzVzclZ5TzA2VnlwbzVkczR3QTJoSTBtb1BrQkFueEp6ZGJSNWxSU0lLV0h4WnRuYjHSAd4BQVVfeXFMT0J0cC1ieHoxa0tTVUdpN3MtYWlfWHA4Z0hVbHduSjlDeXFRZ1h3RTc2cVVIQUZaTENWMl9vcWl6RnI4Q3NGeERGeFR0WW5fTEh0VVVyZUEzbjk1LUNpd2NIT1RxczgzOVZJaldRRU9ONS1GR0JjM0VjVUZmS0tJcEhxeGJ2YUNKd21MM2hoTXQ4V0hvNnFtbG5SbHNPRGNJaHhPb0tRWnZ6STE2ajRoamkxTHpoaG1JMFdZM3JmaXpFMHlHSzk0VGZGVWNlOEx4MTYwRk9TWFhMT2ZCQnVR?oc=5",
-"d": "2026-12-06T23:28:33Z",
-"o": 4
+"t": "Más agua para Isla Mujeres: Aguakan invierte más de 30 MDP en nueva planta desmineralizadora",
+"s": "Quinta Fuerza",
+"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaVkwYlFWZVRLWU5BLTVjQndvZnQtXzAtLW11YkdKR0ktclpXWDFfUzBzdTJJSmF3eGJSYVU4VlZiUVR6eklYejVocnROVFYtUlQzU3hzckt5Nml0M0psSHF2WnBfUHZkTHNVbWRkT2Z2Q09TeUgwTzRiS1ZMNlJZcU41eVZQS2lQZFk3b0xZYmg4OGd4M3RLZzJYbGxKNFVNOWVlTERLa2pReUdDOWZiTnQxZ2pkWnJCQzZVQldtREdaUGdhRVZERFJB?oc=5",
+"d": "2026-12-08T03:04:26Z",
+"o": 8
 }
 ]
 },
@@ -325,13 +325,6 @@
 "o": 6
 },
 {
-"t": "Inversión en estudios y asesoría especializada refuerza confianza por compra de AHMSA",
-"s": "Periódico La Voz",
-"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOUNrUF9sREFMZ3RZeEFNc2pnbDRPRmJfUlk2a21wN0JJbm1GcmwzbnlLNjI5UHBSSHg5N1owV05YWHNHMjNxS0l2VHB3a0tHdTZHa2VYci03V0k4RUFRdzh5TjBvT0dMNVJyd3V4YjlqZUdjWmFfN2NVYU9Wb1NxSjNqdW9qMEhNR1UwTHhTbGJhdE8zY2hxaXF2ZUdCbkVpRVE0RFJ3TVN6R1VkZzZZ0gG0AUFVX3lxTFBjV3N3UmZxd0xFZHNoc0QwWWRKS3Ftb2pxdGhkOFNMbVJDWi1sMVlMN05pOGEyenBHZTY3QXd3X1ZjdkJ4em4wQmJqdjRTRU9iNGNXNTFlOVg1aEtEMm1SUkozQm4ySURReTYtU3lGTENhaW9hLUlYX2lwYWgwVVVzc0J6bkh6emJmVmQ4Z1htSEZZTF9DMWZtZm13WDM3UG1NXzJ2cHQ4S2tQYVBRSHo1bVA4ZA?oc=5",
-"d": "2026-12-16T18:17:00Z",
-"o": 3
-},
-{
 "t": "El mayor fabricante de acero del país pondrá “a punto” el corazón de su planta industrial por u$s 35 millones",
 "s": "El Cronista",
 "u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQSGdrcXNqRVFYVTFJbF9vZXF4VU84dVhiQlVodVdOU2NPMlNYbVFGaFJianNSZVU5dWtwaVNfdHh0X3oyQ2NJbnZBLWVQajFsdGw1WlRrT25hVDRwY0J4QWlta0FWeU9xMjg0X3M5M3ZoOUsxVEVIeHdic1NybVNRZU1pbUZfT28tbVZUSUZMNnhSLW9zZ0lDeV9YUUg5LXIzRDhSOUltUGpDV2U5SFBLQVFiejBHVEd5SENfdG9nQVV2N3RJUmY0eXRmdzlZTFh5Tmg0bV8zUFLSAfMBQVVfeXFMTngxQzkzSnlrektYbVpfRUFZTTFlSFI1MUVQM1ZEbURWbE9ib3ZEcWJqdjJlVVJMSVRtSjExQXhsdTJLM3NwVXFNR1ZJdThiVHZvWmUzYlZxX0FWTUlJTlVhTTl5bzZ6UU41VmlGZmFZRHNtdDhCaGxLR1BVTmJFUWp6cFh6djFNYXNyYk1BV0J4SzJ3NW1SdUlFMUZWUXhnelpjRU5zTFhrX2s4aU0xNWxqVm9oYXhSa2FZa2wtOFdtd1FOZF9XMHNPU0MwZlBITzlZMTJhNEV1TzNLdHRhbFIyRUZ1V3ZCcG9jQkZQaFVkS2dR?oc=5",
@@ -352,6 +345,13 @@
 "nombre": "Licitaciones",
 "items": [
 {
+"t": "Culpa CSP a empresas por fracaso en licitación de autos",
+"s": "El Norte",
+"u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVHptT1NocFlJX3FxdlI3WjFJcnpUMksyR3g1U2U4RG1pcTFvYlFrYTlrMUtmNGYyQk5lNG9lVEhjUUprZGlVQXFKZ3hvM2hCaGVHTWZjQ3pXbW9LXzZoWnBPQkNEdkZTSmhOSGliTWpCa3dPV1B3NjdoU01JWGdSS3RaSHNKZXUwUU92RGxKTERUMWM?oc=5",
+"d": "2026-12-17T15:00:00Z",
+"o": 3
+},
+{
 "t": "Preparan licitación de nueva planta de revisión técnica: se instalará en Quillón ó Bulnes",
 "s": "La Discusión",
 "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSlBWck8wcndWa01ReVl0NEdhLThjT2JJbHVqMndjTGlyRmQxUThzdUdwV3R5RDJHUWtwWWVBWjViYmRaUVdsOHJYOERVc1NHdWxTc2JWdUFKMGNpN08tMnFVNHRaVXM5TV9MRDk0ZjB5V2RkSC1qOEwtdGNiRDZVT05xeHJhSFpvS3hPbzUyemdzMU5Jall3UzNaU1ZQR1owaEdud19uQl9QQ2VQWHdJUUtR?oc=5",
@@ -359,10 +359,17 @@
 "o": 7
 },
 {
-"t": "CICSA se retira de licitación de plataforma marina de Pemex -",
-"s": "Petróleo y Energía",
-"u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNd3pwS1ZGM0tHTE5QR3hkOGxGUEZCQl9VTzdQNGdfcEFTQWlDZndkMTFTMF8tQ0RsNGp0eUtOUXZlcTBtRTVFbmxXZDhUUEJyd1BvR1FQcndDVVdkblU4eV9MYmJxazN4S1gtZlNNUHNPXy1ZS0t0ZWg4MXdJTGVlNEZWdDRQcllZUzVLVk5nVXROY20zRGw1bktBLTFpQWczcEtualk4V3gxWmpn?oc=5",
-"d": "2026-12-13T15:19:19Z",
+"t": "Más de 13.5 mmdd, costo operación de Pemex al país en 2026",
+"s": "Unomásuno",
+"u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaUo0WU1HZ1pZS19KRS1VdmZJa05EVFVxQ0QzUGZRMm1mbjI1aFQtbF9yY09VZk9ZMzl3ak11Q0RnXzFXSGwwcnZ6N1Z2UlRNajRVTmppNGVaUE1ISGhTQkxUYlY4ZHVkUzJIbXJGV1hub2p0OUN0QkNjUUd6RnZubFBhSkF6ZEtnTTdQcU5oc25LaDdRTUYw?oc=5",
+"d": "2026-12-15T17:18:58Z",
+"o": 3
+},
+{
+"t": "CFE modifica contratos de obras de transmisión ante dudas sobre financiamiento bancario",
+"s": "BNamericas",
+"u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbHV1VkVQMERsQUREdE1ZNjhCS2RKZlA1b0czVC1fa0ZvT3V5QWdfNlVXbVV5eEVnUnc4WTRodDdhbE5CMmZCLXZNQUJZc2tuSkFTMExTVVp6bGdjc2c4bGFnN2FwdlVIQktsekJXOFBqdjhHQkhHbzN2bXJtQWlMUVBnTTQ2ZFZTYjZ1QVoxYmUzVE03Y3Rfd0JsdXZPRDRhSmgxdFZ2OGYxcmlkbHpCN2NGOU1BWXdGMHY0VHZfT2E5Z1FBMHJR?oc=5",
+"d": "2026-12-15T11:37:31Z",
 "o": 3
 },
 {
@@ -407,6 +414,13 @@
 "nombre": "Empresas del sector",
 "items": [
 {
+"t": "First Majestic compra Endeavour por 2,600 mdd y busca convertirse en el mayor productor de plata de México",
+"s": "Expansión",
+"u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNMHdWdFVaNE50bElOWkJMeXlRbDZCTlQzTXY4LVBwMkx6dFZseEZGVElLSjBZbjE5U0JkTmdKTTV0V0cwRGY4RVVOQ05XNXZnaG1KTXBZX1Y5ZHJEaF9jWTJxdXdaM0VLTlExZmswVEo5c01pZ1BETFA5ZHRBV0R0ZVRSeW1qdmZiU1F6RjNESUJJUHJCNzZCcVdndnI4dTRzVGtN0gGwAUFVX3lxTE5TS2QtWmdYY2hIa0gybjhzamtwTmljRkpaUXZMdGo3OXpDMTNtYU9zQm5OOGF0MFYwcFQ3aXJBN3NJc0g5S0diWmtGcE5oX3hzMkt5M2I2R0dIYmZIcXVzN0VkMHdhNFRNZHEzTnpJOTdqUzdjTF9MT0doUUlpd3dZY3l4M1BlX3BBdkhDcVVGc3pfR05ZOVpSRjlqQWViWHgyTWRnRzVzbHJNQ3hlVEVw?oc=5",
+"d": "2026-12-17T20:51:00Z",
+"o": 3
+},
+{
 "t": "First Majestic presume expansión minera mientras sigue huelga en Tayoltita",
 "s": "El Siglo de Durango",
 "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdUJleVh2a2V1RmdfYVRadmJqUHZCSkZjSGtzbUQwczhpUUNpUkttN1Y3TGpRRjdHZDlSN3JvM21abDJacktfWGNlSjFfaDlQb0pZdmlveVNleW9XNVlnNnpJYUlTV2dOQmFvZ1JqU19aZzVOQXFINjFtWWI2MkM3b1VHbjd3VHZ5NUZTa013VmdQdnlJY0FmdUdxVVl4M1U5bVZjUWhxS1B2clo4emRVeWVkVDNTVzdUNjhISURUbTlWSzhiRVZz?oc=5",
@@ -433,13 +447,6 @@
 "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOai1KdjRwZng5UC1oRk1PbDFLd2J0cDFrY1c5Z0g3STJYMWtjQVZvQVlpUEpyRGlaTW5BOFFSdk93YUc3cm1QWmpxYUhvQmJHaEFiZXFiR3A3ZkJqM0VDT1lRajNRRnhqOW1MTmU5TDhOV1NNcFMwWV9CTS1JX3ppckpuemIwSDRCUDFiejYxUm9aWC1FTWdCeDBadzZrT1Zpcy15dzlZM3RIUEUtS2g5WURnd0ZXM3d0dDRNWU5aNzh6aGhrQ3luSlE1RDZfNTFySlN6Tw?oc=5",
 "d": "2026-12-15T14:49:43Z",
 "o": 4
-},
-{
-"t": "Renato Catallini: “La industria es empleo de calidad, inversión, desarrollo, educación técnica; es progreso”",
-"s": "El Informante",
-"u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaWNsWW1vYnZRd3IxbnQ4QWxNb3QtZDFzZGZLVGFrY0tQcVRnVjI1QzBUTHZnMzVsMkV2d1dGeFN2T2RXNHJuZ1p1VUdNZkQyclE1dk01STZ5THQ2SC1RRHgtMlkyTmRmdXlNNDFWdnBQZGljaENqVWpENUJHVkdWOVZrX0Q1bG1hM2x6TEhxdlV4d29sUFFHUXZDcDlwckRpalk4Nzk4cVFkOXVrSzJBbkRUbjJBVTR3NWlOd2tlbThVaFRIcFd3ZUZsTUcyYUZiZVE?oc=5",
-"d": "2026-12-14T12:26:58Z",
-"o": 3
 },
 {
 "t": "Ternium invierte U$S 35 millones con miras a garantizar la vida útil de su alto horno al menos hasta 2032",
@@ -473,7 +480,7 @@
 "t": "Nuevo León apuesta por la inversión industrial y la obra pública para generar empleos",
 "s": "Radio Fórmula",
 "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQR0NnZDFHN0dtNE9SYmZnV212MDRkUEtrQzhxTFBzd1IxSW16M3BQa2hYR3pMLXAtcDNOamNJamNYQnVVZWoza0pQUnlvWG9QTHBJZVJFWUxwNkN5alRoSGg2X0lVaHA4eEp4MHpfUFB1Wmg5cXdSOEcyd1pvVUVxODJVemduMEk0S1pwRmNZUGFCZWRKcFlhNFA3WWdTYU1saGxudTJiS2EzcWNyajZUMU80ZGtzZDJyT3I0X2JhN0NaMnd3dmxPOWg3ejUzY0NQUEktSmhOQ25PS2JVRjU40gHkAUFVX3lxTE9DV2JKZHAtRTZOR0VxU24wYmpWeWlWNXdwZGpOa3A2ZGhYNTJTNFB4VmFfS0thcTQzU0hNcnJKWnozVlBYd1NsVzNQQ1JxRlgzUXZFUXpZZUU0WW1DcXVlT29DLTdkMTM0WDB6WmdWaGxyVUVmUTNkMkk0YUQ0dHVTYWZ3enhIaDc4bHEzVUQ3ZnlGS2JTWklBb0c0Mm9maW5jSk9XQ1RwbkdOSFlJSUoxRmt2cVhWMDIweG1XVDhRdE10WlZ6ak9HaVVTWEhjS3VZeGRsUk1Gei1LNmhPQjhQVnByQg?oc=5",
-"d": "2026-12-06T22:15:49Z",
+"d": "2026-12-06T08:00:00Z",
 "o": 4
 },
 {
@@ -634,15 +641,7 @@
 "t": "VinFast acuerda comprar por 370 millones de dólares la planta COMPAS de Nissan y Mercedes-Benz en Aguascalientes",
 "s": "Sociedad Noticias",
 "u": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPanAwSU84dE41dlZWalk4N2cyWHRYRFNOMDFQYnpMMFNJR3V4Y1hucXV3UDdvLVRuOEhSX3liTG1qRUdVdkdWSlVpQzhnWVRfUkF3UXB6bkkwcWdrVnJlZGJRUktmZkVBWDI4T2J6ekFRS3hWWHNoVkdzYk1aQ19EYU4xZXNsUVZyX2lPdmlBb1pwY19vT3FuM2xUMmdDRzBnNjFESkxSR1l1T1U3TUxpbWkzT2hjSzQ5eWsxUmdlM3pNc1NJWVVDcFZUc3VhZlNWb2xlbVN5LTVCWTc2ZWNOZmlhYktYcmFwMXc?oc=5",
-"d": "2026-12-01T13:30:00Z",
-"o": 3,
-"c": 1
-},
-{
-"t": "VinFast afianza compra de la planta COMPAS en Aguascalientes para impulsar su expansión",
-"s": "Autocosmos",
-"u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNWkxUYlFQaDU3cnNnbTJ3bE4yRjZIUWNUNDZjNWxGRHZlM0JKZ09PNmVhSENfZFNEZlFQdkpxblJOOVZCUFZsOExnRXZXc2VYSUplWmtnamtWSVNGS1UxdXIxU3JVcXFpSGs3N2lDYVJjWVJ1dHF2WF93R09vcVJESlAyUFI0ZTdZUDhseTJBSjk2bDhENWRQdlUtSFFqaFAzWHhhbnpYdkk2elRvTTJxSjVvTmN0a085RnQzaWhqTF9DXzlZaUFQVloxUWZ4QQ?oc=5",
-"d": "2026-11-30T08:00:00Z",
+"d": "2026-12-01T08:00:00Z",
 "o": 3,
 "c": 1
 },
@@ -655,9 +654,25 @@
 "c": 1
 },
 {
+"t": "VinFast afianza compra de la planta COMPAS en Aguascalientes para impulsar su expansión",
+"s": "Autocosmos",
+"u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNWkxUYlFQaDU3cnNnbTJ3bE4yRjZIUWNUNDZjNWxGRHZlM0JKZ09PNmVhSENfZFNEZlFQdkpxblJOOVZCUFZsOExnRXZXc2VYSUplWmtnamtWSVNGS1UxdXIxU3JVcXFpSGs3N2lDYVJjWVJ1dHF2WF93R09vcVJESlAyUFI0ZTdZUDhseTJBSjk2bDhENWRQdlUtSFFqaFAzWHhhbnpYdkk2elRvTTJxSjVvTmN0a085RnQzaWhqTF9DXzlZaUFQVloxUWZ4QQ?oc=5",
+"d": "2026-11-30T08:00:00Z",
+"o": 3,
+"c": 1
+},
+{
 "t": "VinFast comprará planta de Nissan en Aguascalientes por 370 millones de dólares",
 "s": "Sistema Mexiquense",
 "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNUzYtZEhNNXdKd19YS0NmU193cFZuVTJVQ3RiZnIxRnlINU03XzV5cGg1dmhOYXVkY3ZzZzJJb1E3LWFuajIxUHVDQVlOQXhvQUlNajZNQzBBRFN3cFdSX3BHQ01PNExlaEptV0daRnlWNnU4MXZXNTdMTnBQQS1FZXFCTjRqcTc3YUJUaEk3cHpIREtHUWJVYnQ4VGJXRXhzR1h1VXBPVEZxM0FPWE1KLURRMDJHdHU2LVNQSVR1RVZITkFBVFZBUFF2SG80N19FTTNlMmZSTXoxQQ?oc=5",
+"d": "2026-11-30T08:00:00Z",
+"o": 3,
+"c": 1
+},
+{
+"t": "VinFast adquirirá planta de Mercedes-Benz y Nissan en Aguascalientes por 370 millones de dólares",
+"s": "MexicoIndustry",
+"u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOY0w1aFBTdlo1OE5GcHlCSGFJMDN0eXlsOVBwODF0dEJ4RTFXd3hTYzh4cEpZVWxMb3R3c3ZHVjdzZUtmV3U3YXhEbE1yd1ZnZ2NQc0VSdlVNSWluRFQ5QnVQdFNiUzNQdXdZamEtN0FEY1NGVllON1NuN1U5dmZKQkFrc3J0dUNOaWt2aEt1OXBCZ0hBNXNid0FsdnEyQ3EyNDZnbDM5WGlGUGdMM19paFFia3A4MUpOX0djeW1JOXZDSld2emNOZXBCZw?oc=5",
 "d": "2026-11-30T08:00:00Z",
 "o": 3,
 "c": 1
