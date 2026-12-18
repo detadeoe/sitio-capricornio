@@ -366,19 +366,54 @@ function render(cont,opts){
   // consola de mando
   const co=grupo(q,1.9,0,zH+3.2);cyl(.06,1.6,'#2b2f36',0,.8,0,null,co);box(.7,.9,.35,'#c3c7cc',0,1.8,0,co);box(.5,.3,.02,'#1f2328',0,1.95,.18,co);
   ANIM.push(t=>{fp.rotation.z+=.012;car.position.z=bz0+1.4+(bl-3)*(.5+.5*Math.sin(t/7000+f))});}
- function fresatitan(g,w,d){const f=(fase+=.9),V='#5f8f7a',VO='#3f6a58';
-  // placas de piso con ranuras en T
-  [-1,1].forEach(k=>{const z=k*d*.22;box(w*.55,.95,d*.4,'#6f7a76',-w*.18,.47,z,g);for(let i=0;i<7;i++)box(w*.53,.02,.06,'#2b2f36',-w*.18,.96,z-d*.17+i*d*.057,g)});
-  const pz=box(1.8,1.3,1.6,'#7c5a2a',-w*.25,1.6,-d*.15,g);
-  // bancada de la columna
-  box(1.6,.35,d*.9,VO,w*.33,.17,0,g);[-.45,.45].forEach(x=>box(.14,.06,d*.88,metal('#d5d9de'),w*.33+x,.38,0,g));
-  const col=grupo(g,w*.33,0,0);box(1.7,5.6,1.8,V,0,3.2,0,col);box(1.8,.2,1.9,VO,0,6.05,0,col);for(let i=0;i<8;i++)box(.1,.1,.1,'#e8e8e8',.72,.8+i*.5,-.55,col);
-  box(.06,4.2,.3,'#2b2f36',.72,2.6,.4,col);                                             // escala y guía
-  const cab=grupo(col,0,3,0);box(2,1.4,1.5,V,-.4,0,0,cab);box(.5,.5,.5,'#2b2f36',.5,.3,.5,cab);
-  const ram=grupo(cab,0,0,0);box(1.6,.6,.6,VO,-1.5,0,0,ram);const hu=cyl(.2,.5,metal('#c9ced4'),-2.5,0,0,'x',ram);
-  const pe=grupo(col,1.1,0,.9);cyl(.04,2,'#2b2f36',0,1.6,0,null,pe);box(.6,.8,.25,'#d9dce0',0,2.4,0,pe);box(.45,.3,.02,'#33d17a',0,2.5,.13,pe);
-  box(.9,1.8,.7,'#d9dce0',w*.45,.9,d*.42,g);box(.6,.3,.02,'#1f2328',w*.45,1.4,d*.42+.36,g);   // gabinete eléctrico
-  ANIM.push(t=>{col.position.z=Math.sin(t/6000+f)*d*.3;cab.position.y=3+Math.sin(t/4200+f)*.9;ram.position.x=-.4*(.5+.5*Math.sin(t/2500+f));hu.rotation.x+=.3})}
+ function fresatitan(g,w,d){const f=(fase+=.9),V='#5f8f7a',VO='#3f6a58',AM='#F2B705',NG='#1d1f23';
+  const ac=metal('#c9ced4');
+  // ===== placas de piso con ranuras en T y la pieza (carcasa) con su barreno =====
+  [-1,1].forEach(k=>{const z=k*d*.22;box(w*.56,.95,d*.42,'#6f7a76',-w*.18,.47,z,g);for(let i=0;i<8;i++)box(w*.54,.025,.07,'#2b2f36',-w*.18,.96,z-d*.19+i*d*.054,g);
+   for(let i=0;i<4;i++)box(.05,.6,.05,'#9aa0a8',-w*.43+i*w*.17,.6,z+d*.205,g)});
+  const pz=grupo(g,-w*.22,0,0);
+  {const cuerpo=box(2.6,2.2,3.2,'#7c6040',0,2.05,0,pz);box(2.8,.25,3.4,'#6b5236',0,.98,0,pz);
+   const aro=new THREE.Mesh(new THREE.TorusGeometry(.62,.16,14,36),metal('#b9bfc6'));aro.rotation.y=Math.PI/2;aro.position.set(1.31,2.15,0);pz.add(aro);
+   const hueco=new THREE.Mesh(new THREE.CircleGeometry(.6,32),mat('#1b1d21'));hueco.rotation.y=Math.PI/2;hueco.position.set(1.32,2.15,0);pz.add(hueco);
+   [-1,1].forEach(s=>[-1,1].forEach(t=>{box(.35,.25,.5,'#3a3e44',s*1.25,1.1,t*1.5,pz);cyl(.05,.5,'#c9ced4',s*1.25,1.35,t*1.5,null,pz)}));   // bridas de sujeción
+   box(.3,.6,3.2,'#6b5236',-1.2,2.6,0,pz)}
+  // ===== bancada (runway) de la columna con guías, cremallera y cubiertas telescópicas =====
+  const bx=w*.3;box(2.4,.45,d*.96,VO,bx,.22,0,g);[-.62,.62].forEach(x=>box(.22,.12,d*.94,ac,bx+x,.5,0,g));box(.08,.1,d*.94,metal('#8d939b'),bx-.2,.52,0,g);
+  for(let i=0;i<10;i++)box(1.5,.08,.08,'#2b2f36',bx,.48,-d*.47+i*d*.104,g);
+  // ===== columna móvil =====
+  const col=grupo(g,bx,0,0);
+  box(2.2,.5,2.6,VO,0,.75,0,col);box(1.9,6.2,2,V,0,3.9,0,col);box(2,.25,2.1,VO,0,7.1,0,col);
+  box(.5,5.6,.5,'#4c7a66',.95,3.8,-.85,col);                                                    // caja del contrapeso
+  [-.55,.55].forEach(z=>box(.12,5.6,.14,ac,-.97,3.9,z,col));                                       // guías verticales
+  box(.9,.6,.9,'#4b5563',0,7.5,.3,col);cyl(.3,.6,'#5b6473',.55,7.5,.3,'x',col);                    // motor de elevación
+  for(let i=0;i<16;i++){box(.45,.05,.05,'#d0d3d6',1,.9+i*.36,.95,col)}[0,.42].forEach(o=>box(.05,5.9,.05,'#d0d3d6',.78+o,3.8,.95,col));   // escalera
+  const ca=grupo(col,1.02,0,-.2);for(let i=0;i<18;i++)box(.16,.18,.26,NG,0,1+i*.3,0,ca);           // cadena portacables vertical
+  // ===== cabezal con carnero (ram), husillo y herramienta =====
+  const cab=grupo(col,0,3.2,0);
+  box(2.3,1.7,2.3,V,-.55,0,0,cab);box(2.32,.12,2.32,VO,-.55,.88,0,cab);box(.9,.8,.9,'#4b5563',-.4,1.3,.3,cab);cyl(.34,.9,'#5b6473',-.4,1.3,-.35,'z',cab);  // motor principal
+  for(let i=0;i<6;i++)box(.03,.5,.6,'#3e4a5c',-.75+i*.12,1.3,.3,cab);
+  const ram=grupo(cab,0,0,0);box(2.4,.75,.75,'#6f9a87',-2.2,0,0,ram);box(.1,.8,.8,VO,-3.35,0,0,ram);
+  const hus=grupo(ram,-3.45,0,0);{const h1=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.7,24),ac);h1.rotation.z=Math.PI/2;h1.position.x=-.35;hus.add(h1);
+   const bar=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,1.4,20),metal('#e1e5ea'));bar.rotation.z=Math.PI/2;bar.position.x=-1.3;hus.add(bar);
+   const ins=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,.08),mat(AM));ins.position.set(-1.95,.17,0);hus.add(ins);
+   const ins2=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,.08),mat(AM));ins2.position.set(-1.95,-.17,0);hus.add(ins2)}
+  // plataforma del operador con barandal amarillo y consola
+  const pla=grupo(cab,.6,-.95,1.35);box(1.8,.08,1.2,'#5f656b',0,0,0,pla);
+  [[-.9,0],[.9,0]].forEach(([x])=>{box(.05,1.05,.05,AM,x,.52,.58,pla);box(.05,1.05,.05,AM,x,.52,-.58,pla)});box(1.85,.06,.06,AM,0,1.05,.58,pla);box(.06,.06,1.2,AM,.9,1.05,0,pla);box(.06,.06,1.2,AM,-.9,1.05,0,pla);box(1.85,.06,.06,AM,0,.55,.58,pla);
+  const con=grupo(pla,-.5,0,.2);cyl(.04,.9,'#2b2f36',0,.45,0,null,con);box(.55,.45,.22,'#d9dce0',0,1.05,0,con);box(.42,.25,.02,new THREE.MeshBasicMaterial({color:'#4cc38a'}),0,1.1,.12,con);
+  // luz de trabajo, refrigerante y rebaba
+  const lz=new THREE.PointLight('#fff2d6',1.2,7,1.6);lz.position.set(-3.2,.6,.6);cab.add(lz);
+  const ref=cyl(.025,.8,'#9fe0ff',-3.6,-.3,.3,null,cab);ref.rotation.z=.6;ref.material.transparent=true;ref.material.opacity=.6;
+  const reb=[];for(let i=0;i<16;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(.05,.015,.03),metal('#d9c39a'));g.add(c);reb.push({c,a:Math.random()*6.28,v:.5+Math.random()})}
+  // cadena portacables horizontal y gabinete eléctrico
+  const chb=grupo(g,bx+1.35,.55,0);const ch=[];for(let i=0;i<22;i++){const e=box(.24,.16,.3,NG,0,0,0,chb);ch.push(e)}
+  box(1,2,.8,'#d9dce0',w*.46,1,d*.43,g);box(.7,.35,.02,'#1f2328',w*.46,1.5,d*.43+.41,g);box(.15,.15,.02,'#33d17a',w*.46+.25,1.85,d*.43+.41,g);
+  ANIM.push(t=>{const zc=Math.sin(t/7000+f)*d*.04;col.position.z=zc;
+   const ciclo=(t/9000+f)%1, entra=ciclo<.45?ciclo/.45:ciclo<.55?1:1-(ciclo-.55)/.45;   // avanza dentro del barreno y regresa
+   cab.position.y=3.2+Math.sin(t/12000+f)*.08-1.05;ram.position.x=-.2-entra*1.1;hus.rotation.x=t/60;
+   const corta=entra>.6;lz.intensity=corta?1.6:.6;ref.visible=corta;
+   const hx=bx-.55-2.2-3.45-.2-entra*1.1-1.9;reb.forEach((p,i)=>{p.c.visible=corta;const k=((t/500*p.v)+i/16)%1;p.c.position.set(hx+Math.cos(p.a)*k*.6+.4,cab.position.y-.1-k*1.6,zc+Math.sin(p.a)*k*.8);p.c.rotation.set(t/100+i,i,t/80)});
+   ch.forEach((e,i)=>{const L2=d*.45,pz2=zc;const u=i/21;const x=0,zz=-L2+u*(L2+pz2)*1.0;e.position.set(0,.12+(u>0.92?(u-.92)*3:0),Math.min(zz,pz2))})})}
  function mesa(g,w,d){const q=grupo(g,-w*.1,0,0);box(5.5,.16,2.6,metal('#6b7077'),0,.95,0,q);[-1,1].forEach(x=>[-1,1].forEach(z=>box(.16,.9,.16,'#3a3e44',x*2.5,.45,z*1.1,q)));box(5.2,.08,2.3,'#3a3e44',0,.25,0,q);
   box(.4,.25,.35,'#2f5f9e',2.4,1.15,.9,q);box(2.4,.2,.5,'#8d939b',-.8,1.13,-.3,q);
   const c=mat('#C0262D');c.transparent=true;c.opacity=.8;box(.06,1.9,2.4,c,w*.42,.95,0,g);box(2.2,1.9,.06,c,w*.32,.95,-d*.42,g);
@@ -584,7 +619,11 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
  O.addEventListener('end',()=>{moviendo=false;box0.classList.remove('mov')});
  // panel
  let SEL=null;
- function abrir(m){if(SEL)SEL.el.classList.remove('sel');SEL=m;m.el.classList.add('sel');const c=ST[m.st][1],i=m.info||{};
+ let VOLVER=null;
+ function acercar(m){if(!VOLVER)VOLVER={p:C.position.clone(),t:O.target.clone()};const cx=m.x+m.w/2,cz=m.z+m.d/2,s2=Math.max(m.w,m.d),tg=new THREE.Vector3(cx,1.4,cz);
+  const dir=C.position.clone().sub(O.target);dir.y=0;if(dir.lengthSq()<.01)dir.set(0,0,-1);dir.normalize();const dist=Math.max(7,s2*1.05+3);
+  const to=tg.clone().add(dir.multiplyScalar(dist));to.y=Math.max(4.5,s2*.55+3.2);if(cv.clientWidth<700){tg.y-=1.2}ir(to,tg,1100)}
+ function abrir(m){if(SEL)SEL.el.classList.remove('sel');SEL=m;m.el.classList.add('sel');acercar(m);const c=ST[m.st][1],i=m.info||{};
   pc.innerHTML='<span class="mp-st" style="--c:'+c+'"><i></i>'+ST[m.st][0]+'</span><h3>'+esc(m.n)+'</h3>'+
    (i.ot?'<div class="mp-k">Trabajo</div><div class="mp-job"><b>OT '+esc(i.ot)+'</b>'+(i.cli?' · '+esc(i.cli):'')+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+(i.ent?'<p>Entrega: '+esc(i.ent)+'</p>':'')+'</div>':
     '<p class="mp-d">'+(m.t==='nave'?'Área de acceso.':m.pad?'Sin trabajo asignado.':'Área de apoyo.')+'</p>')+
@@ -592,7 +631,7 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
    (m.pad&&!i.ot?'<p class="mp-d" style="margin-top:14px">Cuando se asignen las OT a cada máquina, aquí aparecerá el trabajo, quién lo hace y su fecha de entrega.</p>':'');
   pc.insertAdjacentHTML('beforeend','<button class="mp-cl" type="button">Cerrar</button>');pc.querySelector('.mp-cl').onclick=cerrarPn;
   pn.classList.add('on')}
- function cerrarPn(){pn.classList.remove('on');if(SEL)SEL.el.classList.remove('sel');SEL=null}
+ function cerrarPn(){pn.classList.remove('on');if(SEL)SEL.el.classList.remove('sel');SEL=null;if(VOLVER){ir(VOLVER.p,VOLVER.t,1100);VOLVER=null}}
  box0.querySelector('.mp-x').onclick=cerrarPn;['pointerdown','touchstart'].forEach(ev=>box0.querySelector('.mp-x').addEventListener(ev,e=>{e.stopPropagation()},{passive:true}));
  box0.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarPn()});
  const rc=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
@@ -604,7 +643,7 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
  function pos(t){const a=cv.clientWidth/Math.max(1,cv.clientHeight),v=VIS[VI],k=(a<1?Math.min(1.7,1/a*.78):(a>1.25?.78:1))*(a<1&&VI==='todo'?1.35:v.s);return t==='top'?[v.cx,(a<1?78:92)*(VI==='oleo'?Math.max(1,k*.85):PD/D*(a<1?1.5:1.05)),v.cz-.01]:[v.cx-v.ox*k*.8,48*k,v.cz-(VI==='oleo'?D:PD*.6)/2-44*k]}
  function centro(){return new THREE.Vector3(VIS[VI].cx,0,VIS[VI].cz)}
  let VT='3d';
- function ir(to,tg){const fp=C.position.clone(),ft=O.target.clone(),t0=performance.now();anim=n=>{const k=Math.min(1,(n-t0)/600),e=k<.5?2*k*k:1-(-2*k+2)**2/2;C.position.lerpVectors(fp,to,e);O.target.lerpVectors(ft,tg,e);if(k>=1)anim=null}}
+ function ir(to,tg,ms){const fp=C.position.clone(),ft=O.target.clone(),t0=performance.now();anim=n=>{const k=Math.min(1,(n-t0)/(ms||600)),e=k<.5?2*k*k:1-(-2*k+2)**2/2;C.position.lerpVectors(fp,to,e);O.target.lerpVectors(ft,tg,e);if(k>=1)anim=null}}
  box0.querySelector('[data-g=v]').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));VT=b.dataset.v;ir(new THREE.Vector3(...pos(VT)),centro())};
  box0.querySelector('[data-g=n]').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));VI=b.dataset.n2;ir(new THREE.Vector3(...pos(VT)),centro())};
  box0.querySelector('[data-k=nom]').onclick=e=>{nombres=!nombres;e.currentTarget.classList.toggle('on',nombres)};
