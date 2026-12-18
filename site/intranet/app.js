@@ -154,7 +154,7 @@ function open(a){
  area(a);
 }
 // Mapa de planta: lo primero que ve quien entra (Dirección y las áreas de esta lista)
-var MAPA_DEPTOS=['ingenieria','calidad'];
+var MAPA_DEPTOS=['ingenieria','calidad','rh'];
 function mapaPlanta(){
  $('view').innerHTML='<div class="top"><div><div class="mono">Planta</div><h2>Mapa de <em>planta</em></h2></div></div><div id="mapaBox"></div>';
  var go=function(){if(CUR!=='mapa')return;sb.rpc('intra_mapa_estado').then(function(r){if(CUR!=='mapa')return;try{MAPA.render($('mapaBox'),{estado:r.data||{}})}catch(e){$('mapaBox').innerHTML='<div class="empty">No se pudo abrir el mapa en este equipo: '+esc(e.message||String(e))+'</div>'}})};

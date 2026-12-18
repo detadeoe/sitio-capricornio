@@ -207,6 +207,10 @@ async function asignacionesHTML(t,box,own,reabrir){asigCss();
    var u=await sb.from('intra_asignaciones').update({activo:false,terminado:new Date().toISOString()}).eq('id',a.id);if(u.error)return err(u.error);await nota('trabajo',t.id,'sistema','Terminó en '+maqN(a.maquina)+'.');reabrir&&reabrir()}};
 }
 
+async function refaDeOT(t,box){var r=await sb.rpc('ref_cots_ing2');var L=(r.data||[]).filter(function(c){return c.ot_id===t.id});if(!L.length){box.innerHTML='';return}
+ var E={enviada:'Enviada',autorizada:'Autorizada',rechazada:'No autorizada',surtida:'Surtida',borrador:'Borrador'};
+ box.innerHTML='<div style="margin:14px 0 6px;font-weight:700">Refacciones para esta OT</div>'+L.map(function(c){return'<div class="asg"><span style="flex:1"><b>Cotización '+esc(c.numero)+'</b> · '+fd(c.fecha)+' · '+(c.partidas||[]).length+' partida(s) · $'+Number(c.total||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})+' sin IVA'+(c.fecha_entrega?' · entrega '+fd(c.fecha_entrega):'')+'</span><span class="st '+(c.estatus==='autorizada'||c.estatus==='surtida'?'ac':c.estatus==='rechazada'?'re':'ab')+'">'+(E[c.estatus]||c.estatus)+'</span></div>'}).join('')+'<p class="dim">Se ven completas en la pestaña Refacciones.</p>'}
+
 // ---------- render principal ----------
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
@@ -578,7 +582,7 @@ async function nota(tipo,id,clase,texto){return sb.from('intra_comentarios').ins
 async function abrirArchivo(p){var u=await sb.storage.from('intranet').createSignedUrl(p,60);if(u.error)return err(u.error);A.log('descarga',p);window.open(u.data.signedUrl,'_blank','noopener')}
 function verCot(id){
  var x=MIS.filter(function(c){return c.id===id})[0];if(!x)return;var own=mio(x);
- var o=modal('<div class="mono">Cotización</div><h3>'+esc(x.folio)+'</h3>'+
+ var o=modal('<div class="mono">Cotización '+esc(x.folio)+'</div><h3>'+esc(x.descripcion||x.folio)+'</h3><p class="dim" style="margin:-4px 0 10px">'+esc(cliN(x.cliente_id))+'</p>'+
   '<div class="kv"><div>Cliente</div><div>'+esc(cliN(x.cliente_id))+'</div><div>Descripción</div><div>'+esc(x.descripcion)+'</div>'+
   '<div>Monto</div><div>'+mx(x.monto,x.moneda)+'</div><div>Fecha</div><div>'+fd(x.fecha)+'</div><div>Ingeniero</div><div>'+esc(quien(x.owner))+'</div>'+
   '<div>Estatus</div><div><span class="st '+(x.estatus==='abierta'?'ab':x.estatus==='aceptada'?'ac':'re')+'">'+x.estatus+'</span>'+(x.estatus==='abierta'?' <span class="dim">· '+dias(x.fecha)+' días sin respuesta</span>':'')+'</div>'+
@@ -735,9 +739,9 @@ function verTrab(id,byId){
   (own?'<button class="btn ghost sm" id="wE">Corregir datos</button>':'')+(own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
   '<div class="acts" style="justify-content:flex-start"><button class="btn sm" id="wIso">📁 Expediente ISO (F-PLA-007)</button></div>'+
-  '<div id="wAsg"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
+  '<div id="wAsg"></div><div id="wRef"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
- var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);
+ var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);refaDeOT(t,q('wRef'));
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
  if(q('wIso'))q('wIso').onclick=function(){if(window.ISO)ISO.expediente(A,t)};
