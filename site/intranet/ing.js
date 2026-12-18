@@ -215,7 +215,7 @@ async function refaDeOT(t,box){var r=await sb.rpc('ref_cots_ing2');var L=(r.data
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Ingeniería</h2></div></div>'+
-  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos (OT)'],['iso','Expedientes ISO'],['refa','Refacciones'],['mapa','Mapa'],['hist','Historial 2019–2025'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
+  '<div class="tabs" id="itabs">'+[['cot','Cotizaciones'],['trab','Trabajos (OT)'],['planos','Planos'],['iso','Expedientes ISO'],['refa','Refacciones'],['mapa','Mapa'],['hist','Historial 2019–2025'],['cli','Clientes'],['doc','Documentos']].concat(A.esDir()?[['ind','Indicadores']]:[]).map(function(t){
    return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="ifil"></div><div id="ibody"></div>';
  $('itabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  if(window.REFA&&REFA.badgeIng)REFA.badgeIng(A);
@@ -228,6 +228,7 @@ async function render(api){
  if(TAB==='ind')return indicadores();
  if(TAB==='hist')return historial();
  if(TAB==='mapa')return mapa();
+ if(TAB==='planos')return planos();
  if(TAB==='iso'){if(window.ISO)return ISO.lista(A,$('ibody'),A.esDir()?'Expediente ISO (F-PLA-007) de cada OT. Toque una OT para ver, subir o llenar sus documentos; marque varias para descargarlas en un ZIP con una carpeta por OT.':'Expediente ISO (F-PLA-007) de sus OT. Toque una OT para subir o llenar sus documentos.');return}
  if(TAB==='refa'){if(window.REFA)return REFA.paraIng($('ibody'),A);$('ibody').innerHTML='<div class="empty">No disponible.</div>';return}
  $('ibody').innerHTML='<p class="dim" style="margin:-6px 0 12px">'+(A.esDir()?'Dirección ve las carpetas de todo el personal del área.':'Solo usted y Dirección pueden ver esta carpeta.')+'</p><div id="docs"></div>';A.docs();
@@ -235,7 +236,7 @@ async function render(api){
 
 // ---------- filtros por año / ingeniero y búsqueda exacta ----------
 function filtros(){
- if(TAB==='cli'||TAB==='doc'||TAB==='mapa'||TAB==='refa'||TAB==='iso'){$('ifil').innerHTML='';return}
+ if(TAB==='cli'||TAB==='doc'||TAB==='mapa'||TAB==='planos'||TAB==='refa'||TAB==='iso'){$('ifil').innerHTML='';return}
  var y=new Date().getFullYear(),ys=[];for(var i=y;i>=2019;i--)ys.push(String(i));
  $('ifil').innerHTML='<div class="fbar"><label>Año</label><select class="inp" id="fA"><option value="todos">Todos los años</option>'+ys.map(function(v){return'<option'+(v===ANIO?' selected':'')+'>'+v+'</option>'}).join('')+'</select>'+
   (A.esDir()?'<label style="margin-left:8px">Ingeniero</label><select class="inp" id="fI"><option value="todos">Todos</option>'+INGS.map(function(x){return'<option value="'+x.user_id+'"'+(x.user_id===ING?' selected':'')+'>'+esc(x.nombre)+'</option>'}).join('')+'</select>':'')+
@@ -739,9 +740,9 @@ function verTrab(id,byId){
   (own?'<button class="btn ghost sm" id="wE">Corregir datos</button>':'')+(own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
   '<div class="acts" style="justify-content:flex-start"><button class="btn sm" id="wIso">📁 Expediente ISO (F-PLA-007)</button></div>'+
-  '<div id="wAsg"></div><div id="wRef"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
+  '<div id="wAsg"></div><div id="wPla"></div><div id="wRef"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
- var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);refaDeOT(t,q('wRef'));
+ var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);refaDeOT(t,q('wRef'));planosDeOT(t,q('wPla'),own);
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
  if(q('wIso'))q('wIso').onclick=function(){if(window.ISO)ISO.expediente(A,t)};
@@ -754,6 +755,115 @@ function verTrab(id,byId){
  if(q('wT'))q('wT').onclick=function(){if(confirm('¿Marcar la OT '+t.ot+' como terminada/entregada hoy?'))upd({estatus:'terminado',terminado_en:hoy()},'Trabajo terminado y entregado.')()};
  if(q('wF'))q('wF').onclick=function(){var f=prompt('Nueva fecha de entrega (AAAA-MM-DD):',t.fecha_entrega);if(!f||!/^\d{4}-\d{2}-\d{2}$/.test(f))return;var m=prompt('¿Motivo del cambio de fecha?')||'';upd({fecha_entrega:f},'Fecha de entrega cambiada de '+fd(t.fecha_entrega)+' a '+fd(f)+(m?' — '+m:''))()};
  if(q('wC'))q('wC').onclick=upd({compartida:!t.compartida});
+}
+
+// ---------- Planos: uno o muchos por OT; se detecta OT, cliente, máquina, número y revisión; versiones por número de plano ----------
+var OTP=null,PZ=['VASTAGO','CAMISA','TAPA','PISTON','EMBOLO','BRIDA','EJE','FLECHA','BUJE','CILINDRO','ENGRANE','PERNO','BASE','SOPORTE','HORQUILLA','OJO','GLAND','CABEZAL','PLACA','CARCASA','RUEDA','POLEA','MANGA','ANILLO','ESTRUCTURA','BASTIDOR','TAMBOR'];
+async function otsPlanos(f){if(OTP&&!f)return OTP;var r=await sb.rpc('intra_ots_planos');OTP=r.data||[];return OTP}
+function pcss(){if(document.getElementById('plaCss'))return;var st=document.createElement('style');st.id='plaCss';st.textContent=
+ '.pl-t{width:100%;border-collapse:collapse;font-size:.84rem}.pl-t th{text-align:left;color:var(--tx3);font-size:.7rem;text-transform:uppercase;padding:6px}.pl-t td{padding:6px;border-top:1px solid var(--line);vertical-align:top}'+
+ '.pl-t .inp{padding:6px 8px;font-size:.84rem;min-width:0;width:100%}.pl-ok{color:#86EFAC;font-size:.72rem}.pl-w{color:#FDE047;font-size:.72rem}.pl-v{display:inline-block;background:var(--card2);border-radius:6px;padding:1px 6px;font-size:.72rem;font-weight:700;margin-left:4px}'+
+ '.pl-r{display:flex;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer}.pl-r:hover{background:var(--card2)}.pl-i{width:34px;height:34px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font-size:.62rem;font-weight:800;color:var(--or);flex:none}'+
+ '.pl-g{margin:14px 0 4px;font-weight:800}.pl-g span{color:var(--tx3);font-weight:600;font-size:.8rem;margin-left:6px}';document.head.appendChild(st)}
+function extDe(n){var m=String(n).match(/\.([a-z0-9]{2,5})$/i);return m?m[1].toUpperCase():'ARCH'}
+function detectaPlano(f,txt,ots,fijo){
+ var base=f.name.replace(/\.[^.]+$/,''),B=base.replace(/[_]+/g,' ').replace(/\s+/g,' ').trim(),T=String(txt||'').replace(/\s+/g,' '),o={how:[]};
+ // OT: la de la OT abierta; si no, "OT 3667" en el nombre o en el plano, o un número del nombre que sea una OT
+ if(fijo)o.t=fijo;else{var c=[],m,re=/\bO\.?\s*T\.?\s*[-#:N°º.o]*\s*(\d{3,6})/gi;while((m=re.exec(B)))c.push([m[1],'nombre']);re.lastIndex=0;while((m=re.exec(T)))c.push([m[1],'plano']);
+  (B.match(/\b\d{3,6}\b/g)||[]).forEach(function(n){c.push([n,'nombre'])});
+  for(var i=0;i<c.length&&!o.t;i++){var x=c[i];var hit=ots.filter(function(t){return String(t.ot).replace(/\D/g,'')===x[0]});if(hit.length){hit.sort(function(a,b){return(a.estatus==='terminado')-(b.estatus==='terminado')});o.t=hit[0];o.how.push('OT por el '+x[1])}}}
+ // revisión
+ var rv=B.match(/\b(?:REV(?:ISION|ISIÓN)?|R)\.?\s*[-_:#]?\s*([A-Z]|\d{1,2})\b/i)||T.match(/\bREV(?:ISI[OÓ]N)?\.?\s*[:#-]?\s*([A-Z]|\d{1,2})\b/i);o.rev=rv?rv[1].toUpperCase():'';
+ // número de plano: del cuadro de datos del plano o del nombre del archivo
+ var np=T.match(/(?:N[°ºo]\.?\s*(?:DE\s*)?(?:PLANO|DIBUJO)|PLANO\s*N[°ºo]?\.?|DWG\.?\s*(?:N[°ºo]|NO)\.?|DRAWING\s*(?:N[°ºo]|NO|NUMBER)\.?|PART\s*(?:N[°ºo]|NO|NUMBER)\.?)\s*[:#]?\s*([A-Z0-9][A-Z0-9\-_.\/]{2,30})/i);
+ var limpioB=B.replace(/\b(?:REV(?:ISION|ISIÓN)?|R)\.?\s*[-_:#]?\s*([A-Z]|\d{1,2})\b/ig,'').replace(/\bO\.?\s*T\.?\s*[-#:N°º.o]*\s*\d{3,6}\b/ig,'').replace(o.t?new RegExp('\\b'+String(o.t.ot).replace(/\D/g,'')+'\\b','g'):/$^/,'').replace(/\s*[-–]+\s*$/,'').replace(/^\s*[-–]+\s*/,'').replace(/\s{2,}/g,' ').trim();
+ var cod=limpioB.match(/\b[A-Z]{1,5}[-_ ]?\d{2,6}(?:[-_.]\d{1,4})?\b/i);
+ o.num=np?np[1].replace(/[.\-_]+$/,''):(cod?cod[0].toUpperCase():(limpioB||B));if(cod&&!np)limpioB=limpioB.replace(cod[0],'').replace(/^[\s\-–]+|[\s\-–]+$/g,'');if(np)o.how.push('número del plano');
+ // pieza / título
+ var ti=T.match(/(?:T[IÍ]TULO|DESCRIPCI[OÓ]N|NOMBRE DE LA PIEZA|PIEZA|TITLE|PART NAME)\s*:?\s*([A-ZÁÉÍÓÚÑ0-9][^:]{2,50}?)(?=\s{2,}|\s(?:N[°º]|NO\.|REV|ESC|ESCALA|MATERIAL|FECHA|DIBUJ|SCALE|DWG|CLIENTE|CANT)\b|$)/i);
+ if(ti)o.tit=ti[1].trim();else{var N=normTxt(B+' '+T.slice(0,2000));var k=PZ.filter(function(p){return N.indexOf(p)>=0})[0];o.tit=k?({VASTAGO:'Vástago',PISTON:'Pistón',EMBOLO:'Émbolo'}[k]||k.charAt(0)+k.slice(1).toLowerCase()):(limpioB!==o.num?limpioB:'')}
+ // cliente: el de la OT; si no, el que aparezca en el plano
+ o.cli=o.t?o.t.cliente_id:(T?clienteDe(T.slice(0,3000)):null);if(!o.t&&o.cli)o.how.push('cliente del plano');
+ // máquina: donde está asignada la OT; si no, la que mencione el plano
+ o.maq=o.t&&o.t.maquinas&&o.t.maquinas[0]||'';if(o.maq)o.how.push('máquina asignada');
+ if(!o.maq){var NN=normTxt(B+' '+T.slice(0,1500));var mq=maquinas().filter(function(x){return x.corto&&x.corto.length>3&&NN.indexOf(normTxt(x.corto))>=0})[0];if(mq){o.maq=mq.id;o.how.push('máquina en el plano')}}
+ return o;
+}
+async function subirPlanos(pre,onOk){ // pre: {t (OT fija), num, cli, tit (para nueva versión)}
+ pcss();await cargaClientes();var ots=await otsPlanos(true);
+ var o=modal('<div class="mono">Planos</div><h3>'+(pre.num?'Nueva versión del plano '+esc(pre.num):'Subir planos'+(pre.t?' · OT '+esc(pre.t.ot):''))+'</h3>'+
+  '<p class="dim" style="margin:-6px 0 10px">Puede elegir uno o muchos archivos (PDF, imagen, DWG, DXF, STEP…). El sistema lee el nombre y el plano y llena la OT, el cliente, la máquina, el número y la revisión; revíselo antes de guardar. Si el número de plano ya existe para ese cliente, se guarda como <b>nueva versión</b> y la anterior queda en el historial.</p>'+
+  '<input class="inp" type="file" id="pF" multiple><div id="pT" style="margin-top:12px;overflow:auto"></div>'+
+  '<div class="acts"><button class="btn ghost" id="pX">Cancelar</button><button class="btn" id="pOk" disabled>Guardar planos</button></div>');
+ o.querySelector('.mdl').style.maxWidth='1100px';var q=function(i){return o.querySelector('#'+i)};q('pX').onclick=function(){o.remove()};
+ if(pre.t)pre.t=ots.filter(function(x){return x.id===pre.t.id})[0]||pre.t;if(pre.num&&!pre.t&&pre.ot){pre.t=ots.filter(function(x){return x.id===pre.ot})[0]||null}
+ var R=[],maqs=maquinas(),maqOpt=function(v){return'<option value="">—</option>'+maqs.map(function(m){return'<option value="'+m.id+'"'+(m.id===v?' selected':'')+'>'+esc(m.corto||m.nombre)+'</option>'}).join('')};
+ var otOpt=function(v){return'<option value="">Sin OT</option>'+ots.filter(function(t){return t.estatus!=='terminado'||t.id===v}).map(function(t){return'<option value="'+t.id+'"'+(t.id===v?' selected':'')+'>OT '+esc(t.ot)+' · '+esc(cliN(t.cliente_id)).slice(0,28)+'</option>'}).join('')};
+ var cliOpt=function(v){return'<option value="">—</option>'+CLIS.slice().sort(function(a,b){return cliTxt(a)<cliTxt(b)?-1:1}).map(function(c){return'<option value="'+c.id+'"'+(c.id===v?' selected':'')+'>'+esc(cliTxt(c))+'</option>'}).join('')};
+ async function versionDe(r){if(!r.num){r.vtxt='';return}var x=await sb.from('intra_planos').select('version,revision').eq('cliente_id',r.cli||-1).ilike('numero',r.num.replace(/([%_\\])/g,'\\$1')).order('version',{ascending:false}).limit(1);
+  var v=x.data&&x.data[0];r.vtxt=v?'<span class="pl-w">Ya existe (v'+v.version+(v.revision?' · rev '+esc(v.revision):'')+') → se guarda como v'+(v.version+1)+'</span>':'<span class="pl-ok">Plano nuevo · v1</span>'}
+ function pinta(){q('pT').innerHTML=!R.length?'':'<table class="pl-t"><tr><th>Archivo</th><th style="width:150px">OT</th><th style="width:170px">Cliente</th><th style="width:120px">Máquina</th><th style="width:150px">No. de plano</th><th>Pieza / título</th><th style="width:56px">Rev.</th></tr>'+
+  R.map(function(r,i){return'<tr data-i="'+i+'"><td><b>'+esc(r.f.name)+'</b><div class="dim" style="font-size:.72rem">'+(r.f.size/1048576).toFixed(r.f.size>1e6?1:2)+' MB'+(r.how.length?' · detecté: '+esc(r.how.join(', ')):'')+'</div><div class="vt">'+(r.vtxt||'')+'</div></td>'+
+   '<td><select class="inp" data-k="t"'+(pre.t?' disabled':'')+'>'+otOpt(r.t?r.t.id:null)+'</select></td><td><select class="inp" data-k="cli"'+(r.t||pre.num?' disabled':'')+'>'+cliOpt(r.cli)+'</select></td><td><select class="inp" data-k="maq">'+maqOpt(r.maq)+'</select></td>'+
+   '<td><input class="inp" data-k="num" value="'+esc(r.num)+'"'+(pre.num?' disabled':'')+'></td><td><input class="inp" data-k="tit" value="'+esc(r.tit||'')+'"></td><td><input class="inp" data-k="rev" value="'+esc(r.rev||'')+'"></td></tr>'}).join('')+'</table>';
+  q('pOk').disabled=!R.length;q('pOk').textContent=R.length>1?'Guardar '+R.length+' planos':'Guardar plano'}
+ q('pT').onchange=async function(e){var el=e.target,tr=el.closest('tr[data-i]');if(!tr)return;var r=R[+tr.dataset.i],k=el.dataset.k,v=el.value;
+  if(k==='t'){r.t=ots.filter(function(x){return x.id==v})[0]||null;if(r.t){r.cli=r.t.cliente_id;if(r.t.maquinas&&r.t.maquinas[0])r.maq=r.t.maquinas[0]}}else if(k==='cli')r.cli=+v||null;else r[k]=v.trim();
+  if(k==='t'||k==='cli'||k==='num')await versionDe(r);pinta()};
+ q('pF').onchange=async function(){var fs=[].slice.call(this.files);if(!fs.length)return;q('pT').innerHTML='<div class="dim">Leyendo '+fs.length+' archivo'+(fs.length>1?'s':'')+'…</div>';R=[];
+  for(var i=0;i<fs.length;i++){var f=fs[i],txt=/\.pdf$/i.test(f.name)?await leerPdf(f):'';var d=detectaPlano(f,txt,ots,pre.t||null);
+   var r={f:f,t:d.t||null,cli:pre.cli||d.cli||null,maq:d.maq,num:pre.num||d.num,tit:d.tit||pre.tit||'',rev:d.rev,how:d.how};if(pre.num)r.how=[];await versionDe(r);R.push(r)}pinta()};
+ q('pOk').onclick=async function(){var b=this;for(var i=0;i<R.length;i++)if(!R[i].num)return alert('Falta el número de plano de '+R[i].f.name);
+  b.disabled=true;var ok=0;for(var j=0;j<R.length;j++){var r=R[j];b.textContent='Subiendo '+(j+1)+' de '+R.length+'…';
+   var path='planos/'+(r.cli||'sin-cliente')+'/'+limpio(r.num).replace(/\s+/g,'_').slice(0,60)+'/'+Date.now()+'__'+limpio(r.f.name);
+   var u=await sb.storage.from('intranet').upload(path,r.f,{contentType:r.f.type||undefined});if(u.error){alert(r.f.name+': '+u.error.message);continue}
+   var ins=await sb.from('intra_planos').insert({trabajo_id:r.t?r.t.id:null,cliente_id:r.cli,maquina:r.maq||null,numero:r.num,titulo:r.tit||null,revision:r.rev||null,archivo:path,nombre:r.f.name,tipo:extDe(r.f.name),tamano:r.f.size}).select().single();
+   if(ins.error){await sb.storage.from('intranet').remove([path]);alert(r.f.name+': '+ins.error.message);continue}ok++;
+   if(r.t)await nota('trabajo',r.t.id,'sistema','Plano '+r.num+(r.rev?' rev '+r.rev:'')+' (v'+ins.data.version+') subido.');A.log('plano_subido',(r.t?'OT '+r.t.ot+' · ':'')+r.num+' v'+ins.data.version)}
+  o.remove();if(onOk)onOk(ok)};
+}
+function filaPlano(p,conOt){return'<div class="pl-r" data-p="'+p.id+'"><div class="pl-i">'+esc(p.tipo||extDe(p.nombre))+'</div><div style="flex:1;min-width:0"><b>'+esc(p.numero)+'</b>'+(p.revision?' <span class="pl-v">Rev '+esc(p.revision)+'</span>':'')+'<span class="pl-v">v'+p.version+'</span>'+
+ '<div class="dim" style="font-size:.78rem">'+[p.titulo,conOt&&p.ot?'OT '+p.ot:'',p.maquina?maqN(p.maquina):'',fd(String(p.creado_en).slice(0,10)),quien(p.subido_por)].filter(Boolean).map(esc).join(' · ')+'</div></div><button class="btn ghost sm" data-ver="'+p.id+'">Ver</button></div>'}
+async function versionesPlano(p,onCambio){pcss();var r=await sb.from('intra_planos').select('*').eq('cliente_id',p.cliente_id||-1).ilike('numero',p.numero.replace(/([%_\\])/g,'\\$1')).order('version',{ascending:false});
+ if(!p.cliente_id)r=await sb.from('intra_planos').select('*').is('cliente_id',null).ilike('numero',p.numero.replace(/([%_\\])/g,'\\$1')).order('version',{ascending:false});var L=r.data||[];
+ var o=modal('<div class="mono">Plano · '+esc(cliN(p.cliente_id))+'</div><h3>'+esc(p.numero)+'</h3><div class="dim" style="margin:-8px 0 10px">'+esc(p.titulo||'')+'</div>'+
+  L.map(function(x){var mio2=A.esDir()||x.subido_por===A.me().user_id;return'<div class="pl-r" style="cursor:default"><div class="pl-i">v'+x.version+'</div><div style="flex:1"><b>'+(x.vigente?'Vigente':'Versión anterior')+'</b>'+(x.revision?' <span class="pl-v">Rev '+esc(x.revision)+'</span>':'')+
+   '<div class="dim" style="font-size:.78rem">'+[x.nombre,x.ot?'OT '+x.ot:'',x.maquina?maqN(x.maquina):'',fd(String(x.creado_en).slice(0,10)),quien(x.subido_por)].filter(Boolean).map(esc).join(' · ')+'</div></div>'+
+   '<button class="btn ghost sm" data-a="'+x.id+'">Ver</button>'+(mio2?'<button class="btn ghost sm" data-b="'+x.id+'" title="Borrar esta versión">✕</button>':'')+'</div>'}).join('')+
+  '<div class="acts"><button class="btn ghost" id="vX">Cerrar</button>'+(A.esDir()||A.me().departamento==='ingenieria'?'<button class="btn" id="vN">+ Subir nueva versión</button>':'')+'</div>');
+ o.querySelector('#vX').onclick=function(){o.remove()};
+ o.onclick=async function(e){var a=e.target.closest('[data-a]'),b=e.target.closest('[data-b]');
+  if(a){var x=L.filter(function(y){return y.id==a.dataset.a})[0];abrirArchivo(x.archivo)}
+  if(b){var y=L.filter(function(z){return z.id==b.dataset.b})[0];if(!confirm('¿Borrar la versión v'+y.version+' del plano '+y.numero+'? Esto no se puede deshacer.'))return;
+   var d=await sb.from('intra_planos').delete().eq('id',y.id);if(d.error)return err(d.error);await sb.storage.from('intranet').remove([y.archivo]);A.log('plano_borrado',y.numero+' v'+y.version);o.remove();if(onCambio)onCambio()}};
+ var bn=o.querySelector('#vN');if(bn)bn.onclick=function(){o.remove();subirPlanos({num:p.numero,cli:p.cliente_id,tit:p.titulo,ot:p.trabajo_id},onCambio)};
+}
+async function planosDeOT(t,box,own){pcss();var r=await sb.from('intra_planos').select('*').eq('trabajo_id',t.id).order('numero').order('version',{ascending:false});var L=(r.data||[]).filter(function(p){return p.vigente||true});
+ var vis={};L=L.filter(function(p){var k=String(p.cliente_id)+'|'+p.numero.toUpperCase();if(vis[k])return false;vis[k]=1;return true});
+ box.innerHTML='<div class="mp-k" style="margin-top:16px;color:var(--tx3);font-size:.72rem;font-weight:700;text-transform:uppercase">Planos de esta OT ('+L.length+')</div>'+(L.length?L.map(function(p){return filaPlano(p,false)}).join(''):'<div class="dim" style="font-size:.85rem;padding:6px 0">Aún no hay planos.</div>')+
+  (own||A.me().departamento==='ingenieria'?'<div class="acts" style="justify-content:flex-start;margin-top:6px"><button class="btn sm" id="plUp">+ Subir planos</button></div>':'');
+ var re=function(){planosDeOT(t,box,own)};
+ box.onclick=function(e){var v=e.target.closest('[data-ver]'),row=e.target.closest('[data-p]');if(v){e.stopPropagation();var p=L.filter(function(x){return x.id==v.dataset.ver})[0];abrirArchivo(p.archivo);return}
+  if(row){versionesPlano(L.filter(function(x){return x.id==row.dataset.p})[0],re);return}if(e.target.id==='plUp')subirPlanos({t:t},re)};
+}
+var PF={q:'',cli:'',maq:'',todas:false};
+async function planos(){pcss();await cargaClientes();var b=$('ibody');b.innerHTML='<div class="dim">Cargando planos…</div>';
+ var r=await todo(function(){return sb.from('intra_planos').select('*').order('creado_en',{ascending:false})});if(r.error)return b.innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';var ALL=r.data||[];
+ var clis={};ALL.forEach(function(p){clis[p.cliente_id||0]=1});var mqs={};ALL.forEach(function(p){if(p.maquina)mqs[p.maquina]=1});
+ b.innerHTML='<div class="tool"><input class="inp" id="plQ" placeholder="Buscar número, pieza u OT…" style="width:240px" value="'+esc(PF.q)+'"><select class="inp" id="plC"><option value="">Todos los clientes</option>'+Object.keys(clis).map(function(k){return'<option value="'+k+'"'+(PF.cli===k?' selected':'')+'>'+esc(k==='0'?'Sin cliente':cliN(+k))+'</option>'}).join('')+'</select>'+
+  '<select class="inp" id="plM"><option value="">Todas las máquinas</option>'+Object.keys(mqs).map(function(k){return'<option value="'+k+'"'+(PF.maq===k?' selected':'')+'>'+esc(maqN(k))+'</option>'}).join('')+'</select>'+
+  '<label class="dim" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="plV"'+(PF.todas?' checked':'')+'> Ver versiones anteriores</label><span style="flex:1"></span>'+(A.esDir()||A.me().departamento==='ingenieria'?'<button class="btn" id="plN">+ Subir planos</button>':'')+'</div>'+
+  '<p class="dim" style="margin:-4px 0 8px">Planos de todas las OT, por cliente. Cada número de plano guarda sus versiones; toque uno para ver el historial o subir una nueva versión.</p><div id="plL"></div>';
+ function pinta(){var T=normTxt(PF.q).split(' ').filter(Boolean);var L=ALL.filter(function(p){if(!PF.todas&&!p.vigente)return false;if(PF.cli&&String(p.cliente_id||0)!==PF.cli)return false;if(PF.maq&&p.maquina!==PF.maq)return false;
+   var s=normTxt([p.numero,p.titulo,p.ot,p.nombre,p.revision,cliN(p.cliente_id),p.maquina?maqN(p.maquina):''].join(' '));return T.every(function(w){return s.indexOf(w)>=0})});
+  if(!L.length){$('plL').innerHTML='<div class="empty">'+(ALL.length?'No hay planos con ese filtro.':'Aún no hay planos. Súbalos aquí o desde cada OT.')+'</div>';return}
+  var g={};L.forEach(function(p){(g[p.cliente_id||0]=g[p.cliente_id||0]||[]).push(p)});
+  $('plL').innerHTML=Object.keys(g).sort(function(a,b){return(a==='0'?'zz':cliN(+a))<(b==='0'?'zz':cliN(+b))?-1:1}).map(function(k){var G=g[k].sort(function(a,b){return a.numero<b.numero?-1:a.numero>b.numero?1:b.version-a.version});
+   return'<div class="pl-g">'+esc(k==='0'?'Sin cliente':cliN(+k))+'<span>'+G.length+' plano'+(G.length===1?'':'s')+'</span></div>'+G.map(function(p){return filaPlano(p,true)}).join('')}).join('')}
+ pinta();var tm;$('plQ').oninput=function(){PF.q=this.value;clearTimeout(tm);tm=setTimeout(pinta,150)};$('plC').onchange=function(){PF.cli=this.value;pinta()};$('plM').onchange=function(){PF.maq=this.value;pinta()};$('plV').onchange=function(){PF.todas=this.checked;pinta()};
+ if($('plN'))$('plN').onclick=function(){subirPlanos({},function(){planos()})};
+ $('plL').onclick=function(e){var v=e.target.closest('[data-ver]'),row=e.target.closest('[data-p]');if(v){var p=ALL.filter(function(x){return x.id==v.dataset.ver})[0];abrirArchivo(p.archivo);return}
+  if(row)versionesPlano(ALL.filter(function(x){return x.id==row.dataset.p})[0],function(){planos()})};
 }
 
 async function detalleCot(x,bp,bm){
