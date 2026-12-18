@@ -14,10 +14,10 @@ const M=[
  {id:'pdor',sn:'Torno Dortmund',n:'Torno Dortmund (Deutschland) · plato de 5 m de diámetro',t:'tornodort',x:PX+3,z:51,w:12,d:16},
  {id:'pcor',sn:'Pantógrafo negro',n:'Pantógrafo CNC de plasma / oxicorte · un cabezal (negro)',t:'mesacorte',x:PX+2,z:67,w:9,d:12},
  {id:'prol',sn:'Roladora Stölting',n:'Roladora Stölting de 4 rodillos · 1" de capacidad (verde)',t:'roladora',x:PX+2.5,z:80,w:9,d:5},
- {id:'pdob3',sn:'Dobladora 3',n:'Dobladora 3 · SACMA (verde)',t:'dobladora',c:'#4f8a5e',x:PX+3,z:85.5,w:3.4,d:7},
- {id:'pdob',sn:'Dobladora 1',n:'Dobladora 1 (azul, la grande)',t:'dobladora',x:PX+3,z:93,w:3.8,d:9},
- {id:'pdob2',sn:'Dobladora 2',n:'Dobladora 2 (crema y verde, la chica)',t:'dobladora',c:'#d9cfae',x:PX+9.4,z:95.5,w:3,d:4.6},
- {id:'prolc',sn:'Roladora chica',n:'Roladora chica de 3 rodillos (amarilla)',t:'roladora',x:PX+9,z:89.5,w:5,d:2.6},
+ {id:'pdob3',sn:'Dobladora 3',n:'Dobladora 3 · SACMA (verde) · un tercio del tamaño de la 1',t:'dobladora',c:'#4f8a5e',s:.5,x:PX+3.5,z:85.5,w:2.6,d:4.2},
+ {id:'pdob',sn:'Dobladora 1',n:'Dobladora 1 (azul, la más grande)',t:'dobladora',s:1.15,x:PX+2.5,z:90.5,w:4.4,d:11.2},
+ {id:'pdob2',sn:'Dobladora 2',n:'Dobladora 2 (crema y verde) · un tercio del tamaño de la 1',t:'dobladora',c:'#d9cfae',s:.5,x:PX+9.4,z:95.5,w:2.6,d:4.2},
+ {id:'prolc',sn:'Roladora chica',n:'Roladora chica manual de 3 rodillos con rodillos para perfil (amarilla)',t:'roladorach',x:PX+8.2,z:89.6,w:4.6,d:2.4},
  {id:'ppre',sn:'Prensa hidráulica',n:'Prensa hidráulica (azul)',t:'prensa',x:PX+12.6,z:88.8,w:2.6,d:3.4},
  {id:'pflow',sn:'Chorro de agua Flow',n:'Corte por chorro de agua a alta presión (Flow)',t:'corteagua',x:PX+2,z:102,w:11,d:7.5},
  {id:'ppin',sn:'Área de pintura',n:'Área de pintura',t:'pintura',x:PX+30,z:1,w:13,d:12},
@@ -394,6 +394,22 @@ function render(cont,opts){
     e.position.set(x,y,0)});
    const fl=.6+.4*Math.abs(Math.sin(t/55+f));luz.material.color.setHSL(.57,1,.72+.25*fl);pl.intensity=1+fl;
    chis.forEach((p,i)=>{const k=((t/600*p.v)+i/16)%1;p.c.position.set(Math.cos(p.a)*k*.9,-2.2+k*.5-k*k*1.6,Math.sin(p.a)*k*.9+.2)})})}
+ function roladorach(g,w,d){const Y='#E0A21B',YO='#c48a12',AC=metal('#4d545c'),q=grupo(g);if(d>w)q.rotation.y=Math.PI/2;const L=Math.max(w,d)*.62,f=(fase+=.5);
+  // tarima amarilla y bastidor tipo cajón
+  for(let i=0;i<7;i++)box(.16,.1,2.2,Y,-L/2-.6+i*(L+1.2)/6,.05,0,q);box(L+1.4,.1,.16,Y,0,.12,-1,q);box(L+1.4,.1,.16,Y,0,.12,1,q);
+  box(L,.75,.12,Y,0,.55,-.45,q);box(L,.75,.12,Y,0,.55,.45,q);box(L,.1,.9,YO,0,.2,0,q);
+  // costados (caballetes) con husillo y maneral en T
+  [-1,1].forEach(s=>{const x=s*(L/2-.05);box(.32,1.15,.95,Y,x,1.3,0,q);const t=box(.3,.5,.55,Y,x,2.05,0,q);box(.12,.18,.14,'#2b2f36',x,1.75,.33,q);
+   cyl(.045,.6,'#3a3e44',x,2.55,0,null,q);cyl(.03,1.1,'#2b2f36',x,2.85,0,'z',q);[-1,1].forEach(z=>cyl(.05,.12,'#2b2f36',x,2.85,z*.55,'x',q))});
+  // tres rodillos: dos abajo, uno arriba
+  const R=[[0,1.25,-.2,.15],[0,1.25,.2,.15],[0,1.6,0,.15]].map(([x,y,z,r])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L-.2,26),AC);c.rotation.z=Math.PI/2;c.position.set(x,y,z);q.add(c);return c});
+  // rodillos de perfil afuera del costado y el engrane de mando
+  const ex=-L/2-.35;const pr=[[1.25,-.2],[1.25,.2],[1.6,0]].map(([y,z])=>{const gq=grupo(q,ex,y,z);cyl(.06,.5,AC,.15,0,0,'x',gq);const d1=cyl(.17,.08,metal('#8a9098'),-.12,0,0,'x',gq);cyl(.11,.12,metal('#6b7178'),-.02,0,0,'x',gq);return gq});
+  cyl(.2,.06,'#4b5158',-L/2-.17,1.42,.35,'x',q);
+  // rodillos sueltos y botes en el piso
+  [[.4,.85],[.9,.9],[1.3,.8],[-.2,1.15]].forEach(([x,z])=>{cyl(.17,.16,metal('#7e848c'),x,.24+Math.random()*.0,z,null,q);cyl(.08,.18,'#3a3e44',x,.25,z,null,q)});
+  cyl(.13,.3,metal('#9aa0a8'),L/2-.2,.28,.85,null,q);
+  ANIM.push(t=>{const a=t/900+f;R[0].rotation.x=a;R[1].rotation.x=a;R[2].rotation.x=-a;pr.forEach((p,i)=>p.rotation.x=i===2?-a:a)})}
  function prensa(g,w,d){const A='#2c5a8f';box(w,.3,d,'#5f656d',0,.15,0,g);[-1,1].forEach(s=>box(.45,4.4,d*.8,A,s*w*.38,2.35,0,g));box(w,1,d*.8,A,0,4.6,0,g);box(w*.75,.7,d*.7,A,0,1,0,g);
   const r=box(w*.5,.5,d*.5,metal('#c9ced4'),0,3.6,0,g);cyl(.35,1,A,0,5.4,0,null,g);ANIM.push(t=>{r.position.y=3.3+.35*Math.sin(t/1400)})}
  function estac(g,w,d){const lona=mat('#efe4c8');lona.side=THREE.DoubleSide;lona.transparent=true;lona.opacity=.85;
@@ -434,17 +450,17 @@ function render(cont,opts){
  function bancos(g,w,d){const n=Math.floor(Math.max(w,d)/3.2);for(let i=0;i<n;i++){const z=-d/2+1.6+i*3.2;if(i%3===0)box(w*.7,1.4,.9,'#c4362f',0,.7,z,g);else box(w*.7,.9,1.6,'#5f656d',0,.45,z,g)}}
  function paileria(g,w,d){for(let i=0;i<5;i++)box(3+i%2,.08+i*.05,1.6,'#4a4e55',-w*.25+i*.4,.05+i*.08,-d*.3,g);[-1,1].forEach(s=>{box(1.8,1.8,.06,'#c0262d',w*.15+s*1.2,.9,d*.05,g)});box(3,.8,1.4,'#7c5a2a',w*.2,.4,d*.3,g);cyl(.18,1.3,'#3f8a4f',-w*.3,.65,d*.25,null,g);for(let i=0;i<3;i++)box(2.4,.12,.6,'#8d939b',w*.05,.2+i*.14,-d*.05,g)}
  function escalera(g,w,d){for(let i=0;i<10;i++)box(w*.5,.12,.45,'#cfd3d8',-w*.2,.25+i*.35,-d/2+.3+i*.33,g);box(w,.15,d*.35,'#cfd3d8',0,3.6,d*.3,g);box(.05,1,d,'#e8e8e8',w*.05,3.9,0,g)}
-const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructuras,dobladora,nave,mesacorte,tornog,roladora,bancos,paileria,escalera,edificio,cuarto,maq1,taladro,ejes,jaula,compresor,sierra,torno,tornocnc,cnc,fresadora,mandriladora,honeadora,soldadura,armado,armadoeq,almacen,caseta,oficina,arcosum,prensa,estac};
+const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructuras,dobladora,nave,mesacorte,tornog,roladora,bancos,paileria,escalera,edificio,cuarto,maq1,taladro,ejes,jaula,compresor,sierra,torno,tornocnc,cnc,fresadora,mandriladora,honeadora,soldadura,armado,armadoeq,almacen,caseta,oficina,arcosum,prensa,estac,roladorach};
  // construir
  const items=[];
  M.forEach(m0=>{const m=Object.assign({},m0);const est=(opts.estado&&opts.estado[m.id])||{st:'libre'};m.st=est.st;m.info=est;
   const g=new THREE.Group();g.position.set(m.x+m.w/2,0,m.z+m.d/2);S.add(g);const gm=m.rot?grupo(g):g;if(m.rot)gm.rotation.y=Math.PI;const col=ST[m.st][1];
   if(!SIN.includes(m.t)){const pad=new THREE.Mesh(new THREE.PlaneGeometry(m.w,m.d),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.24}));pad.rotation.x=-Math.PI/2;pad.position.y=.03;g.add(pad);
    const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(m.w,.01,m.d)),new THREE.LineBasicMaterial({color:col}));e.position.y=.04;g.add(e);m.pad=pad}
-  const a0=ANIM.length;F[m.t](gm,m.w,m.d,m.prensa,m);m.anim=ANIM.splice(a0);
+  const a0=ANIM.length;let gs=gm;if(m.s){gs=grupo(gm);gs.scale.setScalar(m.s)}F[m.t](gs,m.w/(m.s||1),m.d/(m.s||1),m.prensa,m);m.anim=ANIM.splice(a0);
   const hit=new THREE.Mesh(new THREE.BoxGeometry(m.w,3,m.d),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=m.t==='oficina'?4.6:1.5;hit.userData.m=m;g.add(hit);m.hit=hit;
   const el=document.createElement('div');el.className='mp-l'+(SIN.includes(m.t)?' gris':'');el.style.setProperty('--c',col);el.textContent=m.sn;L.appendChild(el);m.el=el;
-  const hgt={arcosum:4.8,prensa:5.4,estac:5,armadop:2,tornodort:6.4,mesa:2.2,fresatitan:7,mesas:2.2,pintura:3.6,ofip:6.6,rack:2,corteagua:3.2,estructuras:2.4,dobladora:7.4,nave:1.2,mesacorte:2.2,tornog:4.2,roladora:5.8,bancos:1.8,paileria:2.2,escalera:4.4,oficina:6.2,caseta:3.2,almacen:2.2,armadoeq:4.4,mandriladora:4,cnc:3.4,cuarto:1.4,maq1:2.2,taladro:2.6,edificio:5.6,jaula:2.8,compresor:2.2,sierra:1.6,ejes:1.6}[m.t]||2.8;
+  const hgt={roladorach:3.2,arcosum:4.8,prensa:5.4,estac:5,armadop:2,tornodort:6.4,mesa:2.2,fresatitan:7,mesas:2.2,pintura:3.6,ofip:6.6,rack:2,corteagua:3.2,estructuras:2.4,dobladora:7.4,nave:1.2,mesacorte:2.2,tornog:4.2,roladora:5.8,bancos:1.8,paileria:2.2,escalera:4.4,oficina:6.2,caseta:3.2,almacen:2.2,armadoeq:4.4,mandriladora:4,cnc:3.4,cuarto:1.4,maq1:2.2,taladro:2.6,edificio:5.6,jaula:2.8,compresor:2.2,sierra:1.6,ejes:1.6}[m.t]||2.8;
   m.lp=new THREE.Vector3(m.x+m.w/2,hgt,m.z+m.d/2);items.push(m)});
  S.traverse(o=>{if(o.isMesh&&o.material&&o.material.visible!==false&&!o.material.transparent&&!(o.geometry.type==='PlaneGeometry')){o.castShadow=true;o.receiveShadow=true}else if(o.isMesh)o.receiveShadow=true});
  // resumen
