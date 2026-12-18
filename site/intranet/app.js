@@ -3,9 +3,7 @@
 var SB_URL='https://fqtpohdevmycchiyvdzi.supabase.co';
 var SB_KEY='sb_publishable_Ifq_v6sDYar2iswegewsQA_epoD5VOa';
 // la sesión vive solo en esta pestaña: al cerrar el navegador se cierra la sesión
-// En la app instalada en el teléfono (ícono en la pantalla de inicio) la sesión se queda abierta; en el navegador se cierra al salir.
-var APP=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-var sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:APP?window.localStorage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'cap-intra'},global:{fetch:(window.OFF?OFF.fetch:window.fetch.bind(window))}});
+var sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'cap-intra'},global:{fetch:(window.OFF?OFF.fetch:window.fetch.bind(window))}});
 var BUCKET='intranet';
 var AREAS=[
  {id:'direccion',n:'Dirección',d:'Resúmenes, indicadores y documentos de dirección.'},
@@ -111,7 +109,7 @@ async function salir(sinPreguntar){
 sb.auth.onAuthStateChange(function(evt){ if(evt==='PASSWORD_RECOVERY'){sessionStorage.setItem('cap-recovery','1');show('vReset')} });
 
 // cierre automático por inactividad (20 min)
-var idle; function tick(){if(APP)return;clearTimeout(idle);idle=setTimeout(function(){if(ME){alertarSalida()}},20*60*1000)}
+var idle; function tick(){clearTimeout(idle);idle=setTimeout(function(){if(ME){alertarSalida()}},20*60*1000)}
 function alertarSalida(){salir(true).then(function(){$('eLogin').textContent='Su sesión se cerró por inactividad.'})}
 ['click','keydown','mousemove','touchstart'].forEach(function(e){document.addEventListener(e,tick,{passive:true})});
 
