@@ -508,6 +508,56 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
   const hgt={roladorach:3.2,arcosum:4.8,prensa:5.4,estac:5,armadop:2,tornodort:6.4,mesa:2.2,fresatitan:7,mesas:2.2,pintura:3.6,ofip:6.6,rack:2,corteagua:3.2,estructuras:2.4,dobladora:7.4,nave:1.2,mesacorte:2.2,tornog:4.2,roladora:5.8,bancos:1.8,paileria:2.2,escalera:4.4,oficina:6.2,caseta:3.2,almacen:2.2,armadoeq:4.4,mandriladora:4,cnc:3.4,cuarto:1.4,maq1:2.2,taladro:2.6,edificio:5.6,jaula:2.8,compresor:2.2,sierra:1.6,ejes:1.6}[m.t]||2.8;
   m.lp=new THREE.Vector3(m.x+m.w/2,hgt,m.z+m.d/2);items.push(m)});
  S.traverse(o=>{if(o.isMesh&&o.material&&o.material.visible!==false&&!o.material.transparent&&!(o.geometry.type==='PlaneGeometry')){o.castShadow=true;o.receiveShadow=true}else if(o.isMesh)o.receiveShadow=true});
+ // ===== trabajadores: figuras articuladas que caminan alrededor de su máquina y trabajan =====
+ const PERS=[],COLS=[['#1f4e8c','#F2B705'],['#2f6b3a','#ffffff'],['#7a2e2e','#F2B705'],['#3b3f46','#ff7900'],['#1f4e8c','#ffffff'],['#5b3f8c','#F2B705']];
+ const piel=['#c58c5e','#a86f48','#d9a07a','#8d5a3b'];
+ function etiqueta(t){const k=document.createElement('canvas');k.width=256;k.height=64;const x=k.getContext('2d');x.font='600 30px sans-serif';const w2=Math.min(248,x.measureText(t).width+28);
+  x.fillStyle='rgba(15,17,21,.82)';x.beginPath();x.roundRect((256-w2)/2,8,w2,46,12);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(t,128,42);
+  const tx=new THREE.CanvasTexture(k);tx.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));sp.scale.set(.13,.033,1);sp.renderOrder=5;return sp}
+ function persona(nombre,i){const [ov,ref]=COLS[i%COLS.length],sk=mat(piel[i%piel.length]),OV=new THREE.MeshStandardMaterial({color:ov,roughness:.85}),RF=new THREE.MeshStandardMaterial({color:'#e8e8e8',emissive:'#666',roughness:.3}),BO=mat('#2a2018'),GL=mat('#c9a227');
+  const r=new THREE.Group(),cad=new THREE.Group();cad.position.y=.92;r.add(cad);
+  const seg=(rt,rb,h,m)=>{const g2=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,10),m);g2.position.y=-h/2;return g2};
+  // piernas: cadera → rodilla → bota
+  const pierna=s2=>{const mu=new THREE.Group();mu.position.set(s2*.11,0,0);cad.add(mu);mu.add(seg(.085,.07,.44,OV));const ro=new THREE.Group();ro.position.y=-.44;mu.add(ro);ro.add(seg(.07,.06,.42,OV));
+   const b=new THREE.Mesh(new THREE.BoxGeometry(.13,.1,.26),BO);b.position.set(0,-.45,.05);ro.add(b);const f=new THREE.Mesh(new THREE.BoxGeometry(.15,.025,.06),RF);f.position.y=-.25;ro.add(f);return{mu,ro}};
+  const P=[pierna(-1),pierna(1)];
+  // torso con overol, cinturón y franjas reflejantes
+  const to=new THREE.Group();cad.add(to);const tr=new THREE.Mesh(new THREE.CylinderGeometry(.2,.17,.58,12),OV);tr.scale.z=.62;tr.position.y=.3;to.add(tr);
+  const ca=new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,.1,12),mat('#2a2a2a'));ca.scale.z=.65;ca.position.y=.02;to.add(ca);
+  [.38,.18].forEach(y=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(.202,.19,.04,12,1,true),new THREE.MeshStandardMaterial({color:ref,emissive:ref,emissiveIntensity:.25,side:THREE.DoubleSide}));f.scale.z=.64;f.position.y=y;to.add(f)});
+  const bol=new THREE.Mesh(new THREE.BoxGeometry(.12,.1,.02),OV);bol.position.set(.08,.42,.13);to.add(bol);
+  // cabeza, casco, lentes
+  const cu=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,.08,8),sk);cu.position.y=.64;to.add(cu);
+  const he=new THREE.Group();he.position.y=.78;to.add(he);const ca2=new THREE.Mesh(new THREE.SphereGeometry(.11,16,14),sk);ca2.scale.set(.92,1.08,1);he.add(ca2);
+  const cs=new THREE.Mesh(new THREE.SphereGeometry(.13,16,10,0,Math.PI*2,0,Math.PI/2),mat(ref==='#ffffff'?'#f4f4f4':'#F2B705'));cs.position.y=.03;he.add(cs);
+  const ala=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.015,18),cs.material);ala.position.set(0,.03,.03);he.add(ala);
+  const le=new THREE.Mesh(new THREE.BoxGeometry(.17,.035,.02),new THREE.MeshStandardMaterial({color:'#1b2a33',metalness:.6,roughness:.2}));le.position.set(0,.01,.1);he.add(le);
+  // brazos: hombro → codo → mano con guante
+  const brazo=s2=>{const ho=new THREE.Group();ho.position.set(s2*.24,.52,0);to.add(ho);ho.add(seg(.06,.05,.3,OV));const co=new THREE.Group();co.position.y=-.3;ho.add(co);co.add(seg(.05,.045,.27,OV));
+   const ma=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),GL);ma.position.y=-.3;co.add(ma);return{ho,co}};
+  const B=[brazo(-1),brazo(1)];
+  const herr=new THREE.Mesh(new THREE.BoxGeometry(.04,.04,.26),metal('#9aa0a8'));herr.position.set(0,-.33,.1);B[1].co.add(herr);
+  const et=etiqueta(nombre);et.position.y=2.25;r.add(et);
+  r.traverse(o=>{if(o.isMesh){o.castShadow=true}});
+  return{r,cad,P,B,to,he,herr}}
+ function animaPersona(p,t,modo,k){const P=p.P,B=p.B;
+  if(modo==='caminar'){const a=Math.sin(t*7+k);P[0].mu.rotation.x=a*.55;P[1].mu.rotation.x=-a*.55;P[0].ro.rotation.x=Math.max(0,-a)*.7+.05;P[1].ro.rotation.x=Math.max(0,a)*.7+.05;
+   B[0].ho.rotation.x=-a*.45;B[1].ho.rotation.x=a*.45;B[0].co.rotation.x=-.25;B[1].co.rotation.x=-.25;p.cad.position.y=.92+Math.abs(Math.cos(t*7+k))*.03;p.to.rotation.x=.04;p.herr.visible=false}
+  else if(modo==='agachado'){const a=Math.sin(t*3+k);P[0].mu.rotation.x=-1.25;P[1].mu.rotation.x=-.6;P[0].ro.rotation.x=1.9;P[1].ro.rotation.x=1.4;p.cad.position.y=.5;p.to.rotation.x=.35;
+   B[0].ho.rotation.x=-1.1+a*.15;B[1].ho.rotation.x=-1.2-a*.25;B[0].co.rotation.x=-.4;B[1].co.rotation.x=-.5+a*.3;p.herr.visible=true;p.he.rotation.x=.35}
+  else{const a=Math.sin(t*5+k);P[0].mu.rotation.x=.05;P[1].mu.rotation.x=-.05;P[0].ro.rotation.x=.08;P[1].ro.rotation.x=.08;p.cad.position.y=.92;p.to.rotation.x=.18+a*.03;
+   B[0].ho.rotation.x=-.9+Math.sin(t*2.3+k)*.12;B[0].co.rotation.x=-.6;B[1].ho.rotation.x=-1.25+a*.35;B[1].co.rotation.x=-.4-Math.abs(a)*.5;p.herr.visible=true;p.he.rotation.x=.25}}
+ items.forEach(m=>{const per=(m.info&&m.info.personas)||[];if(!per.length||!m.pad)return;
+  const x0=m.x+.35,x1=m.x+m.w-.35,z0=m.z+.35,z1=m.z+m.d-.35,cx=m.x+m.w/2,cz=m.z+m.d/2;
+  const ruta=[[x0,z0],[cx,z0],[x1,z0],[x1,cz],[x1,z1],[cx,z1],[x0,z1],[x0,cz]];
+  per.forEach((nm,i)=>{const p=persona(nm,PERS.length);S.add(p.r);const st=(i*3+Math.floor(Math.random()*8))%8;p.r.position.set(ruta[st][0],0,ruta[st][1]);
+   PERS.push({p,m,ruta,i:st,dst:null,modo:'trabajar',hasta:performance.now()+2000+Math.random()*5000,k:Math.random()*6,cx,cz})})});
+ function mueveGente(n){const t=n/1000;PERS.forEach(w=>{const r=w.p.r;
+  if(w.modo!=='caminar'&&n>w.hasta){const paso=Math.random()<.5?1:-1;w.i=(w.i+paso+8)%8;w.dst=w.ruta[w.i];w.modo='caminar'}
+  if(w.modo==='caminar'){const dx=w.dst[0]-r.position.x,dz=w.dst[1]-r.position.z,dd=Math.hypot(dx,dz);const yaw=Math.atan2(dx,dz);r.rotation.y+=(((yaw-r.rotation.y+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI)*.15;
+   if(dd<.06){w.modo=Math.random()<.35?'agachado':'trabajar';w.hasta=n+4000+Math.random()*7000}else{const v=Math.min(dd,.022);r.position.x+=dx/dd*v;r.position.z+=dz/dd*v}}
+  else{const yaw=Math.atan2(w.cx-r.position.x,w.cz-r.position.z);r.rotation.y+=(((yaw-r.rotation.y+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI)*.08}
+  animaPersona(w.p,t,w.modo,w.k)})}
  // resumen
  const cnt={libre:0,ocupada:0,termina:0};items.filter(m=>m.pad).forEach(m=>cnt[m.st]++);
  box0.querySelector('.mp-sum').innerHTML=[['ocupada','con trabajo'],['termina','por terminar'],['libre','sin trabajo']].map(k=>'<span><b style="color:'+ST[k[0]][1]+'">'+cnt[k[0]]+'</b> '+k[1]+'</span>').join('');
@@ -529,7 +579,7 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
   pc.innerHTML='<span class="mp-st" style="--c:'+c+'"><i></i>'+ST[m.st][0]+'</span><h3>'+esc(m.n)+'</h3>'+
    (i.ot?'<div class="mp-k">Trabajo</div><div class="mp-job"><b>OT '+esc(i.ot)+'</b>'+(i.cli?' · '+esc(i.cli):'')+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+(i.ent?'<p>Entrega: '+esc(i.ent)+'</p>':'')+'</div>':
     '<p class="mp-d">'+(m.t==='nave'?'Área de acceso.':m.pad?'Sin trabajo asignado.':'Área de apoyo.')+'</p>')+
-   (i.quien?'<div class="mp-k">Quién</div><div>'+esc(i.quien)+'</div>':'')+
+   (i.personas&&i.personas.length?'<div class="mp-k">Quién trabaja ('+i.personas.length+')</div><div>'+i.personas.map(esc).join(', ')+'</div>':(i.quien?'<div class="mp-k">Quién</div><div>'+esc(i.quien)+'</div>':''))+
    (m.pad&&!i.ot?'<p class="mp-d" style="margin-top:14px">Cuando se asignen las OT a cada máquina, aquí aparecerá el trabajo, quién lo hace y su fecha de entrega.</p>':'');
   pc.insertAdjacentHTML('beforeend','<button class="mp-cl" type="button">Cerrar</button>');pc.querySelector('.mp-cl').onclick=cerrarPn;
   pn.classList.add('on')}
@@ -564,6 +614,7 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
   if(anim)anim(n);O.update();items.forEach(m=>{if(m.st!=='libre'&&m.anim)m.anim.forEach(fn=>fn(n))});
   PG.forEach(p=>{const mz=(p.z1+p.z2)/2,h=(p.z2-p.z1)/2;p.g.position.z=mz+Math.sin(n/11000+p.f)*h*.9;p.c.position.x=p.xm+Math.sin(n/6000+p.f)*p.sp*.33;p.gc.position.x=p.c.position.x;p.hb.position.x=p.c.position.x;p.hb.position.y=2.7+Math.sin(n/3500+p.f)*1.2;p.gc.scale.y=(7.5-p.hb.position.y-.9)/3.5;p.gc.position.y=p.hb.position.y+(7.5-p.hb.position.y-.9)/2+.2});
   gan.position.z=15.5+Math.sin(n/9000)*9.5;ganc.position.x=4.1+Math.sin(n/5000)*2.6;ganh.position.x=ganc.position.x;ganh.position.y=2.6+Math.sin(n/3200)*.9;
+  if(PERS.length)mueveGente(n);
   items.forEach(m=>{if(m.st==='termina'&&m.pad)m.pad.material.opacity=.18+.16*(1+Math.sin(n/260))});
   R.render(S,C);if(!moviendo)etiquetas()}
  function destroy(){vivo=false;cancelAnimationFrame(raf);ro.disconnect();O.dispose();R.dispose();S.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});if(actual&&actual.box0===box0)actual=null}
