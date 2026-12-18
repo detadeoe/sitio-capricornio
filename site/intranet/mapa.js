@@ -6,7 +6,7 @@ import {OrbitControls} from './three/OrbitControls.js';
 const ST={libre:['Sin trabajo','#EF4444'],ocupada:['Con trabajo','#22C55E'],termina:['Por terminar','#EAB308']};
 const SIN=['nave','ofip','rack','bancos','escalera','almacen','caseta','oficina','edificio','cuarto','jaula','compresor','estac'];
 const W=36,D=56,PW=44,PD=110,PX=W+1; // nave Proforma: entrando por la caseta queda a la izquierda de Oleohidráulica (medidas aproximadas)
-const VIS={todo:{cx:(PX+PW)/2,cz:PD/2,s:2.5,ox:6},oleo:{cx:W/2,cz:D/2,s:1,ox:24},prof:{cx:PX+PW/2,cz:PD/2,s:2.6,ox:10}};let VI='todo';
+const VIS={todo:{cx:(PX+PW)/2,cz:PD/2,s:2.5,ox:6},oleo:{cx:W/2,cz:(D+18)/2,s:1.15,ox:24},prof:{cx:PX+PW/2,cz:PD/2,s:2.6,ox:10}};let VI='todo';
 const M=[
  {id:'parm',sn:'Área de armado',n:'Área de armado (enfrente de la caseta)',t:'armadop',x:PX+2,z:1,w:14,d:18},
  {id:'ptor',rot:1,sn:'Torno largo',n:'Torno largo',t:'tornog',x:PX+2,z:22,w:3.8,d:28},
@@ -46,15 +46,20 @@ const M=[
  {id:'tc7',sn:'Torno 7',n:'Torno convencional 7',t:'torno',x:30,z:42.6,w:1.8,d:6.4},
  {id:'aeq1',prensa:1,sn:'Armado equipos 1',n:'Armado de equipos 1',t:'armadoeq',x:17,z:49.6,w:8.8,d:6},
  {id:'aeq2',sn:'Armado equipos 2',n:'Armado de equipos 2',t:'armadoeq',x:26,z:49.6,w:9.6,d:6},
- {id:'ctl',sn:'Control de taller',n:'Control de taller',t:'cuarto',x:8.8,z:47.6,w:3.4,d:2.6},
- {id:'mq1',sn:'Maquinado 1',n:'Área de maquinado 1 (taladro, fresadora y tornos chicos)',t:'maq1',x:12.4,z:47.6,w:4.4,d:4},
- {id:'tal',sn:'Taladro radial',n:'Taladro radial 50/1000',t:'taladro',x:8.8,z:50.4,w:3.4,d:2.4},
- {id:'ains',sn:'Almacén insumos',n:'Almacén de insumos y consumibles',t:'cuarto',x:8.8,z:53,w:3.4,d:2.8},
- {id:'aher',sn:'Herramientas y refacciones',n:'Almacén de herramientas y refacciones',t:'cuarto',x:12.4,z:51.8,w:4.4,d:4},
  {id:'aeje',sn:'Armado de ejes',n:'Armado de ejes',t:'ejes',x:18,z:33,w:5.2,d:7},
  {id:'herc',sn:'Almacén Hércules',n:'Almacén Refaccionaria Hércules (resguardo)',t:'jaula',x:32.4,z:40.6,w:3.4,d:3.4},
+ {id:'m1f1',sn:'Maquinado 1 · Fresadora 1',n:'Área de maquinado 1 · fresadora vertical 1',t:'fresadora',x:2,z:58,w:3,d:3},
+ {id:'m1f2',sn:'Maquinado 1 · Fresadora 2',n:'Área de maquinado 1 · fresadora vertical 2',t:'fresadora',x:6,z:58,w:3,d:3},
+ {id:'m1f3',sn:'Maquinado 1 · Fresadora 3',n:'Área de maquinado 1 · fresadora vertical 3',t:'fresadora',x:10,z:58,w:3,d:3},
+ {id:'m1t1',sn:'Maquinado 1 · Torno 1',n:'Área de maquinado 1 · torno chico 1',t:'torno',s:.72,x:2.2,z:63.5,w:1.6,d:4.6},
+ {id:'m1t2',sn:'Maquinado 1 · Torno 2',n:'Área de maquinado 1 · torno chico 2',t:'torno',s:.72,x:6.2,z:63.5,w:1.6,d:4.6},
+ {id:'m1t3',sn:'Maquinado 1 · Torno 3',n:'Área de maquinado 1 · torno chico 3',t:'torno',s:.72,x:10.2,z:63.5,w:1.6,d:4.6},
+ {id:'tal',sn:'Taladro radial',n:'Taladro radial 50/1000 · Área de maquinado 1',t:'taladro',x:14,z:58.5,w:3.4,d:2.6},
+ {id:'ains',sn:'Almacén de insumos',n:'Almacén de insumos y consumibles',t:'cuarto',x:20,z:57,w:6.5,d:6},
+ {id:'aher',sn:'Herramientas y refacciones',n:'Almacén de herramientas y refacciones',t:'cuarto',x:27,z:57,w:8.4,d:6},
+ {id:'ctl',sn:'Control de taller',n:'Control de taller',t:'cuarto',x:20,z:64,w:6.5,d:5},
+ {id:'ban',sn:'Baños',n:'Baños',t:'cuarto',x:27,z:64,w:8.4,d:5},
  {id:'comp',sn:'Compresores',n:'Compresores',t:'compresor',x:11.6,z:43.6,w:1.8,d:2.6},
- {id:'sier',sn:'Sierra cinta',n:'Sierra cinta',t:'sierra',x:13.8,z:43.6,w:2.2,d:2.6},
 ];
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let actual=null;
@@ -84,6 +89,9 @@ function render(cont,opts){
  const cyl=(r,h,c,x,y,z,ax,p=S)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),(c&&typeof c==='object')?c:mat(c||'#c9ced4'));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;p.add(m);return m};
  // nave
  box(W+2,.2,D+2,piso(W+2,D+2,'#80838a'),W/2,-.1,D/2);
+ const DA=18;box(W+.4,.2,DA,piso(W+.4,DA,'#7f9a88'),W/2,-.09,D+DA/2);   // anexo trasero (piso verde): maquinado 1, almacenes, control y baños
+ {const wa=mat('#d9dcdf');wa.transparent=true;wa.opacity=.5;box(.2,2.4,DA,wa,0,1.2,D+DA/2);box(.2,2.4,DA,wa,W,1.2,D+DA/2);box(W,2.4,.2,wa,W/2,1.2,D+DA);
+  box(19,.02,.12,'#E0B21B',10.5,.02,D+.6);box(16,1.2,.12,wa,27.5,.6,D+12.6);box(.12,1.2,12,wa,19.2,.6,D+6.5)}
 
  const yl=(x1,z1,x2,z2)=>{const l=Math.hypot(x2-x1,z2-z1);box(x2===x1?.14:l,.02,z2===z1?.14:l,'#E0B21B',(x1+x2)/2,.02,(z1+z2)/2)};
  yl(8.4,4.2,29.5,4.2);yl(10.9,6.6,29.5,6.6);yl(8.4,4.2,8.4,D);yl(10.9,6.6,10.9,D);
@@ -513,7 +521,7 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
  const piel=['#c58c5e','#a86f48','#d9a07a','#8d5a3b'];
  function etiqueta(t){const k=document.createElement('canvas');k.width=256;k.height=64;const x=k.getContext('2d');x.font='600 30px sans-serif';const w2=Math.min(248,x.measureText(t).width+28);
   x.fillStyle='rgba(15,17,21,.82)';x.beginPath();x.roundRect((256-w2)/2,8,w2,46,12);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(t,128,42);
-  const tx=new THREE.CanvasTexture(k);tx.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));sp.scale.set(.13,.033,1);sp.renderOrder=5;return sp}
+  const tx=new THREE.CanvasTexture(k);tx.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));sp.scale.set(1,.25,1);sp.renderOrder=5;return sp}
  function persona(nombre,i){const [ov,ref]=COLS[i%COLS.length],sk=mat(piel[i%piel.length]),OV=new THREE.MeshStandardMaterial({color:ov,roughness:.85}),RF=new THREE.MeshStandardMaterial({color:'#e8e8e8',emissive:'#666',roughness:.3}),BO=mat('#2a2018'),GL=mat('#c9a227');
   const r=new THREE.Group(),cad=new THREE.Group();cad.position.y=.92;r.add(cad);
   const seg=(rt,rb,h,m)=>{const g2=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,10),m);g2.position.y=-h/2;return g2};
@@ -539,7 +547,7 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
   const herr=new THREE.Mesh(new THREE.BoxGeometry(.04,.04,.26),metal('#9aa0a8'));herr.position.set(0,-.33,.1);B[1].co.add(herr);
   const et=etiqueta(nombre);et.position.y=2.25;r.add(et);
   r.traverse(o=>{if(o.isMesh){o.castShadow=true}});
-  return{r,cad,P,B,to,he,herr}}
+  return{r,cad,P,B,to,he,herr,et}}
  function animaPersona(p,t,modo,k){const P=p.P,B=p.B;
   if(modo==='caminar'){const a=Math.sin(t*7+k);P[0].mu.rotation.x=a*.55;P[1].mu.rotation.x=-a*.55;P[0].ro.rotation.x=Math.max(0,-a)*.7+.05;P[1].ro.rotation.x=Math.max(0,a)*.7+.05;
    B[0].ho.rotation.x=-a*.45;B[1].ho.rotation.x=a*.45;B[0].co.rotation.x=-.25;B[1].co.rotation.x=-.25;p.cad.position.y=.92+Math.abs(Math.cos(t*7+k))*.03;p.to.rotation.x=.04;p.herr.visible=false}
@@ -549,10 +557,11 @@ const F={armadop,tornodort,mesa,fresatitan,pintura,ofip,rack,corteagua,estructur
    B[0].ho.rotation.x=-.9+Math.sin(t*2.3+k)*.12;B[0].co.rotation.x=-.6;B[1].ho.rotation.x=-1.25+a*.35;B[1].co.rotation.x=-.4-Math.abs(a)*.5;p.herr.visible=true;p.he.rotation.x=.25}}
  items.forEach(m=>{const per=(m.info&&m.info.personas)||[];if(!per.length||!m.pad)return;
   const x0=m.x+.35,x1=m.x+m.w-.35,z0=m.z+.35,z1=m.z+m.d-.35,cx=m.x+m.w/2,cz=m.z+m.d/2;
-  const ruta=[[x0,z0],[cx,z0],[x1,z0],[x1,cz],[x1,z1],[cx,z1],[x0,z1],[x0,cz]];
+  let ruta=[[x0,z0],[cx,z0],[x1,z0],[x1,cz],[x1,z1],[cx,z1],[x0,z1],[x0,cz]];
+  if(['torno','tornog','tornocnc'].includes(m.t)){const fx=m.rot?m.x-.5:m.x+m.w+.5,fz=m.rot?m.z+m.d+.5:m.z-.5;ruta=m.d>=m.w?[0,1,2,3,4,5,6,7].map(k=>[fx,m.z+.8+k*(m.d-1.6)/7]):[0,1,2,3,4,5,6,7].map(k=>[m.x+.8+k*(m.w-1.6)/7,fz])}
   per.forEach((nm,i)=>{const p=persona(nm,PERS.length);S.add(p.r);const st=(i*3+Math.floor(Math.random()*8))%8;p.r.position.set(ruta[st][0],0,ruta[st][1]);
    PERS.push({p,m,ruta,i:st,dst:null,modo:'trabajar',hasta:performance.now()+2000+Math.random()*5000,k:Math.random()*6,cx,cz})})});
- function mueveGente(n){const t=n/1000;PERS.forEach(w=>{const r=w.p.r;
+ function mueveGente(n){const t=n/1000;const verN=nombres;PERS.forEach(w=>{const r=w.p.r;const dc=C.position.distanceTo(r.position);w.p.et.visible=verN&&dc<26;w.p.et.material.opacity=Math.min(1,(26-dc)/6);
   if(w.modo!=='caminar'&&n>w.hasta){const paso=Math.random()<.5?1:-1;w.i=(w.i+paso+8)%8;w.dst=w.ruta[w.i];w.modo='caminar'}
   if(w.modo==='caminar'){const dx=w.dst[0]-r.position.x,dz=w.dst[1]-r.position.z,dd=Math.hypot(dx,dz);const yaw=Math.atan2(dx,dz);r.rotation.y+=(((yaw-r.rotation.y+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI)*.15;
    if(dd<.06){w.modo=Math.random()<.35?'agachado':'trabajar';w.hasta=n+4000+Math.random()*7000}else{const v=Math.min(dd,.022);r.position.x+=dx/dd*v;r.position.z+=dz/dd*v}}
