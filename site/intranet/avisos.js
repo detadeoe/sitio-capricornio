@@ -49,7 +49,7 @@ async function panel(){
  if(!pan){pan=document.createElement('div');pan.className='avP';document.body.appendChild(pan);
   setTimeout(function(){document.addEventListener('click',fuera,true)},0)}
  var e=await estadoPush();
- var dev={on:'<b>✅ Este dispositivo recibe avisos.</b>',
+ var dev={on:'<b>✅ Este dispositivo recibe avisos.</b><button class="btn ghost sm" id="avPrueba" style="margin-top:8px">Enviarme un aviso de prueba</button>',
   off:'<b>Reciba avisos en este dispositivo</b><br>Le llega un aviso aunque tenga el portal cerrado.<button class="btn" id="avAct">Activar avisos aquí</button>',
   bloq:'<b>Los avisos están bloqueados en este navegador.</b><br>Actívelos en la configuración del sitio (candado junto a la dirección) → Notificaciones → Permitir.',
   ios:'<b>Para recibir avisos en iPhone:</b><br>1. Abra el portal en <b>Safari</b>.<br>2. Toque <b>Compartir</b> (cuadro con flecha) → <b>Agregar a pantalla de inicio</b>.<br>3. Abra el portal desde ese ícono y toque la campana → <b>Activar avisos aquí</b>.',
@@ -61,6 +61,7 @@ async function panel(){
   '<div class="avD">'+dev+'</div>';
  [].forEach.call(pan.querySelectorAll('.avF span'),function(s){s.onclick=function(ev){ev.stopPropagation();FA=s.dataset.a||null;panel()}});
  var b=pan.querySelector('#avAct');if(b)b.onclick=function(ev){ev.stopPropagation();activar()};
+ var bp=pan.querySelector('#avPrueba');if(bp)bp.onclick=async function(ev){ev.stopPropagation();bp.disabled=true;var r=await A.sb.rpc('intra_push_prueba');bp.disabled=false;aviso(r.error?'No se pudo enviar: '+r.error.message:'Enviado. Debe llegarle en unos segundos aunque cierre el portal.',r.error?'err':'ok')};
  var t=pan.querySelector('#avTodas');if(t)t.onclick=async function(ev){ev.stopPropagation();await A.sb.rpc('intra_notifs_marcar',{todas:true});L.forEach(function(x){x.leida=true});pinta()};
  [].forEach.call(pan.querySelectorAll('.avI'),function(el){el.onclick=async function(){var id=+el.dataset.id;await A.sb.rpc('intra_notifs_marcar',{todas:false,nid:id});L.forEach(function(x){if(x.id===id)x.leida=true});ir(el.dataset.u);cerrar()}});
 }
