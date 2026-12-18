@@ -97,25 +97,65 @@ function err(e){alert((e&&e.message)||e)}
 
 async function todo(mk){var out=[],i=0;while(true){var r=await mk().range(i,i+999);if(r.error)return r;out=out.concat(r.data||[]);if(!r.data||r.data.length<1000)break;i+=1000}return{data:out}}
 async function cargaClientes(){var r=await todo(function(){return sb.from('intra_clientes').select('*').eq('activo',true).order('empresa').order('planta').order('id')});CLIS=r.data||[]}
-function selCli(id,sel){return'<select class="inp" id="'+id+'"><option value="">— Seleccione cliente / planta —</option>'+
- CLIS.map(function(c){return'<option value="'+c.id+'"'+(c.id==sel?' selected':'')+'>'+esc(c.empresa+(c.planta?' · '+c.planta:''))+'</option>'}).join('')+
- '<option value="__nuevo">+ Agregar cliente / planta nueva…</option></select>'}
-async function nuevoCliente(){
+// ---------- selector de cliente con buscador ----------
+var CLI_STOP={LA:1,EL:1,LOS:1,LAS:1,DE:1,DEL:1,Y:1,UNIDAD:1,PLANTA:1,SUCURSAL:1,CIA:1,COMPANIA:1,CV:1,SA:1,S:1,A:1,C:1,V:1,RL:1};
+function cliTok(s){return normTxt(s).split(' ').filter(function(w){return w&&!CLI_STOP[w]})}
+function cliTxt(c){return c.empresa+(c.planta?' · '+c.planta:'')}
+function buscaCli(q,max){var T=cliTok(q);if(!T.length)return[];var out=[];
+ CLIS.forEach(function(c){var W=cliTok(cliTxt(c)),s=0;
+  T.forEach(function(t){if(W.indexOf(t)>=0)s+=2;else if(W.some(function(w){return w.indexOf(t)===0}))s+=1.5;else if(t.length>=3&&W.some(function(w){return w.indexOf(t)>=0}))s+=1});
+  if(s>0)out.push({c:c,s:s})});
+ out.sort(function(x,y){return y.s-x.s||cliTxt(x.c).localeCompare(cliTxt(y.c))});return out.slice(0,max||12).map(function(x){return x.c})}
+function cliCss(){if(document.getElementById('cbxCss'))return;var st=document.createElement('style');st.id='cbxCss';
+ st.textContent='.cbx{position:relative}.cbx-l{position:relative;z-index:60;background:var(--card);border:1px solid var(--line2);border-radius:10px;margin-top:4px;max-height:280px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}'+
+ '.cbx-l div{padding:9px 12px;cursor:pointer;font-size:14px;color:var(--tx);border-bottom:1px solid var(--line)}.cbx-l div:last-child{border-bottom:0}.cbx-l div.on,.cbx-l div:hover{background:var(--card2)}'+
+ '.cbx-l .cbx-n{color:var(--or);font-weight:600}.cbx-l .cbx-v{color:var(--tx3);cursor:default}.cbx-l .cbx-v:hover{background:none}.cbx-ok{font-size:12px;color:var(--ok);margin-top:4px;min-height:16px}';
+ document.head.appendChild(st)}
+function selCli(id,sel){cliCss();var c=CLIS.filter(function(x){return x.id==sel})[0];
+ return'<div class="cbx"><input type="hidden" id="'+id+'" value="'+(c?c.id:'')+'"><input class="inp cbx-q" autocomplete="off" placeholder="Escriba para buscar: empresa, mina o planta…" value="'+(c?esc(cliTxt(c)):'')+'">'+
+  '<div class="cbx-l"></div><div class="cbx-ok">'+(c?'✓ Cliente seleccionado':'')+'</div></div>'}
+function hookCli(hid){var box=hid.parentNode,inp=box.querySelector('.cbx-q'),lst=box.querySelector('.cbx-l'),ok=box.querySelector('.cbx-ok'),R=[],k=-1;
+ var desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ function pon(c,avisa){desc.set.call(hid,c?String(c.id):'');inp.value=c?cliTxt(c):'';ok.textContent=c?'✓ Cliente seleccionado':'';lst.style.display='none';if(avisa)hid.dispatchEvent(new Event('change'))}
+ Object.defineProperty(hid,'value',{get:function(){return desc.get.call(hid)},set:function(v){pon(CLIS.filter(function(x){return String(x.id)===String(v)})[0]||null,false)}});
+ function pinta(){var q=inp.value.trim();R=q.length>=2?buscaCli(q,12):[];k=-1;
+  lst.innerHTML=R.map(function(c,i){return'<div data-i="'+i+'">'+esc(cliTxt(c))+'</div>'}).join('')+
+   (q.length>=2&&!R.length?'<div class="cbx-v">No se encontró ningún cliente con "'+esc(q)+'".</div>':'')+
+   (q.length>=2?'<div class="cbx-n" data-n="1">+ Registrar cliente nuevo'+(R.length?' (no está en la lista)':'')+'</div>':'<div class="cbx-v">Escriba al menos 2 letras…</div>');
+  lst.style.display='block'}
+ async function nuevo(){lst.style.display='none';var id=await nuevoCliente(inp.value.trim());if(id)pon(CLIS.filter(function(x){return x.id===id})[0],true)}
+ inp.addEventListener('input',function(){if(desc.get.call(hid)){desc.set.call(hid,'');ok.textContent='';hid.dispatchEvent(new Event('change'))}pinta()});
+ inp.addEventListener('focus',function(){if(!desc.get.call(hid))pinta();else inp.select()});
+ inp.addEventListener('blur',function(){setTimeout(function(){lst.style.display='none';if(!desc.get.call(hid)&&inp.value.trim())ok.innerHTML='<span style="color:var(--bad)">Elija un cliente de la lista o regístrelo como nuevo.</span>'},180)});
+ inp.addEventListener('keydown',function(e){var it=lst.querySelectorAll('[data-i],[data-n]');if(!it.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();k=(k+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;[].forEach.call(it,function(x,i){x.className=(x.dataset.n?'cbx-n':'')+(i===k?' on':'')});it[k].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();var t=it[k<0?0:k];if(t.dataset.n)nuevo();else pon(R[+t.dataset.i],true)}
+  else if(e.key==='Escape')lst.style.display='none'});
+ lst.addEventListener('mousedown',function(e){e.preventDefault();var t=e.target.closest('[data-i],[data-n]');if(!t)return;if(t.dataset.n)nuevo();else pon(R[+t.dataset.i],true)});
+}
+async function nuevoCliente(pref){
  return new Promise(function(res){
-  var o=modal('<div class="mono">Catálogo</div><h3>Nuevo cliente / planta</h3>'+
-   '<label>Empresa</label><input class="inp" id="nEmp" list="dlEmp" placeholder="Ej. nombre de la empresa">'+
-   '<datalist id="dlEmp">'+Array.from(new Set(CLIS.map(function(c){return c.empresa}))).map(function(e){return'<option value="'+esc(e)+'">'}).join('')+'</datalist>'+
-   '<label>Planta / sucursal (opcional)</label><input class="inp" id="nPla" placeholder="Ej. ciudad o nombre de la planta">'+
-   '<div class="acts"><button class="btn ghost" id="nX">Cancelar</button><button class="btn" id="nOk">Guardar</button></div>');
-  o.querySelector('#nX').onclick=function(){o.remove();res(null)};
-  o.querySelector('#nOk').onclick=async function(){
-   var e=o.querySelector('#nEmp').value.trim().toUpperCase(),p=o.querySelector('#nPla').value.trim().toUpperCase();
+  var o=modal('<div class="mono">Catálogo</div><h3>Registrar cliente nuevo</h3>'+
+   '<label>Empresa</label><input class="inp" id="nEmp" placeholder="Ej. MINERA MEXICANA CIENEGA" value="'+esc(pref||'')+'">'+
+   '<label>Planta / unidad / sucursal (opcional)</label><input class="inp" id="nPla" placeholder="Ej. Unidad La Ciénega, Silao…">'+
+   '<div id="nPar"></div>'+
+   '<div class="acts"><button class="btn ghost" id="nX">Cancelar</button><button class="btn" id="nOk">Registrar</button></div>');
+  var q=function(i){return o.querySelector('#'+i)};
+  function parecidos(){var L=buscaCli(q('nEmp').value+' '+q('nPla').value,6);
+   q('nPar').innerHTML=L.length?'<div class="dim" style="margin-top:12px">¿Es alguno de estos? Ya están registrados:</div>'+L.map(function(c){return'<button class="btn ghost sm" style="margin:6px 6px 0 0" data-c="'+c.id+'">'+esc(cliTxt(c))+'</button>'}).join(''):''}
+  parecidos();q('nEmp').addEventListener('input',parecidos);q('nPla').addEventListener('input',parecidos);
+  q('nPar').onclick=function(e){var b=e.target.closest('[data-c]');if(b){o.remove();res(+b.dataset.c)}};
+  q('nX').onclick=function(){o.remove();res(null)};
+  setTimeout(function(){q('nEmp').focus()},50);
+  q('nOk').onclick=async function(){
+   var e=q('nEmp').value.trim().toUpperCase(),p=q('nPla').value.trim().toUpperCase();
    if(!e)return alert('Escriba la empresa.');
+   var ig=CLIS.filter(function(c){return normTxt(c.empresa)===normTxt(e)&&normTxt(c.planta)===normTxt(p)})[0];
+   if(ig){o.remove();return res(ig.id)}
    var r=await sb.from('intra_clientes').insert({empresa:e,planta:p}).select().single();
-   if(r.error){if(/duplicate/i.test(r.error.message)){await cargaClientes();var ex=CLIS.filter(function(c){return c.empresa.toLowerCase()===e.toLowerCase()&&c.planta.toLowerCase()===p.toLowerCase()})[0];o.remove();return res(ex?ex.id:null)}return err(r.error)}
-   A.log('cliente_alta',e+(p?' · '+p:''));await cargaClientes();o.remove();res(r.data.id)};
+   if(r.error){if(/duplicate/i.test(r.error.message)){await cargaClientes();var ex=CLIS.filter(function(c){return c.empresa.toLowerCase()===e.toLowerCase()&&(c.planta||'').toLowerCase()===p.toLowerCase()})[0];o.remove();return res(ex?ex.id:null)}return err(r.error)}
+   A.log('cliente_alta',e+(p?' · '+p:''));await cargaClientes();if(!CLIS.some(function(c){return c.id===r.data.id}))CLIS.push(r.data);o.remove();res(r.data.id)};
  })}
-function hookCli(sel){sel.addEventListener('change',async function(){if(sel.value==='__nuevo'){var id=await nuevoCliente();var p=sel.parentNode;var nid=sel.id;sel.outerHTML=selCli(nid,id);hookCli(p.querySelector('#'+nid))}})}
 
 // ---------- render principal ----------
 async function render(api){
