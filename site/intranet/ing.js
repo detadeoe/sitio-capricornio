@@ -157,6 +157,56 @@ async function nuevoCliente(pref){
    A.log('cliente_alta',e+(p?' · '+p:''));await cargaClientes();if(!CLIS.some(function(c){return c.id===r.data.id}))CLIS.push(r.data);o.remove();res(r.data.id)};
  })}
 
+// ---------- asignar máquina / área y personas ----------
+var MAQ_SIN=['nave','ofip','rack','bancos','escalera','almacen','caseta','oficina','edificio','cuarto','jaula','compresor','estac'],COLAB=null;
+function maquinas(){return window.MAPA?MAPA.maquinas().filter(function(m){return MAQ_SIN.indexOf(m.tipo)<0}):[]}
+function maqN(id){var m=window.MAPA?MAPA.maquinas().filter(function(x){return x.id===id})[0]:null;return m?m.corto:id}
+async function colaboradores(){if(COLAB)return COLAB;var r=await sb.rpc('intra_colaboradores');COLAB=(r.data||[]);return COLAB}
+function buscaTxt(L,q,txt){var T=normTxt(q).split(' ').filter(Boolean);if(!T.length)return L.slice(0,40);return L.map(function(x){var W=normTxt(txt(x)).split(' '),s=0;T.forEach(function(t){if(W.some(function(w){return w.indexOf(t)===0}))s+=2;else if(W.some(function(w){return w.indexOf(t)>=0}))s+=1});return{x:x,s:s}}).filter(function(o){return o.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,15).map(function(o){return o.x})}
+function selector(box,o){cliCss();var sel=o.multi?(o.val||[]).slice():(o.val||null),R=[],k=-1;
+ box.innerHTML='<div class="cbx">'+(o.multi?'<div class="chips-sel"></div>':'')+'<input class="inp cbx-q" autocomplete="off" placeholder="'+esc(o.ph||'Escriba para buscar…')+'"><div class="cbx-l"></div></div>';
+ var inp=box.querySelector('.cbx-q'),lst=box.querySelector('.cbx-l'),ch=box.querySelector('.chips-sel');
+ function pintaSel(){if(o.multi){ch.innerHTML=sel.map(function(id,i){var x=o.items().filter(function(y){return o.key(y)===id})[0];return'<span class="chip-s">'+esc(x?o.label(x):id)+'<b data-q="'+i+'">×</b></span>'}).join('')}
+  else{var x=o.items().filter(function(y){return o.key(y)===sel})[0];inp.value=x?o.label(x):''}}
+ function pinta(){R=buscaTxt(o.items().filter(function(x){return!o.multi||sel.indexOf(o.key(x))<0}),inp.value,function(x){return o.label(x)+' '+(o.sub?o.sub(x):'')});k=-1;
+  lst.innerHTML=R.map(function(x,i){return'<div data-i="'+i+'">'+esc(o.label(x))+(o.sub&&o.sub(x)?' <span class="dim">· '+esc(o.sub(x))+'</span>':'')+'</div>'}).join('')||'<div class="cbx-v">No se encontró.</div>';lst.style.display='block'}
+ function elige(x){if(!x)return;if(o.multi){sel.push(o.key(x));inp.value='';pintaSel();pinta();inp.focus()}else{sel=o.key(x);pintaSel();lst.style.display='none'}o.onChange&&o.onChange(sel)}
+ inp.addEventListener('input',pinta);inp.addEventListener('focus',function(){if(!o.multi&&sel)inp.select();pinta()});
+ inp.addEventListener('blur',function(){setTimeout(function(){lst.style.display='none';if(!o.multi)pintaSel()},180)});
+ inp.addEventListener('keydown',function(e){var it=lst.querySelectorAll('[data-i]');if(!it.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();k=(k+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;[].forEach.call(it,function(x,i){x.className=i===k?'on':''})}else if(e.key==='Enter'){e.preventDefault();elige(R[k<0?0:k])}else if(e.key==='Escape')lst.style.display='none'});
+ lst.addEventListener('mousedown',function(e){e.preventDefault();var t=e.target.closest('[data-i]');if(t)elige(R[+t.dataset.i])});
+ if(ch)ch.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b){sel.splice(+b.dataset.q,1);pintaSel();o.onChange&&o.onChange(sel)}});
+ pintaSel();return{get:function(){return sel}}}
+function asigCss(){if(document.getElementById('asigCss'))return;var st=document.createElement('style');st.id='asigCss';
+ st.textContent='.chips-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.chip-s{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:5px 6px 5px 12px;font-size:14px}.chip-s b{cursor:pointer;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--line)}.asg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.asg b{color:var(--orl)}';document.head.appendChild(st)}
+async function formAsig(t,a,onOk){asigCss();await colaboradores();
+ var o=modal('<div class="mono">OT '+esc(t.ot)+'</div><h3>'+(a?'Cambiar asignación':'Asignar máquina y personas')+'</h3>'+
+  '<label>Máquina o área donde se va a trabajar</label><div id="aM"></div>'+
+  '<label>Quién va a trabajar (puede elegir varios)</label><div id="aP"></div>'+
+  '<p class="dim" style="margin-top:8px">Así sale en el mapa de planta: la máquina en verde con esta OT y las personas trabajando en ella.</p>'+
+  '<div class="acts"><button class="btn ghost" id="aX">Cancelar</button><button class="btn" id="aOk">Guardar</button></div>');
+ var q=function(i){return o.querySelector('#'+i)};
+ var sm=selector(q('aM'),{items:maquinas,key:function(m){return m.id},label:function(m){return m.corto},sub:function(m){return m.nombre!==m.corto?m.nombre:''},val:a?a.maquina:null,ph:'Ej. torno 4, dobladora, área de producción 2…'});
+ var sp=selector(q('aP'),{multi:true,items:function(){return COLAB},key:function(p){return p.id},label:function(p){return p.nombre_corto},sub:function(p){return p.puesto||''},val:a?a.personal:[],ph:'Escriba el nombre…'});
+ q('aX').onclick=function(){o.remove()};
+ q('aOk').onclick=async function(){var m=sm.get(),p=sp.get();if(!m)return alert('Elija la máquina o el área.');if(!p.length)return alert('Elija al menos a una persona.');
+  this.disabled=true;var r=a?await sb.from('intra_asignaciones').update({maquina:m,personal:p}).eq('id',a.id):await sb.from('intra_asignaciones').insert({trabajo_id:t.id,maquina:m,personal:p,activo:true});
+  if(r.error){this.disabled=false;return err(r.error)}
+  var nom=p.map(function(id){var x=COLAB.filter(function(c){return c.id===id})[0];return x?x.nombre_corto:id}).join(', ');
+  await nota('trabajo',t.id,'sistema',(a?'Cambió la asignación: ':'Asignada a ')+maqN(m)+' · '+nom+'.');o.remove();onOk&&onOk()};
+}
+async function asignacionesHTML(t,box,own,reabrir){asigCss();
+ var r=await sb.from('intra_asignaciones').select('*').eq('trabajo_id',t.id).eq('activo',true).order('creado');var L=r.data||[];if(L.length)await colaboradores();
+ box.innerHTML='<div style="margin:14px 0 6px;font-weight:700">Dónde se trabaja</div>'+(L.map(function(a){return'<div class="asg"><span style="flex:1"><b>'+esc(maqN(a.maquina))+'</b> · '+esc(a.personal.map(function(id){var x=(COLAB||[]).filter(function(c){return c.id===id})[0];return x?x.nombre_corto:'—'}).join(', '))+'</span>'+
+   (own?'<button class="btn ghost sm" data-ae="'+a.id+'">Cambiar</button><button class="btn ghost sm" data-at="'+a.id+'">Ya terminó aquí</button>':'')+'</div>'}).join('')||'<p class="dim">Todavía no se asigna máquina ni personas.</p>')+
+  (own&&t.estatus!=='terminado'?'<button class="btn sm" data-an="1">+ Asignar máquina y personas</button>':'');
+ box.onclick=async function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.an)formAsig(t,null,reabrir);
+  else if(b.dataset.ae)formAsig(t,L.filter(function(a){return a.id===+b.dataset.ae})[0],reabrir);
+  else if(b.dataset.at){var a=L.filter(function(x){return x.id===+b.dataset.at})[0];if(!confirm('¿Ya se terminó la parte de esta OT en '+maqN(a.maquina)+'? La máquina queda libre en el mapa.'))return;
+   var u=await sb.from('intra_asignaciones').update({activo:false,terminado:new Date().toISOString()}).eq('id',a.id);if(u.error)return err(u.error);await nota('trabajo',t.id,'sistema','Terminó en '+maqN(a.maquina)+'.');reabrir&&reabrir()}};
+}
+
 // ---------- render principal ----------
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
@@ -269,7 +319,8 @@ async function pendientes(el){
 function mapa(){
  var b=$('ibody');
  if(!window.MAPA){b.innerHTML='<div class="empty">Cargando mapa…</div>';window.addEventListener('mapa-listo',function(){if(TAB==='mapa')mapa()},{once:true});return}
- try{MAPA.render(b,{estado:{}})}catch(e){b.innerHTML='<div class="empty">No se pudo abrir el mapa en este equipo: '+esc(e.message||String(e))+'</div>'}
+ b.innerHTML='<div class="empty">Cargando mapa…</div>';
+ sb.rpc('intra_mapa_estado').then(function(r){if(TAB!=='mapa')return;try{MAPA.render(b,{estado:r.data||{}})}catch(e){b.innerHTML='<div class="empty">No se pudo abrir el mapa en este equipo: '+esc(e.message||String(e))+'</div>'}});
 }
 // ---------- cotizaciones ----------
 async function cotizaciones(){
@@ -623,7 +674,8 @@ function formTrabajo(pre,onOk){
    var u=await sb.storage.from('intranet').upload(path,f,{contentType:f.type||undefined});if(u.error){this.disabled=false;return err(u.error)}}
   var r=await sb.from('intra_trabajos').insert({ot:ot,cotizacion_id:pre.cot?pre.cot.id:null,cliente_id:cl,descripcion:de,oc_numero:oc||null,oc_archivo:path,autorizacion:au,fecha_entrega:fe,ot_asociada:+q('tAs').value||null,compartida:q('tCo').checked}).select().single();
   if(r.error){if(path)await sb.storage.from('intranet').remove([path]);this.disabled=false;return alert(/duplicate/i.test(r.error.message)?'La OT '+ot+' ya existe.':r.error.message)}
-  A.log('ot_alta',ot);o.remove();onOk&&onOk(r.data)};
+  A.log('ot_alta',ot);o.remove();onOk&&onOk(r.data);
+  if(confirm('OT '+ot+' guardada. ¿Quiere asignar ahora la máquina o área y quién va a trabajar?'))formAsig(r.data,null,function(){})};
 }
 function aceptar(x){
  formTrabajo({cot:x},async function(t){
@@ -683,8 +735,9 @@ function verTrab(id,byId){
   (own?'<button class="btn ghost sm" id="wE">Corregir datos</button>':'')+(own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
   '<div class="acts" style="justify-content:flex-start"><button class="btn sm" id="wIso">📁 Expediente ISO (F-PLA-007)</button></div>'+
-  '<div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
+  '<div id="wAsg"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
+ var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
  if(q('wIso'))q('wIso').onclick=function(){if(window.ISO)ISO.expediente(A,t)};

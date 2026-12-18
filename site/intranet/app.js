@@ -157,7 +157,7 @@ function open(a){
 var MAPA_DEPTOS=['ingenieria','calidad'];
 function mapaPlanta(){
  $('view').innerHTML='<div class="top"><div><div class="mono">Planta</div><h2>Mapa de <em>planta</em></h2></div></div><div id="mapaBox"></div>';
- var go=function(){if(CUR!=='mapa')return;try{MAPA.render($('mapaBox'),{estado:{}})}catch(e){$('mapaBox').innerHTML='<div class="empty">No se pudo abrir el mapa en este equipo: '+esc(e.message||String(e))+'</div>'}};
+ var go=function(){if(CUR!=='mapa')return;sb.rpc('intra_mapa_estado').then(function(r){if(CUR!=='mapa')return;try{MAPA.render($('mapaBox'),{estado:r.data||{}})}catch(e){$('mapaBox').innerHTML='<div class="empty">No se pudo abrir el mapa en este equipo: '+esc(e.message||String(e))+'</div>'}})};
  if(window.MAPA)go();else{$('mapaBox').innerHTML='<div class="empty">Cargando mapa…</div>';window.addEventListener('mapa-listo',go,{once:true})}
 }
 function api(){return{sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs}}
