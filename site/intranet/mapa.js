@@ -12,7 +12,6 @@ const M=[
  {id:'ptor',rot:1,sn:'Torno largo',n:'Torno largo',t:'tornog',x:PX+2,z:22,w:3.8,d:28},
  {id:'pfre',sn:'Fresadora Titán',n:'Fresadora / mandrinadora Titán · mesa para ~35 t',t:'fresatitan',x:PX+6.3,z:29,w:9.4,d:11},
  {id:'pdor',sn:'Torno Dortmund',n:'Torno Dortmund (Deutschland) · plato de 5 m de diámetro',t:'tornodort',x:PX+3,z:51,w:12,d:16},
- {id:'plam',sn:'Almacén de lámina',n:'Almacén de lámina y placa (junto al riel)',t:'rack',x:PX+8.6,z:58,w:6,d:8},
  {id:'pcor',sn:'Pantógrafo negro',n:'Pantógrafo CNC de plasma / oxicorte · un cabezal (negro)',t:'mesacorte',x:PX+2,z:67,w:9,d:12},
  {id:'prol',sn:'Roladora Stölting',n:'Roladora Stölting de 4 rodillos · 1" de capacidad (verde)',t:'roladora',x:PX+2.5,z:80,w:9,d:5},
  {id:'pdob3',sn:'Dobladora 3',n:'Dobladora 3 · SACMA (verde)',t:'dobladora',c:'#4f8a5e',x:PX+3,z:85.5,w:3.4,d:7},
@@ -22,13 +21,12 @@ const M=[
  {id:'ppre',sn:'Prensa hidráulica',n:'Prensa hidráulica (azul)',t:'prensa',x:PX+12.6,z:88.8,w:2.6,d:3.4},
  {id:'pflow',sn:'Chorro de agua Flow',n:'Corte por chorro de agua a alta presión (Flow)',t:'corteagua',x:PX+2,z:102,w:11,d:7.5},
  {id:'ppin',sn:'Área de pintura',n:'Área de pintura',t:'pintura',x:PX+30,z:1,w:13,d:12},
- {id:'pm5',sn:'Área de producción 5',n:'Área de producción 5 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:15.5,w:12,d:7.5},
- {id:'pm4',sn:'Área de producción 4',n:'Área de producción 4 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:25,w:12,d:7.5},
- {id:'parc',sn:'Arco sumergido',n:'Soldadura por arco sumergido',t:'arcosum',x:PX+30,z:34.5,w:12,d:8},
- {id:'pm3',sn:'Área de producción 3',n:'Área de producción 3 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:44.5,w:12,d:7.5},
- {id:'pm2',sn:'Área de producción 2',n:'Área de producción 2 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:54,w:12,d:7.5},
- {id:'pm1',sn:'Área de producción 1',n:'Área de producción 1 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:63.5,w:12,d:7.5},
- {id:'pcmp',sn:'Compresor y gas L.P.',n:'Compresor, tanque de gas estacionario L.P. y fuente de plasma Hypertherm',t:'compresor',x:PX+38,z:80,w:5,d:6},
+ {id:'pm5',sn:'Área de producción 5',n:'Área de producción 5 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:15.5,w:12,d:8},
+ {id:'pm4',sn:'Área de producción 4',n:'Área de producción 4 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:27,w:12,d:8},
+ {id:'parc',sn:'Arco sumergido',n:'Soldadura por arco sumergido · recubrimiento de ruedas y rodillos (Lincoln, fundente Stoody)',t:'arcosum',x:PX+30,z:38.5,w:12,d:10},
+ {id:'pm3',sn:'Área de producción 3',n:'Área de producción 3 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:52,w:12,d:8},
+ {id:'pm2',sn:'Área de producción 2',n:'Área de producción 2 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:72,w:12,d:8},
+ {id:'pm1',sn:'Área de producción 1',n:'Área de producción 1 · mesa de trabajo · responsable por asignar',t:'mesa',x:PX+30,z:81.5,w:12,d:8.5},
  {id:'pkoi',sn:'Pantógrafo rojo',n:'Pantógrafo CNC Koike · doble cabezal (2 oxicorte y 1 plasma, 12" de corte)',t:'mesacorte',x:PX+30,z:91,w:11,d:16,roja:1},
  {id:'alm',sn:'Almacén barra y tubo',n:'Almacén barra y tubo · material de recuperación',t:'almacen',x:0.6,z:0.6,w:13.4,d:3.4},
  {id:'sol',sn:'Soldadura',n:'Área de soldadura',t:'soldadura',x:0.6,z:4.6,w:6.6,d:7.6},
@@ -57,8 +55,6 @@ const M=[
  {id:'aeje',sn:'Armado de ejes',n:'Armado de ejes',t:'ejes',x:18,z:33,w:5.2,d:7},
  {id:'herc',sn:'Almacén Hércules',n:'Almacén Refaccionaria Hércules (resguardo)',t:'jaula',x:32.4,z:40.6,w:3.4,d:3.4},
  {id:'comp',sn:'Compresores',n:'Compresores',t:'compresor',x:11.6,z:43.6,w:1.8,d:2.6},
- {id:'est',sn:'Estacionamiento de grúas',n:'Patio trasero · estacionamiento techado de las grúas HIAB',t:'estac',x:6,z:60,w:28,d:14},
- {id:'motos',sn:'Motos y scrap',n:'Patio trasero · estacionamiento de motos y scrap',t:'rack',x:0.6,z:60,w:4.4,d:14},
  {id:'sier',sn:'Sierra cinta',n:'Sierra cinta',t:'sierra',x:13.8,z:43.6,w:2.2,d:2.6},
 ];
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -89,7 +85,7 @@ function render(cont,opts){
  const cyl=(r,h,c,x,y,z,ax,p=S)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),(c&&typeof c==='object')?c:mat(c||'#c9ced4'));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;p.add(m);return m};
  // nave
  box(W+2,.2,D+2,piso(W+2,D+2,'#80838a'),W/2,-.1,D/2);
- box(W+2,.2,19,piso(W+2,19,'#55585e'),W/2,-.12,D+10.5);  // patio trasero (asfalto)
+
  const yl=(x1,z1,x2,z2)=>{const l=Math.hypot(x2-x1,z2-z1);box(x2===x1?.14:l,.02,z2===z1?.14:l,'#E0B21B',(x1+x2)/2,.02,(z1+z2)/2)};
  yl(8.4,4.2,29.5,4.2);yl(10.9,6.6,29.5,6.6);yl(8.4,4.2,8.4,D);yl(10.9,6.6,10.9,D);
  const wm=mat('#8d939b');wm.transparent=true;wm.opacity=.55;
@@ -341,15 +337,33 @@ function render(cont,opts){
  function armadop(g,w,d){const q=grupo(g,0,0,0);box(7,.18,3.4,metal('#6b7077'),0,1,0,q);[-1,1].forEach(x=>[-1,0,1].forEach(z=>{if(z===0&&true)return;box(.18,.95,.18,'#3a3e44',x*3.2,.47,z*1.45,q)}));[-1,1].forEach(x=>box(.18,.95,.18,'#3a3e44',x*3.2,.47,0,q));box(6.6,.1,3,'#3a3e44',0,.25,0,q);
   const tor=grupo(q,2.9,1.09,1.2);box(.45,.28,.38,'#2f5f9e',0,.14,0,tor);box(.1,.1,.55,metal(),0,.22,.35,tor);box(1.6,.3,.8,'#8d939b',-1,1.24,-.4,q);for(let i=0;i<4;i++)box(.9,.05,.35,'#c9ced4',1.2,1.12+i*.06,-.8,q)}
  function nave(g,w,d){}
- function arcosum(g,w,d){const f=(fase+=.7),A='#2f5fa8';const q=grupo(g,0,0,0);
-  [-1,1].forEach(s=>{box(.35,4.2,.35,A,s*(w*.32),2.1,-d*.3,q);box(.35,4.2,.35,A,s*(w*.32),2.1,d*.1,q);box(.5,.3,d*.5,A,s*(w*.32),.15,-d*.1,q)});
-  box(w*.68,.45,.5,A,0,4.2,-d*.1,q);for(let i=0;i<12;i++)box(w*.68/12*.6,.16,.02,i%2?'#1d1d1d':'#F2B705',-w*.32+.3+i*w*.68/11.5,4.0,.17,q);
-  const car=grupo(q,0,0,-d*.1);box(1.1,.9,.9,'#3a3e44',0,3.6,0,car);cyl(.45,.5,'#8d939b',0,3.1,.2,'x',car);cyl(.05,1.8,'#c9ced4',0,2.3,0,null,car);
-  const luz=new THREE.Mesh(new THREE.SphereGeometry(.12,10,10),new THREE.MeshBasicMaterial({color:'#bfe3ff'}));luz.position.set(0,1.35,0);car.add(luz);
-  const p=cyl(.55,3.2,'#6b7077',0,.95,-d*.1,'x',q);[-1,1].forEach(s=>{box(.5,.6,.9,'#4a4e55',s*1.9,.3,-d*.1,q)});
-  const c=mat('#C0262D');c.transparent=true;c.opacity=.8;[-1,1].forEach(s=>box(.06,1.9,2.6,c,s*w*.46,.95,d*.25,g));box(3,1.9,.06,c,0,.95,d*.44,g);
-  box(.8,1.2,.7,'#2f5fa8',w*.36,.6,d*.3,g);
-  ANIM.push(t=>{car.position.x=Math.sin(t/2600+f)*w*.18;luz.material.color.setHSL(.58,1,.7+.3*Math.abs(Math.sin(t/70)));p.rotation.x=t/900})}
+ function arcosum(g,w,d){const f=(fase+=.7),AZ='#2f5fa8',AM='#F2B705',NG='#1d1d1d';
+  // posicionador giratorio: bancada azul con motor y cadena, la rueda gira sobre eje horizontal
+  const bx=-w*.18;box(3.6,.9,1.6,AZ,bx-1.2,.45,0,g);box(.9,.7,.8,'#3a4a60',bx-2.4,1.25,-.2,g);cyl(.35,.9,'#8d939b',bx-2.4,1.25,.35,'z',g);
+  const cad=cyl(.42,.12,'#5f656d',bx-.9,1.3,.85,'z',g);box(.2,1.5,.2,AZ,bx-.2,1.1,0,g);
+  const eje=grupo(g,bx+1.3,1.75,0);const rue=new THREE.Group();eje.add(rue);
+  {const m=metal('#4b5560');const r1=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,1.1,40),m);r1.rotation.z=Math.PI/2;rue.add(r1);
+   const r2=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,1.3,40),metal('#3d454f'));r2.rotation.z=Math.PI/2;rue.add(r2);
+   const r3=new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,2.6,24),metal('#c9ced4'));r3.rotation.z=Math.PI/2;r3.position.x=1.1;rue.add(r3);
+   for(let i=0;i<8;i++){const k=new THREE.Mesh(new THREE.BoxGeometry(.06,.22,.06),mat('#2a2f36'));const an=i/8*Math.PI*2;k.position.set(-.56,Math.cos(an)*.9,Math.sin(an)*.9);rue.add(k)}}
+  // soporte de rodillos del otro lado
+  const sx=bx+3.2;box(1.3,.1,1.2,'#5f656d',sx,1.3,0,g);[-1,1].forEach(a=>[-1,1].forEach(b=>cyl(.07,1.3,'#3f4b5c',sx+a*.5,.65,b*.45,null,g)));cyl(.18,.3,'#8d939b',sx,1.5,-.25,'z',g);cyl(.18,.3,'#8d939b',sx,1.5,.25,'z',g);
+  // columna y brazo (pluma) con franjas amarillo/negro, cabezal Lincoln colgando sobre la rueda
+  const cx=w*.36,cz=-d*.3;cyl(.32,5.8,AM,cx,2.9,cz,null,g);box(1.4,.3,1.4,'#4a4e55',cx,.15,cz,g);
+  const br=grupo(g,cx,5.4,cz);const L=cx-(bx+1.3)+1.2;box(L,.55,.55,AM,-L/2+.3,0,0,br);for(let i=0;i<10;i++)box(L/10*.5,.57,.57,NG,-L+.6+i*L/10,0,0,br);
+  const cab=grupo(br,-(cx-(bx+1.3)),0,-cz);box(.9,1,.7,'#2b2f36',0,-.8,0,cab);box(.5,.8,.5,'#C0262D',.55,-1.1,.1,cab);   // gabinete Lincoln
+  const bob=new THREE.Mesh(new THREE.TorusGeometry(.38,.1,10,26),metal('#b7bcc2'));bob.position.set(0,.45,0);cab.add(bob);  // bobina de alambre
+  cyl(.25,.6,'#c9ced4',-.3,-1.35,.15,null,cab);const tolva=new THREE.Mesh(new THREE.ConeGeometry(.28,.5,14),mat('#7a8088'));tolva.rotation.x=Math.PI;tolva.position.set(.25,-1.45,-.15);cab.add(tolva);
+  const ant=cyl(.06,.9,'#d5d9de',0,-1.85,0,null,cab);
+  const luz=new THREE.Mesh(new THREE.SphereGeometry(.16,12,12),new THREE.MeshBasicMaterial({color:'#cfe9ff'}));luz.position.set(0,-2.33,0);cab.add(luz);
+  const pl=new THREE.PointLight('#9fd0ff',1.4,6,1.6);pl.position.set(0,-2.2,.3);cab.add(pl);
+  const chis=[];for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color:'#ffb347'}));cab.add(c);chis.push({c,a:Math.random()*6.28,v:.6+Math.random()})}
+  // tambos de fundente Stoody (naranja), mesa de trabajo y cortinas rojas
+  [[-w*.38,d*.3],[w*.05,d*.36]].forEach(([x,z])=>{cyl(.42,.75,'#E8641B',x,.38,z,null,g);cyl(.43,.06,NG,x,.5,z,null,g)});
+  box(2.4,.12,1.2,metal('#6b7077'),-w*.33,.95,-d*.32,g);[-1,1].forEach(a=>[-1,1].forEach(b=>box(.1,.9,.1,'#3a3e44',-w*.33+a*1.1,.45,-d*.32+b*.5,g)));
+  const c=mat('#C0262D');c.transparent=true;c.opacity=.78;box(.06,2,3.2,c,w*.47,1,d*.05,g);box(3.4,2,.06,c,w*.28,1,d*.45,g);box(.06,2,2.6,c,-w*.47,1,d*.2,g);
+  ANIM.push(t=>{rue.rotation.x=-t/2200;cad.rotation.y=t/300;const fl=.6+.4*Math.abs(Math.sin(t/55+f));luz.material.color.setHSL(.57,1,.72+.25*fl);pl.intensity=1+fl;
+   chis.forEach((p,i)=>{const k=((t/600*p.v)+i/14)%1;p.c.position.set(Math.cos(p.a)*k*.9,-2.3+k*.5-k*k*1.6,Math.sin(p.a)*k*.9+.2)})})}
  function prensa(g,w,d){const A='#2c5a8f';box(w,.3,d,'#5f656d',0,.15,0,g);[-1,1].forEach(s=>box(.45,4.4,d*.8,A,s*w*.38,2.35,0,g));box(w,1,d*.8,A,0,4.6,0,g);box(w*.75,.7,d*.7,A,0,1,0,g);
   const r=box(w*.5,.5,d*.5,metal('#c9ced4'),0,3.6,0,g);cyl(.35,1,A,0,5.4,0,null,g);ANIM.push(t=>{r.position.y=3.3+.35*Math.sin(t/1400)})}
  function estac(g,w,d){const lona=mat('#efe4c8');lona.side=THREE.DoubleSide;lona.transparent=true;lona.opacity=.85;
