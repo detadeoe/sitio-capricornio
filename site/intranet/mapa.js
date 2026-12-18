@@ -337,33 +337,63 @@ function render(cont,opts){
  function armadop(g,w,d){const q=grupo(g,0,0,0);box(7,.18,3.4,metal('#6b7077'),0,1,0,q);[-1,1].forEach(x=>[-1,0,1].forEach(z=>{if(z===0&&true)return;box(.18,.95,.18,'#3a3e44',x*3.2,.47,z*1.45,q)}));[-1,1].forEach(x=>box(.18,.95,.18,'#3a3e44',x*3.2,.47,0,q));box(6.6,.1,3,'#3a3e44',0,.25,0,q);
   const tor=grupo(q,2.9,1.09,1.2);box(.45,.28,.38,'#2f5f9e',0,.14,0,tor);box(.1,.1,.55,metal(),0,.22,.35,tor);box(1.6,.3,.8,'#8d939b',-1,1.24,-.4,q);for(let i=0;i<4;i++)box(.9,.05,.35,'#c9ced4',1.2,1.12+i*.06,-.8,q)}
  function nave(g,w,d){}
- function arcosum(g,w,d){const f=(fase+=.7),AZ='#2f5fa8',AM='#F2B705',NG='#1d1d1d';
-  // posicionador giratorio: bancada azul con motor y cadena, la rueda gira sobre eje horizontal
-  const bx=-w*.18;box(3.6,.9,1.6,AZ,bx-1.2,.45,0,g);box(.9,.7,.8,'#3a4a60',bx-2.4,1.25,-.2,g);cyl(.35,.9,'#8d939b',bx-2.4,1.25,.35,'z',g);
-  const cad=cyl(.42,.12,'#5f656d',bx-.9,1.3,.85,'z',g);box(.2,1.5,.2,AZ,bx-.2,1.1,0,g);
-  const eje=grupo(g,bx+1.3,1.75,0);const rue=new THREE.Group();eje.add(rue);
-  {const m=metal('#4b5560');const r1=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,1.1,40),m);r1.rotation.z=Math.PI/2;rue.add(r1);
-   const r2=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,1.3,40),metal('#3d454f'));r2.rotation.z=Math.PI/2;rue.add(r2);
-   const r3=new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,2.6,24),metal('#c9ced4'));r3.rotation.z=Math.PI/2;r3.position.x=1.1;rue.add(r3);
-   for(let i=0;i<8;i++){const k=new THREE.Mesh(new THREE.BoxGeometry(.06,.22,.06),mat('#2a2f36'));const an=i/8*Math.PI*2;k.position.set(-.56,Math.cos(an)*.9,Math.sin(an)*.9);rue.add(k)}}
-  // soporte de rodillos del otro lado
-  const sx=bx+3.2;box(1.3,.1,1.2,'#5f656d',sx,1.3,0,g);[-1,1].forEach(a=>[-1,1].forEach(b=>cyl(.07,1.3,'#3f4b5c',sx+a*.5,.65,b*.45,null,g)));cyl(.18,.3,'#8d939b',sx,1.5,-.25,'z',g);cyl(.18,.3,'#8d939b',sx,1.5,.25,'z',g);
-  // columna y brazo (pluma) con franjas amarillo/negro, cabezal Lincoln colgando sobre la rueda
-  const cx=w*.36,cz=-d*.3;cyl(.32,5.8,AM,cx,2.9,cz,null,g);box(1.4,.3,1.4,'#4a4e55',cx,.15,cz,g);
-  const br=grupo(g,cx,5.4,cz);const L=cx-(bx+1.3)+1.2;box(L,.55,.55,AM,-L/2+.3,0,0,br);for(let i=0;i<10;i++)box(L/10*.5,.57,.57,NG,-L+.6+i*L/10,0,0,br);
-  const cab=grupo(br,-(cx-(bx+1.3)),0,-cz);box(.9,1,.7,'#2b2f36',0,-.8,0,cab);box(.5,.8,.5,'#C0262D',.55,-1.1,.1,cab);   // gabinete Lincoln
-  const bob=new THREE.Mesh(new THREE.TorusGeometry(.38,.1,10,26),metal('#b7bcc2'));bob.position.set(0,.45,0);cab.add(bob);  // bobina de alambre
-  cyl(.25,.6,'#c9ced4',-.3,-1.35,.15,null,cab);const tolva=new THREE.Mesh(new THREE.ConeGeometry(.28,.5,14),mat('#7a8088'));tolva.rotation.x=Math.PI;tolva.position.set(.25,-1.45,-.15);cab.add(tolva);
-  const ant=cyl(.06,.9,'#d5d9de',0,-1.85,0,null,cab);
-  const luz=new THREE.Mesh(new THREE.SphereGeometry(.16,12,12),new THREE.MeshBasicMaterial({color:'#cfe9ff'}));luz.position.set(0,-2.33,0);cab.add(luz);
-  const pl=new THREE.PointLight('#9fd0ff',1.4,6,1.6);pl.position.set(0,-2.2,.3);cab.add(pl);
-  const chis=[];for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color:'#ffb347'}));cab.add(c);chis.push({c,a:Math.random()*6.28,v:.6+Math.random()})}
-  // tambos de fundente Stoody (naranja), mesa de trabajo y cortinas rojas
-  [[-w*.38,d*.3],[w*.05,d*.36]].forEach(([x,z])=>{cyl(.42,.75,'#E8641B',x,.38,z,null,g);cyl(.43,.06,NG,x,.5,z,null,g)});
-  box(2.4,.12,1.2,metal('#6b7077'),-w*.33,.95,-d*.32,g);[-1,1].forEach(a=>[-1,1].forEach(b=>box(.1,.9,.1,'#3a3e44',-w*.33+a*1.1,.45,-d*.32+b*.5,g)));
-  const c=mat('#C0262D');c.transparent=true;c.opacity=.78;box(.06,2,3.2,c,w*.47,1,d*.05,g);box(3.4,2,.06,c,w*.28,1,d*.45,g);box(.06,2,2.6,c,-w*.47,1,d*.2,g);
-  ANIM.push(t=>{rue.rotation.x=-t/2200;cad.rotation.y=t/300;const fl=.6+.4*Math.abs(Math.sin(t/55+f));luz.material.color.setHSL(.57,1,.72+.25*fl);pl.intensity=1+fl;
-   chis.forEach((p,i)=>{const k=((t/600*p.v)+i/14)%1;p.c.position.set(Math.cos(p.a)*k*.9,-2.3+k*.5-k*k*1.6,Math.sin(p.a)*k*.9+.2)})})}
+ function arcosum(g,w,d){const f=(fase+=.7),AZ='#2a5ca8',AZO='#1f4680',AM='#F2B705',NG='#1d1d1d',AC=metal('#7d858f'),ACO=metal('#4a5059');
+  const perfil=(L,x,y,z,ax,c)=>{const q=grupo(g,x,y,z);if(ax==='z')q.rotation.y=Math.PI/2;box(L,.06,.3,c||ACO,0,.17,0,q);box(L,.06,.3,c||ACO,0,-.17,0,q);box(L,.3,.05,c||ACO,0,0,0,q);return q};   // viga IPR
+  const tornillos=(x,y,z,p=g)=>[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>cyl(.035,.1,'#2a2e33',x+a*.22,y+.06,z+b*.22,null,p));
+  // ===== posicionador (giratorio) =====
+  const px=-w*.2;                                                             // centro de la bancada
+  perfil(4.2,px-.6,.17,-.7);perfil(4.2,px-.6,.17,.7);[-2.5,-.6,1.3].forEach(x=>perfil(1.4,px+x,.17,0,'z'));          // base de vigas
+  box(4.4,.08,1.9,AC,px-.6,.38,0,g);                                           // placa de base
+  const banco=grupo(g,px-1.3,0,0);box(2.6,.9,1.4,AZ,0,.87,0,banco);box(2.7,.08,1.5,AZO,0,1.35,0,banco);
+  [-1,1].forEach(s=>box(2.4,.06,.04,AZO,0,.7,s*.71,banco));
+  // motorreductor con aletas, cadena y catarinas
+  const mot=grupo(banco,-.7,1.7,-.15);{const cm=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.75,24),mat('#4b5563'));cm.rotation.z=Math.PI/2;mot.add(cm);
+   for(let i=0;i<10;i++){const a2=i/10*Math.PI*2;const fin=new THREE.Mesh(new THREE.BoxGeometry(.7,.05,.03),mat('#5b6473'));fin.position.set(0,Math.cos(a2)*.33,Math.sin(a2)*.33);fin.rotation.x=a2;mot.add(fin)}
+   const red=new THREE.Mesh(new THREE.BoxGeometry(.5,.55,.55),mat('#3b4a63'));red.position.set(.6,-.05,0);mot.add(red)}
+  const cat1=cyl(.16,.06,'#8d939b',-.1,1.65,.45,'z',banco),cat2=cyl(.36,.06,'#8d939b',1.05,1.75,.45,'z',banco);
+  const cad=grupo(banco,0,0,.47);{const L=1.17;for(let i=0;i<22;i++){const e=new THREE.Mesh(new THREE.BoxGeometry(.07,.035,.035),mat('#30353b'));cad.add(e);e.userData.i=i}}
+  // flecha y chumaceras sobre pedestal de placas atornilladas (como en la foto)
+  const ejeY=2.1,ex=px+1.1;
+  const ped=(x)=>{const q=grupo(g,x,0,0);box(1.3,.1,1.2,AC,0,1.15,0,q);box(1.2,.1,1.1,AC,0,1.6,0,q);tornillos(0,1.6,0,q);
+    [[-.5,-.45],[-.5,.45],[.5,-.45],[.5,.45]].forEach(([a2,b2])=>{cyl(.07,1.55,'#2f5fa8',a2,.78,b2,null,q);cyl(.05,.5,'#c9ced4',a2,1.4,b2,null,q)});
+    box(1.5,.08,1.4,'#3a3e44',0,.04,0,q);const ch=grupo(q,0,1.65,0);box(.5,.32,.7,'#454b53',0,.16,0,ch);cyl(.2,.4,'#454b53',0,.42,0,'x',ch);return q};
+  ped(ex+2.3);
+  const eje=grupo(g,ex,ejeY,0),rue=new THREE.Group();eje.add(rue);
+  {const pts=[[0,-.7],[.45,-.7],[.45,-.62],[1.05,-.62],[1.12,-.5],[1.22,-.5],[1.22,-.18],[1.3,-.18],[1.3,.18],[1.22,.18],[1.22,.5],[1.12,.5],[1.05,.62],[.45,.62],[.45,.7],[0,.7]].map(([r,y])=>new THREE.Vector2(r,y));
+   const lg=new THREE.Mesh(new THREE.LatheGeometry(pts,56),new THREE.MeshStandardMaterial({color:'#4d555e',roughness:.4,metalness:.8,side:THREE.DoubleSide}));lg.rotation.z=Math.PI/2;rue.add(lg);
+   const fl=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,4.2,28),metal('#cdd2d8'));fl.rotation.z=Math.PI/2;fl.position.x=.9;rue.add(fl);
+   for(let i=0;i<8;i++){const a2=i/8*Math.PI*2;const k=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.12,8),mat('#2a2f36'));k.rotation.z=Math.PI/2;k.position.set(-.72,Math.cos(a2)*.3,Math.sin(a2)*.3);rue.add(k)}
+   const cord=new THREE.Mesh(new THREE.TorusGeometry(1.3,.035,8,64),new THREE.MeshStandardMaterial({color:'#9aa3ad',roughness:.3,metalness:.9}));cord.rotation.y=Math.PI/2;rue.add(cord)}   // cordón de soldadura
+  // ===== columna y pluma (manipulador) =====
+  const cx=w*.33,cz=-d*.32,H=6.2;
+  box(2,.12,2,AC,cx,.06,cz,g);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a2,b2])=>{const c2=box(.06,.9,.7,AM,cx+a2*.55,.5,cz+b2*.55,g);if(b2)c2.rotation.y=Math.PI/2});
+  [[-.85,-.85],[-.85,.85],[.85,-.85],[.85,.85]].forEach(([a2,b2])=>cyl(.05,.1,'#2a2e33',cx+a2,.15,cz+b2,null,g));
+  box(.5,H,.5,AM,cx,H/2+.1,cz,g);for(let i=0;i<8;i++)box(.52,.25,.52,NG,cx,.6+i*.8,cz,g);
+  const car=grupo(g,cx,0,cz);box(.8,.8,.8,'#3a3e44',0,0,0,car);
+  const br=grupo(car,0,0,0);const L=cx-ex+1.4;box(L,.45,.45,AM,-L/2+.4,0,0,br);for(let i=0;i<9;i++)box(L/9*.5,.47,.47,NG,-L+.7+i*L/9,0,0,br);box(.5,.5,.5,'#3a3e44',.55,0,0,br);
+  const cab=grupo(br,-(cx-ex),0,-cz);
+  box(.6,.5,.5,'#2b2f36',0,-.45,0,cab);box(.4,.55,.35,'#B3202A',0,-.95,.25,cab);                                                   // alimentador Lincoln
+  const bob=new THREE.Mesh(new THREE.TorusGeometry(.4,.13,12,32),metal('#b7bcc2'));bob.position.set(0,.15,0);cab.add(bob);cyl(.12,.3,'#2b2f36',0,.15,0,'z',cab);
+  const tol=new THREE.Mesh(new THREE.CylinderGeometry(.28,.1,.6,16),mat('#6b7280'));tol.position.set(.35,-.95,-.2);cab.add(tol);
+  const man=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(.35,-1.25,-.2),new THREE.Vector3(.2,-1.55,-.1),new THREE.Vector3(.08,-1.85,0)]),12,.04,8),mat('#30353b'));cab.add(man);
+  cyl(.07,.7,'#d5d9de',0,-1.65,0,null,cab);cyl(.1,.2,'#c08a3e',0,-2.05,0,null,cab);
+  const luz=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),new THREE.MeshBasicMaterial({color:'#cfe9ff'}));luz.position.set(0,-2.2,0);cab.add(luz);
+  const pl=new THREE.PointLight('#9fd0ff',1.4,6,1.6);pl.position.set(0,-2.1,.3);cab.add(pl);
+  const chis=[];for(let i=0;i<16;i++){const c2=new THREE.Mesh(new THREE.SphereGeometry(.03,6,6),new THREE.MeshBasicMaterial({color:'#ffb347'}));cab.add(c2);chis.push({c:c2,a:Math.random()*6.28,v:.6+Math.random()})}
+  car.position.y=ejeY+1.3+2.2;                                                  // la boquilla queda sobre la rueda
+  // fuente de poder Lincoln, cables, tambos de fundente y mesa de herramienta
+  const fp=grupo(g,cx-.2,0,cz+1.8);box(.8,1.1,1.1,'#B3202A',0,.65,0,fp);box(.82,.1,1.12,NG,0,1.22,0,fp);box(.04,.35,.5,NG,.42,.8,0,fp);box(.9,.1,1.2,'#3a3e44',0,.05,0,fp);
+  const cab2=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(cx-.2,.3,cz+1.2),new THREE.Vector3(cx-1,.05,cz+.6),new THREE.Vector3(ex+.6,.05,.9),new THREE.Vector3(ex+.6,.9,.8)]),24,.05,8),mat('#B5422A'));g.add(cab2);
+  [[-w*.4,d*.32],[-w*.28,d*.38],[w*.12,d*.36]].forEach(([x,z])=>{cyl(.42,.78,'#E8641B',x,.39,z,null,g);cyl(.43,.05,NG,x,.55,z,null,g);cyl(.43,.05,NG,x,.2,z,null,g);box(.5,.14,.01,NG,x,.42,z+.43,g)});
+  box(2.2,.1,1.1,metal('#6b7077'),-w*.36,.95,-d*.3,g);[-1,1].forEach(a2=>[-1,1].forEach(b2=>box(.1,.9,.1,'#3a3e44',-w*.36+a2*1,.45,-d*.3+b2*.45,g)));box(.5,.3,.3,'#E8641B',-w*.4,1.15,-d*.3,g);
+  const c=mat('#C0262D');c.transparent=true;c.opacity=.75;const cort=(x,z,ry,L)=>{const q=grupo(g,x,0,z);q.rotation.y=ry;box(L,1.9,.04,c,0,1.15,0,q);box(L,.05,.05,'#2a2e33',0,2.1,0,q);[-1,1].forEach(s=>{box(.05,2.1,.05,'#2a2e33',s*L/2,1.05,0,q);box(.05,.05,.7,'#2a2e33',s*L/2,.03,0,q)})};
+  cort(w*.47,d*.05,Math.PI/2,3.2);cort(w*.27,d*.46,0,3.4);cort(-w*.47,d*.15,Math.PI/2,2.6);
+  ANIM.push(t=>{rue.rotation.x=-t/2600;cat1.rotation.y=t/250;cat2.rotation.y=t/560;
+   cad.children.forEach(e=>{const k=((e.userData.i/22)+t/4000)%1,P=2*1.15+Math.PI*(.16+.36);let x,y;const u=k*P;
+    if(u<1.15){x=-.1+u;y=1.65+.16+(u/1.15)*.2}else if(u<1.15+Math.PI*.36){const a2=(u-1.15)/.36-Math.PI/2;x=1.05+Math.cos(a2)*.36;y=1.75+Math.sin(-a2)*.36}else if(u<2.3+Math.PI*.36){const v=u-1.15-Math.PI*.36;x=1.05-v;y=1.75-.36+(v/1.15)*.2}else{const a2=(u-2.3-Math.PI*.36)/.16+Math.PI/2;x=-.1+Math.cos(a2)*.16;y=1.65+Math.sin(-a2)*.16}
+    e.position.set(x,y,0)});
+   const fl=.6+.4*Math.abs(Math.sin(t/55+f));luz.material.color.setHSL(.57,1,.72+.25*fl);pl.intensity=1+fl;
+   chis.forEach((p,i)=>{const k=((t/600*p.v)+i/16)%1;p.c.position.set(Math.cos(p.a)*k*.9,-2.2+k*.5-k*k*1.6,Math.sin(p.a)*k*.9+.2)})})}
  function prensa(g,w,d){const A='#2c5a8f';box(w,.3,d,'#5f656d',0,.15,0,g);[-1,1].forEach(s=>box(.45,4.4,d*.8,A,s*w*.38,2.35,0,g));box(w,1,d*.8,A,0,4.6,0,g);box(w*.75,.7,d*.7,A,0,1,0,g);
   const r=box(w*.5,.5,d*.5,metal('#c9ced4'),0,3.6,0,g);cyl(.35,1,A,0,5.4,0,null,g);ANIM.push(t=>{r.position.y=3.3+.35*Math.sin(t/1400)})}
  function estac(g,w,d){const lona=mat('#efe4c8');lona.side=THREE.DoubleSide;lona.transparent=true;lona.opacity=.85;
