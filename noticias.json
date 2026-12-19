@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-19T11:59:39Z",
+"actualizado": "2026-12-19T17:00:20Z",
 "temas": [
 {
 "id": "minas",
@@ -76,13 +76,6 @@
 "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMVdicC1teTZuNTJkSjlaQXhaRlFpdFZ2ejhFbEY1Z1N6bUZlSDdSb2c1dUJaR3JNV0o0eTVucm9EWmJJVDN3d2t4cVZzQ1o1WWhhd01FQXdXWmF0Rkc0TnA2aWduc01lZWZjdFptbTZnY2VubFMyY3psY3ZFN2ZCNWFBU2pTak5VWFVoUGVlMW9pYmNMSWhnOXlKMVU0LTFhdGFXUQ?oc=5",
 "d": "2026-12-04T20:17:06Z",
 "o": 4
-},
-{
-"t": "En Veracruz, presidenta Sheinbaum inicia operaciones de planta de aprovechamiento de gas en campo Pemex Ixachi",
-"s": "Billie Parker Noticias",
-"u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb2xTbjRyQ2ZsQzdrT3lHQmVseHRGWmVqLUEyeTZiN2hVNTFPRmozT0dHOVRGc3dlV3p6RkRQWTJzNmRWZm5lMF9fQXplYVJqcXRMeHVTMHF5WXFtNkFJWk1Qa0lBUGdrRXhTdy1PbWVobkJBOWpSb0FQeUFnYzhCOVQyTlV5T1VoclRrWmViT2lpdzlWS1QyOHllT1hjRUhwQzVRYWdCU05OZWJ3N2FCUGV5NGRhaVd0R2pEbzlhZkhvb1pZTnNzXzdyd2JrY25mR0tmZ2dIdDdNYnc?oc=5",
-"d": "2026-11-28T15:46:11Z",
-"o": 3
 }
 ]
 },
@@ -90,6 +83,13 @@
 "id": "plantas",
 "nombre": "Inversiones industriales",
 "items": [
+{
+"t": "Toluca suma 500 empleos proyectados con la nueva planta de Hubbell",
+"s": "LM Noticias",
+"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLUFLU1YtMW12b0ZzYktuMHBGNi0tNE0yZVhHbi13bTUtZHZnMlpGNVpYTmgxUklCNzRscWp6WnI4MzhraUkwdEZXN2V4VXhwNC1nRHJheVNfMnczN3lhYkdBV2ZBVGFNOUpGeWlPdmtKVnpxUFRndXJaOG5mZVktLXlQaGowWVdORHN2MmZxUzBiTUlOTmF2RU1DNkY3djRHUGMyTDVTVGh5QmtvaVcyZUhXRE0?oc=5",
+"d": "2026-12-18T18:35:53Z",
+"o": 5
+},
 {
 "t": "Laboratorios Best invertirá 1,000 millones de pesos en nueva planta farmacéutica en Chalco; triplicará su capacidad de producción",
 "s": "Tu Interfaz de Negocios",
@@ -248,13 +248,6 @@
 "o": 4
 },
 {
-"t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
-"s": "T21",
-"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
-"d": "2026-12-11T19:31:15Z",
-"o": 3
-},
-{
 "t": "Capacidad eléctrica, clave para atraer inversión industrial al norte de México",
 "s": "realestatemarket.com.mx",
 "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOVzFIWk9iZjZhMkR5dTZsLW5OOWJpLWNjSUJrd2QtZHNNMlFTU3NLVGxWbmxRS3BqSEd0c3ppb1JkX05tWm41R2NHWTBGZjd1bmF2Zlh0T2ZWNWJOUDRYZFFETlZ0UEcxbU9xUE5BcVI5QS1aRmtGUHpWWkstR2w0WE5uLThUOVFOTUlRNmRVUEtFMGViUzRBRExmQm5pNFA5N3VPcFl5dEY4cmhwdzZpSDJKb2FQS3gtcGV5RE1sWEd1czB3TEJqNHd3ZXlOcXJKNnlCaXZoQTltQjJEeVE?oc=5",
@@ -276,6 +269,13 @@
 "o": 4
 },
 {
+"t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
+"s": "T21",
+"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
+"d": "2026-12-11T08:00:00Z",
+"o": 3
+},
+{
 "t": "Seguridad Pública recupera unidades robadas en parque industrial de Hidalgo",
 "s": "Criterio Hidalgo",
 "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeVlvTDNLSkdUb3NaSkdTTGpBckt2TXJNTjJYY0FOME5PYXVRZWhucTFxc3B5T2wyNFRVaWt4MVdWbGVDTV9HckxXWEFnUWI0MWJOeXNyTEstQkl4eHlXRmVKUkNLNnkwRzlXQmZ4RVpxMGJoMUxjZl96R0t2bkpJUjhRRUNDYVY1TWpORDBLTkk5cU1GR3ZpSGxvcUFWSjVFYXdhVEU1X3B2bnlUZTB4bDViSFFiZnRXWVZQSQ?oc=5",
@@ -288,13 +288,6 @@
 "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNS1NoMVFRNmFSRHp3dUpJOXMyTlBRbUc4aW1sdTBCcm1RODVZNTNiTnVTM3JMN2JLdDB5X2N1bUJzWjNLR2FTRG5SUXI5OHc5Q3VfOUFjb0ZfeWRhWXM1VTJpbFhCQlR5WFBVTFVERjJSRlY5YkNqUDkwTnUtcjZZT1FzNTM0QzB6aUtCQTJza0tEOWptZXNBNDRJN3Vod9IBngFBVV95cUxNS1NoMVFRNmFSRHp3dUpJOXMyTlBRbUc4aW1sdTBCcm1RODVZNTNiTnVTM3JMN2JLdDB5X2N1bUJzWjNLR2FTRG5SUXI5OHc5Q3VfOUFjb0ZfeWRhWXM1VTJpbFhCQlR5WFBVTFVERjJSRlY5YkNqUDkwTnUtcjZZT1FzNTM0QzB6aUtCQTJza0tEOWptZXNBNDRJN3Vodw?oc=5",
 "d": "2026-12-10T22:53:20Z",
 "o": 4
-},
-{
-"t": "Toluca suma 500 empleos proyectados con la nueva planta de Hubbell",
-"s": "LM Noticias",
-"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLUFLU1YtMW12b0ZzYktuMHBGNi0tNE0yZVhHbi13bTUtZHZnMlpGNVpYTmgxUklCNzRscWp6WnI4MzhraUkwdEZXN2V4VXhwNC1nRHJheVNfMnczN3lhYkdBV2ZBVGFNOUpGeWlPdmtKVnpxUFRndXJaOG5mZVktLXlQaGowWVdORHN2MmZxUzBiTUlOTmF2RU1DNkY3djRHUGMyTDVTVGh5QmtvaVcyZUhXRE0?oc=5",
-"d": "2026-12-10T22:20:22Z",
-"o": 5
 },
 {
 "t": "Asiático provoca accidente al tratar de ingresar a parque industrial en Ramos Arizpe",
@@ -474,13 +467,6 @@
 "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOai1KdjRwZng5UC1oRk1PbDFLd2J0cDFrY1c5Z0g3STJYMWtjQVZvQVlpUEpyRGlaTW5BOFFSdk93YUc3cm1QWmpxYUhvQmJHaEFiZXFiR3A3ZkJqM0VDT1lRajNRRnhqOW1MTmU5TDhOV1NNcFMwWV9CTS1JX3ppckpuemIwSDRCUDFiejYxUm9aWC1FTWdCeDBadzZrT1Zpcy15dzlZM3RIUEUtS2g5WURnd0ZXM3d0dDRNWU5aNzh6aGhrQ3luSlE1RDZfNTFySlN6Tw?oc=5",
 "d": "2026-12-15T14:49:43Z",
 "o": 4
-},
-{
-"t": "Renato Catallini: “La industria es empleo de calidad, inversión, desarrollo, educación técnica; es progreso”",
-"s": "El Informante",
-"u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaWNsWW1vYnZRd3IxbnQ4QWxNb3QtZDFzZGZLVGFrY0tQcVRnVjI1QzBUTHZnMzVsMkV2d1dGeFN2T2RXNHJuZ1p1VUdNZkQyclE1dk01STZ5THQ2SC1RRHgtMlkyTmRmdXlNNDFWdnBQZGljaENqVWpENUJHVkdWOVZrX0Q1bG1hM2x6TEhxdlV4d29sUFFHUXZDcDlwckRpalk4Nzk4cVFkOXVrSzJBbkRUbjJBVTR3NWlOd2tlbThVaFRIcFd3ZUZsTUcyYUZiZVE?oc=5",
-"d": "2026-12-14T12:26:58Z",
-"o": 3
 },
 {
 "t": "Ternium invierte U$S 35 millones con miras a garantizar la vida útil de su alto horno al menos hasta 2032",
