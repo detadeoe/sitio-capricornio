@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-20T17:18:38Z",
+"actualizado": "2026-12-20T21:34:25Z",
 "temas": [
 {
 "id": "minas",
@@ -48,13 +48,6 @@
 "d": "2026-12-11T18:06:30Z",
 "o": 3,
 "c": 1
-},
-{
-"t": "Rescatan un rehén estadounidense tras ataque insurgente a proyecto minero en Pakistán",
-"s": "LatinUS",
-"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGdXV1h1RXBTYUxHcV95NDBSMC04dzNTQjBVc3RjUXFlbmpDWmUtb1JEVll6bTZyQnV2R3BVVnExcXBVYmZOblBDdVhOcGN6bEUzV3M5X0RtMEFnTkNXaXZvM09NMWNSeXBfcDc4Z21wV2lHcmFRWklqVHFQRE5rTmdFWUdyYTRJVEFMQ3ZXUEFhcU1Uckhnbm5DazdCSURocXNCNnBTblJOdTRZeUJPNGRSTW00eFYyaWFRaUJwNTJneXdYM0RCeTctcHc?oc=5",
-"d": "2026-12-06T13:44:33Z",
-"o": 6
 },
 {
 "t": "Nuevo ataque a proyecto minero en Pakistán deja cinco muert0s y unos 24 rehenes",
@@ -241,13 +234,6 @@
 "o": 4
 },
 {
-"t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
-"s": "T21",
-"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
-"d": "2026-12-11T19:31:15Z",
-"o": 3
-},
-{
 "t": "Capacidad eléctrica, clave para atraer inversión industrial al norte de México",
 "s": "realestatemarket.com.mx",
 "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOVzFIWk9iZjZhMkR5dTZsLW5OOWJpLWNjSUJrd2QtZHNNMlFTU3NLVGxWbmxRS3BqSEd0c3ppb1JkX05tWm41R2NHWTBGZjd1bmF2Zlh0T2ZWNWJOUDRYZFFETlZ0UEcxbU9xUE5BcVI5QS1aRmtGUHpWWkstR2w0WE5uLThUOVFOTUlRNmRVUEtFMGViUzRBRExmQm5pNFA5N3VPcFl5dEY4cmhwdzZpSDJKb2FQS3gtcGV5RE1sWEd1czB3TEJqNHd3ZXlOcXJKNnlCaXZoQTltQjJEeVE?oc=5",
@@ -260,6 +246,13 @@
 "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTE4tNG51M0xpbDYzcU5OWnJZeUs1R20zd2U0VV9FZmF3R2xaUEJmekoxTHhnMGVfWDU1bWF2bjhtU3JnbWxmdERrUzh5Z3BEaVJxeEFFVXk4czl1aU9Xd2dOdXRCOE9ocFIwX2xiR3ZtY2FRbmpIZDdVWERQZlN6VWt1Vm5VeTdsRGpkbHM5TGtLTEI4YkRxT0ZZQzNjWDBZcFlhWDlhUkFFYnZxaGlkb1hoMmRSZFdYQnBpb0dRak0?oc=5",
 "d": "2026-12-11T15:35:02Z",
 "o": 4
+},
+{
+"t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
+"s": "T21",
+"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
+"d": "2026-12-11T08:00:00Z",
+"o": 3
 },
 {
 "t": "Moviliza fuga de gas a cuerpos de emergencia en parque industrial de Matamoros",
@@ -517,6 +510,13 @@
 "d": "2026-12-05T21:04:17Z",
 "o": 3,
 "c": 1
+},
+{
+"t": "Grupo México invertirá 6,000 millones en Asarco para consolidar operaciones cupríferas en Arizona",
+"s": "Minería en Línea",
+"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNzNhZkdDanpDdmNLQ3RKMHhua1VQdHZJOFF1Ynk3RV9WNkpYUlYxSWFhcEc5MzNjY0RTM1VHSlRYcm9lUFRnT1dScWRpV0s0Y2hYQ2tjb2x0NGZiYmhadGpoMWUxalRoZWpaM3poN2RNMWEtY01Ia2Y0Znlqd1ZFTlBLd2ROeUJfQmpzWmZRSk85RF9TYkhmdmdBa0xjaU5NUmdqdk56VDhubVlMeFNicmVfQXQ5MFZlc0JVYWpyWEoxR0Ewd1hRYWxWaHY?oc=5",
+"d": "2026-12-04T20:15:41Z",
+"o": 3
 },
 {
 "t": "Grupo México planea invertir hasta 6,000 millones de dólares en Asarco para fortalecer su minería en Arizona",
