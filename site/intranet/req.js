@@ -74,22 +74,22 @@ async function compartir(api,x,onOk){ini(api);
  o.querySelector('#cpX').onclick=function(){o.remove()};
  o.querySelector('#cpOk').onclick=async function(){this.disabled=true;var e=await pickerGuardar(x.id,pickerLeer(o,'cp'),prev);if(e){this.disabled=false;return err(e)}o.remove();onOk&&onOk()}}
 async function compartidaCon(api,x,box){ini(api);var r=await sb.rpc('intra_comparte_de',{t:'cotizacion',rid:x.id});var L=r.data||[];
- box.innerHTML=(L.length||x.compartida)?'<div class="dim" style="font-size:.84rem;margin:6px 0">Compartida con: '+(x.compartida?'<b>todo Ingeniería</b>'+(L.length?' · ':''):'')+L.map(function(s){return'<b>'+esc(s.nombre||'—')+'</b> '+(s.ver_montos?'(todo)':'<span class="rq-lock">🔒 sin montos</span>')+(s.para?' <span class="dim">— '+esc(s.para)+'</span>':'')}).join(' · ')+'</div>':''}
+ box.innerHTML=(L.length||x.compartida)?'<div class="dim" style="font-size:.84rem;margin:6px 0">Compartida con: '+(x.compartida?'<b>todo Ingeniería</b>'+(L.length?' · ':''):'')+L.map(function(s){return'<b>'+esc(s.nombre||'—')+'</b> '+(s.ver_montos?'(todo)':'<span class="rq-lock">🔒 archivo oculto</span>')+(s.para?' <span class="dim">— '+esc(s.para)+'</span>':'')}).join(' · ')+'</div>':''}
 
 // =============== 2) Cotizaciones compartidas conmigo SIN montos ===============
 async function compartidasConmigo(api,box,h){ini(api,h);var r=await sb.rpc('intra_cots_sin_montos');var L=r.data||[];
  if(!L.length){box.innerHTML='';return}
- box.innerHTML='<div class="rq-box" style="margin:0 0 14px"><h4>Compartidas conmigo <span class="rq-lock">🔒 sin montos</span></h4><div class="tbl"><table><tr><th>Folio</th><th>Cliente</th><th>Descripción</th><th>De</th><th>Para qué</th><th></th></tr>'+
+ box.innerHTML='<div class="rq-box" style="margin:0 0 14px"><h4>Compartidas conmigo</h4><div class="tbl"><table><tr><th>Folio</th><th>Cliente</th><th>Descripción</th><th>De</th><th>Para qué</th><th></th></tr>'+
   L.map(function(c){return'<tr class="ck" data-c="'+c.id+'"><td><b>'+esc(c.folio)+'</b></td><td>'+esc(cliN(c.cliente_id))+'</td><td>'+esc(c.descripcion)+'</td><td>'+esc(nom(c.owner))+'</td><td class="dim">'+esc(c.para||'')+'</td><td><button class="btn sm">Abrir</button></td></tr>'}).join('')+'</table></div></div>';
  box.onclick=function(e){var tr=e.target.closest('tr[data-c]');if(tr)verSinMontos(L.filter(function(c){return c.id===+tr.dataset.c})[0])}}
 async function verSinMontos(c){
  var o=modal('<div class="mono">Cotización '+esc(c.folio)+' · de '+esc(nom(c.owner))+'</div><h3>'+esc(c.descripcion||c.folio)+'</h3>'+
-  '<div class="kv"><div>Cliente</div><div>'+esc(cliN(c.cliente_id))+'</div><div>Descripción</div><div>'+esc(c.descripcion)+'</div><div>Monto</div><div><span class="rq-lock">🔒 Oculto — '+esc(nom(c.owner))+' no compartió los montos</span></div>'+
+  '<div class="kv"><div>Cliente</div><div>'+esc(cliN(c.cliente_id))+'</div><div>Descripción</div><div>'+esc(c.descripcion)+'</div><div>Cotización</div><div><span class="rq-lock">🔒 Archivo de cotización oculto</span></div>'+
   (c.tiempo_entrega?'<div>Tiempo de entrega</div><div>'+esc(c.tiempo_entrega)+'</div>':'')+(c.ot?'<div>OT de '+esc(nom(c.owner))+'</div><div>'+esc(c.ot)+'</div>':'')+(c.para?'<div>Le toca</div><div><b>'+esc(c.para)+'</b></div>':'')+'</div>'+
   '<div id="smP"></div><div id="smC"></div><div class="thread" id="smH"></div><div class="acts"><button class="btn ghost" id="smX">Cerrar</button></div>','980px');
  o.querySelector('#smX').onclick=function(){o.remove()};
  var p=await sb.rpc('intra_cot_partidas_sin_montos',{cid:c.id});
- if(p.data&&p.data.length)o.querySelector('#smP').innerHTML='<div class="mono" style="margin:12px 0 6px">Partidas <span class="rq-lock">🔒 sin importes</span></div><table class="rq-t"><tr><th class="n" style="width:60px">Cant.</th><th>Concepto</th></tr>'+p.data.map(function(r){return'<tr><td class="n">'+(r.cantidad==null?'':+r.cantidad)+'</td><td>'+esc(r.descripcion)+'</td></tr>'}).join('')+'</table>';
+ if(p.data&&p.data.length)o.querySelector('#smP').innerHTML='<div class="mono" style="margin:12px 0 6px">Partidas</div><table class="rq-t"><tr><th class="n" style="width:60px">Cant.</th><th>Concepto</th></tr>'+p.data.map(function(r){return'<tr><td class="n">'+(r.cantidad==null?'':+r.cantidad)+'</td><td>'+esc(r.descripcion)+'</td></tr>'}).join('')+'</table>';
  costeo(o.querySelector('#smC'),{cot:c,puedeVerMontos:false});
  if(H.hilo)H.hilo('cotizacion',c.id,o.querySelector('#smH'))}
 
