@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-20T21:34:25Z",
+"actualizado": "2026-12-21T05:35:20Z",
 "temas": [
 {
 "id": "minas",
@@ -57,13 +57,6 @@
 "o": 6
 },
 {
-"t": "Barrick confirma 8 muertos tras el ataque al proyecto minero en Pakistán y frena actividad",
-"s": "Infobae",
-"u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdTBXXzZzWkZqWndhNjFaNl83ZGd0ellHZVVxQ0NTQnZoSkd6cnVpSExzZGtZcXNHMFRjRDdFaXdaWndGbkJ4aGtodWpnTk1UX0luQ0pvU2NCM0VXdi1nQ2lzLVJKSWVNQ2F5dERtX25XZk4xYm9Sa1FvRHR2LWhUVzE5TUhTYTBVaHBORktaeW5BY21RWTQtbGx2RlZZWVJySzJWOExXU2NDNjFLQTYzTjF0R3ZQbk4zdkxlaHVOdWxyUmtYdU11YmtjbDJUZm5EUTZZMTJNU2pKbFXSAfYBQVVfeXFMT3luOV9tbmo5a3dLcTV3ZzNvdnk4enpRSlp2Zlk5bXh2X2dISmJRd1VzdFV5UF9OQ3puakw0WnM2S3hvT0tJOW4zUHh2c0tkZTlTZzRHUUFFMExfV1F1aVJVRVlFYnR1aVVUVGRUNXZxZ3VKVmNsa2drTzE3QUk1SEJWUllvQklXdWJkVE90X1pBejU0T3NheFYxT3oxanhTM2oxa1dCazQ5TWoyUVdJZDdVZWxJVmJONi11YUZZR0pucjc0aWtJWkh0cnpjUjZvS0J5Vy1JNjREZk1samZvTmtSbE5HRE56S3ZlMG5ESVFzaklPQkxn?oc=5",
-"d": "2026-12-05T08:00:00Z",
-"o": 6
-},
-{
 "t": "Equinox Gold planea reactivar mina Los Filos en Guerrero para 2027",
 "s": "Minería en Línea",
 "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMVdicC1teTZuNTJkSjlaQXhaRlFpdFZ2ejhFbEY1Z1N6bUZlSDdSb2c1dUJaR3JNV0o0eTVucm9EWmJJVDN3d2t4cVZzQ1o1WWhhd01FQXdXWmF0Rkc0TnA2aWduc01lZWZjdFptbTZnY2VubFMyY3psY3ZFN2ZCNWFBU2pTak5VWFVoUGVlMW9pYmNMSWhnOXlKMVU0LTFhdGFXUQ?oc=5",
@@ -76,6 +69,13 @@
 "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUkJpMFI4QUNZUzU5aE5ENDFCTUpzWjgxVWpfbWQwcENLM05SUUIwMXRIYW81WG5WTjB6cXUwa0s2WFJLd1JKY0ZpeHpVbXV6SVNWdm1pdFpsNUxDUzJ3bGJhYURGdEtreXpIUzJGUk4xX1NOU29YblZiVXBCMWpFQlBBRUUydGhZMUNQazFPa1cwMzZaM2pMOTBSM1FjMjhFNVhrZHdnX3M1dHluQ3FCUFJBeldZeVE3Ylo4c3FLOHYxbUxTZng4a2hvbUZYcGRjdmdpTlZFWTc4NUduMFZjbW5ubjJUUkhMcU9V0gHrAUFVX3lxTFBSQmkwUjhBQ1lTNTloTkQ0MUJNSnNaODFVal9tZDBwQ0szTlJRQjAxdEhhbzVYblZOMHpxdTBrSzZYUkt3UkpjRml4elVtdXpJU1Z2bWl0Wmw1TENTMndsYmFhREZ0S2t5ekhTMkZSTjFfU05Tb1huVmJVcEIxakVCUEFFRTJ0aFkxQ1BrMU9rVzAzNlozakw5MFIzUWMyOEU1WGtkd2dfczV0eW5DcUJQUkF6V1l5UTdiWjhzcUs4djFtTFNmeDhraG9tRlhwZGN2Z2lOVkVZNzg1R24wVmNtbm5uMlRSSExxT1U?oc=5",
 "d": "2026-12-04T08:00:00Z",
 "o": 3
+},
+{
+"t": "La Coordinadora Ecoloxista va a alegar al nuevo proyecto minero Astur F que afecta a los concejos del Oriente asturiano de Cangas de Onís, Onís y Cabrales",
+"s": "Tercera Información",
+"u": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxPY1RqSFNBMnd2WmVmRHRTMC0xcFI0dXJpVFF5UTNoWDVSOUhqdng2eTczbHVkSzE1bFBZMEc0emJRZXprQzJaMDBfWUFsVXd6THFudVN6M0FDdmRyMWN0M3BlWS1ZU3dsQlNLZFNvUWVRa3lCbXhNRkt6RS1CVnZRellqR2ZLbUxhTFhRYXM5VjItUlJTN05OcFFvU1FUS2pGRXZ3Y0pzRFJfVlV4a0w0VmE2bW84VWpOdGhiNDlobXhVMGFocjQ0R1NiOUpiaWNtdWRyMTVDLUlMWW9ERzEwdEp6dS1TM1dFZjd6UE1lM25JUW5IS3FmaWNwRXh3ZWlkMUZuclk5TVY5OEdmXzYzM3VoM2RuWERKb0lTa3ZxX2J4U1FWUmZ0T3VzaWhiNVA0aXA2SEdNNVJLZmpQeEdQSg?oc=5",
+"d": "2026-12-01T08:00:00Z",
+"o": 6
 }
 ]
 },
@@ -131,6 +131,13 @@
 "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcnN3OUhDcnBCNi1ITDhoaTlLZHV5aUI1MDNkbDVxN2FfN01YQ3hPZzYwdVgxMmxiRkZZYlRkM09PYllMTlBRNk9TZkRnSThtcDBScER6MlpJWThTMVQ3WlRmTlhxbHhsOUt0TFgtNmNDSDNfWW5Oa3dJdkFRREdVVjJ1em9zdmxtTE1VajFqWEhnbkNJaDdaMnEyUmlzcmtSaFdVTTBRMTJILVJsRDRnakVyYVo?oc=5",
 "d": "2026-12-18T00:09:46Z",
 "o": 7
+},
+{
+"t": "Motociclista sufre accidente cuando intentaba ingresar al Parque Industrial FINSA",
+"s": "RCG Media",
+"u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjY4VnJaM2d4bDVSdXNreU13REtXRXl3NTFZcURsLUF0OVlTM0tFTnpuTWhPOGpwclk5QlhEQVpQdFBsczVFZkJBc1Zidlc0NFhVZ2ZmbENsdkZlclhtSUYwVDdSWkI2cExfTzVPRl9admRhOGs1anUtQUw1ajRtdHZkM04wZ3lNaURicldaRWV1VG9QcXBtd2Z3S251UE96ZVdXag?oc=5",
+"d": "2026-12-17T14:06:01Z",
+"o": 4
 },
 {
 "t": "Va lenta nueva planta de Foxconn para Nvidia",
@@ -288,13 +295,6 @@
 "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS01SXzlwVU05Wm50YWViaGlNSzZuZTlOZWRVWkN2dzFNVDNqTkpBd09oNEVZX04wckhCTWRBSUxkRHYyT0hLYWJzQ2hkRFc2TV9HNVdRTTU3UlhtOU1PYnA5c2xDYVhxcF9yY25hQU4tMmpibEVJa01Ecmxzd0J2X2RhalBVM21hV1ZEaXYwTXN5Y0It?oc=5",
 "d": "2026-12-10T13:15:00Z",
 "o": 4
-},
-{
-"t": "Incendio consume bodegas del Parque Industrial en Huixquilucan, Edomex, durante la madrugada",
-"s": "ADN 40",
-"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdnlRWG5GYVBwWGVqbWxxNHFFTjQ0T2F0X0RjUnB1N3ppY3Z6bTRsZzJCcjVHbndPLWZiLXd6OXJ5NS1heUVaOU5YMlhtQnk1emw2emctS09MRmxQVzhPME5OZHNzTlVidDRtTUN5bHZJQjVlRy1mNl9ldjRZNWRFM0ZPV2tFaUZ4VHlGbEJXcFhwNkt6R0plNGNwRUVDak1uN3VrNUswYlllNjhBZlVUVzIyV29DY1JpejM1TXVqR2ZsdzhzTUJnaUtn?oc=5",
-"d": "2026-12-10T12:08:37Z",
-"o": 4
 }
 ]
 },
@@ -370,6 +370,13 @@
 "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQWJubU9BdHhKNnJSVmxET2hsMGFkM0owblV2TUVST2hJd0cyc1ltcEJFNkFRYWZrYUwwLXAtQTNNLW94VWtZMlZNMEY2MkljcGdfLXFwcHg0cVJGOGY1Ml9IZ2pMNkFrZEVZcDlYM1RUSTZCZDdNYnBLczN2aGRQakp4SG5rUVBXREkwakxB?oc=5",
 "d": "2026-12-17T17:39:00Z",
 "o": 3
+},
+{
+"t": "Preparan licitación de nueva planta de revisión técnica: se instalará en Quillón ó Bulnes",
+"s": "La Discusión",
+"u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSlBWck8wcndWa01ReVl0NEdhLThjT2JJbHVqMndjTGlyRmQxUThzdUdwV3R5RDJHUWtwWWVBWjViYmRaUVdsOHJYOERVc1NHdWxTc2JWdUFKMGNpN08tMnFVNHRaVXM5TV9MRDk0ZjB5V2RkSC1qOEwtdGNiRDZVT05xeHJhSFpvS3hPbzUyemdzMU5Jall3UzNaU1ZQR1owaEdud19uQl9QQ2VQWHdJUUtR?oc=5",
+"d": "2026-12-16T13:01:31Z",
+"o": 7
 },
 {
 "t": "Pemex detuvo sus licitaciones para nuevos proyectos debido a ajustado presupuesto, explica Banxico",
@@ -466,13 +473,6 @@
 "s": "Serperuano",
 "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOai1KdjRwZng5UC1oRk1PbDFLd2J0cDFrY1c5Z0g3STJYMWtjQVZvQVlpUEpyRGlaTW5BOFFSdk93YUc3cm1QWmpxYUhvQmJHaEFiZXFiR3A3ZkJqM0VDT1lRajNRRnhqOW1MTmU5TDhOV1NNcFMwWV9CTS1JX3ppckpuemIwSDRCUDFiejYxUm9aWC1FTWdCeDBadzZrT1Zpcy15dzlZM3RIUEUtS2g5WURnd0ZXM3d0dDRNWU5aNzh6aGhrQ3luSlE1RDZfNTFySlN6Tw?oc=5",
 "d": "2026-12-15T14:49:43Z",
-"o": 4
-},
-{
-"t": "Ternium invierte U$S 35 millones con miras a garantizar la vida útil de su alto horno al menos hasta 2032",
-"s": "Diario El Norte - San Nicolás",
-"u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeTVJV2hBdFlqTjBzQ01tWDVFNFllUW5pTzBjLXo0VDdLSVpTU3JlVmZzalE0RDZUNmtVRTVwakNvRlVPWVpxT180MEVBY1BaNzNhSnV3eHAtVG1ob0s3NnVWSTIwclFIa25oc0RFRENpRnFFdUp1ZVQzMDB1OGVQUEV3YVJfT2doTDVlbk5KR0hBLWFNUWREbnpYODltMVZ3UlFSb285c1hjR2ZiRUxpS0hocHg3bTNjU2VNTFIzUldMVThXVnBJRzRGdUlHd2M?oc=5",
-"d": "2026-12-14T10:21:38Z",
 "o": 4
 },
 {
