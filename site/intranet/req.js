@@ -244,10 +244,10 @@ async function paraIng(box,api,h){ini(api,h);await miembros();await misOts();
  box.querySelector('#rqN').onclick=function(){nueva(null,function(){paraIng(box,api,h)})};
  box.onclick=function(e){var tr=e.target.closest('tr[data-r]');if(tr)ver(+tr.dataset.r,'ing',function(){paraIng(box,api,h)})};
 }
-async function nueva(base,onOk,pre){await misOts();var P=base?await partidas(base.id):[];if(!P.length)P=[{},{},{}];
+async function nueva(base,onOk,pre){var FOL=null;await misOts();var P=base?await partidas(base.id):[];if(!P.length)P=[{},{},{}];
  var r0=base||{tiempo:'planeado',trabajo_id:pre&&pre.trabajo_id||null};
- var o=modal('<div class="rq-f"><div class="rq-fh"><h3>REQUISICIÓN DE COMPRA '+(base?'<span class="no">'+esc(base.folio)+'</span>':'<span class="dim" style="font-weight:400">· el número lo pone el sistema</span>')+'</h3><span class="dim" style="font-size:.8rem">F-COM-004 · Versión 002</span></div>'+
-  '<div style="padding:12px"><div class="reco" style="margin:0 0 12px"><b>📎 Suba su requisición (Excel o PDF, formato F-COM-004)</b> y el sistema llena todo solo: proveedor, tiempo, OT y partidas. Usted sólo revisa y envía. <label class="btn sm" style="display:inline-flex;width:auto;margin:6px 0 0 6px;cursor:pointer;color:#fff">📎 Subir requisición<input type="file" id="nqF" accept=".xlsx,.xls,.xlsm,.pdf" style="display:none"></label> <span id="nqFm" style="font-weight:600"></span></div><div class="two"><div><label>Proveedor sugerido</label><input class="inp" id="nqPr" placeholder="Ej. HERCULES" value="'+esc(r0.proveedor_sugerido||'')+'"></div><div><label>Fecha</label><input class="inp" value="'+fd(hoy())+'" disabled></div></div>'+
+ var o=modal('<div class="rq-f"><div class="rq-fh"><h3>REQUISICIÓN DE COMPRA '+(base?'<span class="no">'+esc(base.folio)+'</span>':'<span class="no" id="nqNo"></span><span class="dim" style="font-weight:400" id="nqNoT">· el número sale del archivo que suba</span>')+'</h3><span class="dim" style="font-size:.8rem">F-COM-004 · Versión 002</span></div>'+
+  '<div style="padding:12px"><div class="reco" style="margin:0 0 12px"><b>📎 Suba su requisición (Excel o PDF, formato F-COM-004)</b> y el sistema llena todo solo: proveedor, tiempo, OT y partidas. Usted sólo revisa y envía. <label class="btn sm" style="display:inline-flex;width:auto;margin:6px 0 0 6px;cursor:pointer;color:#fff">📎 Subir requisición<input type="file" id="nqF" accept=".xlsx,.xls,.xlsm,.pdf" style="display:none"></label> <span id="nqFm" style="font-weight:600"></span></div><input type="hidden" id="nqPr" value="'+esc(r0.proveedor_sugerido||'')+'"><div class="two"><div><label>Fecha</label><input class="inp" value="'+fd(hoy())+'" disabled></div><div></div></div>'+
   '<label>Tiempo requerido</label><div class="rq-tiempo" id="nqTi">'+TIEMPOS.map(function(t){return'<label class="'+(r0.tiempo===t[0]?'on':'')+'"><input type="radio" name="nqTi" value="'+t[0]+'"'+(r0.tiempo===t[0]?' checked':'')+'> '+t[1]+'</label>'}).join('')+'</div>'+
   '<label>O.T. (para qué trabajo es)</label><select class="inp" id="nqOt"><option value="">— Elija la OT —</option>'+OTS.map(function(t){return'<option value="'+t.id+'"'+(t.id===r0.trabajo_id?' selected':'')+'>OT '+esc(t.ot)+' · '+esc(t.cliente||'')+' · '+esc(t.descripcion||'')+'</option>'}).join('')+'</select>'+
   '<label>Material</label><table class="rq-t" id="nqT"></table><button class="btn ghost sm" id="nqAdd" style="margin-top:6px">+ Partida</button>'+
@@ -266,7 +266,7 @@ async function nueva(base,onOk,pre){await misOts();var P=base?await partidas(bas
  q('nqF').onchange=async function(){var f=this.files[0];if(!f)return;q('nqFm').textContent='Leyendo…';var R=null;
   try{R=/\.pdf$/i.test(f.name)?await leerReqPdf(f):await leerReqXls(f)}catch(e){R=null}
   if(!R||!R.partidas.length){q('nqFm').innerHTML='<span style="color:#DC2626">No encontré las partidas en ese archivo. Revise que sea el formato de requisición (PART., CANT, UNIDAD, EN STOCK, DESCRIPCIÓN).</span>';return}
-  if(R.proveedor)q('nqPr').value=R.proveedor;
+  if(R.proveedor)q('nqPr').value=R.proveedor;FOL=R.folio||null;if(q('nqNo')){q('nqNo').textContent=FOL?'No. '+FOL:'';q('nqNoT').textContent=FOL?'':'· sin número en el archivo: lo pone el sistema'}
   if(R.tiempo){var rb=o.querySelector('input[name=nqTi][value='+R.tiempo+']');if(rb){rb.checked=true;q('nqTi').onchange()}}
   var falta=[];
   if(R.ot){var t=OTS.filter(function(x){return String(x.ot).replace(/\D/g,'')===R.ot})[0];if(t){q('nqOt').value=String(t.id);q('nqOt').dispatchEvent(new Event('change'))}else falta.push('la OT '+R.ot+' no está entre las OT activas: elíjala')}else falta.push('no encontré la OT: elíjala');
@@ -275,7 +275,7 @@ async function nueva(base,onOk,pre){await misOts();var P=base?await partidas(bas
   for(var i=0;i<P.length;i++){try{var rr=await sb.rpc('ref_buscar_productos',{q:P[i].descripcion.slice(0,60)});var L=rr.data||[];if(L.length===1){P[i].codigo=L[0].codigo}}catch(e){}}
   pinta();
   if(R.notas)q('nqOb').value=R.notas;
-  q('nqFm').innerHTML='✓ Leí '+P.length+' partida'+(P.length>1?'s':'')+' de “'+esc(f.name)+'”'+(R.proveedor?' · proveedor '+esc(R.proveedor):'')+(R.tiempo?' · '+esc(tiempoN(R.tiempo)):'')+'.'+(falta.length?' <span style="color:#DC2626">Revise: '+falta.join('; ')+'.</span>':' Revise y envíe.')};
+  q('nqFm').innerHTML='✓ Leí '+(R.folio?'la requisición No. '+esc(R.folio)+': ':'')+P.length+' partida'+(P.length>1?'s':'')+' de “'+esc(f.name)+'”'+(R.proveedor?' · proveedor '+esc(R.proveedor):'')+(R.tiempo?' · '+esc(tiempoN(R.tiempo)):'')+'.'+(falta.length?' <span style="color:#DC2626">Revise: '+falta.join('; ')+'.</span>':' Revise y envíe.')};
  q('nqTi').onchange=function(){[].forEach.call(o.querySelectorAll('#nqTi label'),function(l){l.classList.toggle('on',l.querySelector('input').checked)})};
  q('nqAdd').onclick=function(){lee();P.push({});pinta()};
  q('nqT').onclick=function(e){var b=e.target.closest('[data-del]');if(!b)return;lee();P.splice(+b.dataset.del,1);if(!P.length)P.push({});pinta()};
@@ -291,7 +291,7 @@ async function nueva(base,onOk,pre){await misOts();var P=base?await partidas(bas
   try{
    if(base){var u=await sb.from('ref_requisiciones').update(Object.assign(cab,{estatus:'pendiente',actualizado:new Date().toISOString()})).eq('id',base.id);if(u.error)throw u.error;id=base.id;
     var d=await sb.from('ref_req_partidas').delete().eq('req_id',id);if(d.error)throw d.error}
-   else{var r=await sb.from('ref_requisiciones').insert(cab).select().single();if(r.error)throw r.error;id=r.data.id}
+   else{if(FOL)cab.folio=FOL;var r=await sb.from('ref_requisiciones').insert(cab).select().single();if(r.error)throw r.error;id=r.data.id}
    var ins=await sb.from('ref_req_partidas').insert(V.map(function(p,i){return{req_id:id,orden:i+1,cantidad:p.cantidad,unidad:p.unidad||null,en_stock:p.en_stock,descripcion:p.descripcion,codigo:p.codigo||null}}));if(ins.error)throw ins.error;
   }catch(e){btn.disabled=false;btn.textContent='Enviar a Refacciones';return err(e)}
   o.remove();onOk&&onOk()}
@@ -308,6 +308,7 @@ function leerReqFilas(R,Hs){var h=-1,C={};
  for(var i=0;i<Math.min(R.length,60);i++){var row=(R[i]||[]).map(txt);var ic=row.findIndex(function(c){return/^cant/.test(c)}),id=row.findIndex(function(c){return/^descrip/.test(c)});if(ic>=0&&id>=0){h=i;C.cant=ic;C.des=id;C.uni=row.findIndex(function(c){return/^unidad/.test(c)});C.st=row.findIndex(function(c){return/stock/.test(c)});break}}
  if(h<0)return null;var out={partidas:[],proveedor:null,tiempo:null,ot:null,notas:null};
  var todo=[];R.forEach(function(r){todo.push((r||[]).filter(function(v){return v!=null&&String(v).trim()!==''}).join(' '))});
+ for(var z=0;z<h;z++){var mf=todo[z].match(/requisici[oó]n\s+de\s+compra\s*(?:no\.?|n[°º]\.?|#)?\s*_*\s*(\d{2,7})/i);if(mf){out.folio=mf[1];break}}
  for(var i=0;i<h;i++){var line=todo[i];var m=line.match(/proveedor\s+sugerido\s*:?\s*(.*?)(\s+fecha.*)?$/i);if(m&&m[1]&&!out.proveedor){var pv=m[1].replace(/fecha.*$/i,'').trim();if(pv)out.proveedor=pv}
   if(/planeado/i.test(line)){out.tiempo=tiempoDe(line)}}
  if(!out.tiempo)Object.keys(Hs).forEach(function(k){if(/planeado/i.test(Hs[k]))out.tiempo=out.tiempo||tiempoDe(Hs[k])});
@@ -326,7 +327,7 @@ async function leerReqPdf(file){if(!window.pdfjsLib)throw new Error('Falta el le
  // reconstruye columnas por posición del encabezado no es fiable en PDF: se usa el orden PART CANT UNIDAD [STOCK] DESCRIPCIÓN
  var R=filas.map(function(f){return f}),h=R.findIndex(function(f){return f.some(function(s){return/^cant/i.test(s.trim())})&&f.some(function(s){return/descrip/i.test(s)})});if(h<0)return null;
  var out=leerReqFilas([['CANT','UNIDAD','EN STOCK','DESCRIPCION']].concat([]),{})||{partidas:[]};out={partidas:[],proveedor:null,tiempo:null,ot:null,notas:null};
- var todo=R.map(function(f){return f.join(' ')});
+ var todo=R.map(function(f){return f.join(' ')});var mf=todo.join(' ').match(/requisici[oó]n\s+de\s+compra\s*(?:no\.?|n[°º]\.?|#)?\s*_*\s*(\d{2,7})/i);if(mf)out.folio=mf[1];
  for(var i=0;i<h;i++){var m=todo[i].match(/proveedor\s+sugerido\s*:?\s*(.*?)(\s+fecha.*)?$/i);if(m&&m[1].trim())out.proveedor=m[1].trim();if(/planeado/i.test(todo[i]))out.tiempo=tiempoDe(todo[i])}
  for(var j=h+1;j<R.length;j++){var f=R[j];if(!f.length)continue;if(/descuento|^iva|total/i.test(f[0]))break;
   if(!/^\d{1,2}$/.test(f[0]))continue;var rest=f.slice(1);if(rest.length<2)continue;var ca=nm(rest[0]);if(ca==null)continue;var un=rest[1]&&!/\d/.test(rest[1])&&rest[1].length<=5?rest[1].toUpperCase():null;var ini=un?2:1;
@@ -341,7 +342,7 @@ async function ver(id,lado,onCambio){await miembros();await misOts();
  var cotizable=ref&&['pendiente','cambios','cotizado'].indexOf(r.estatus)>=0;
  var o=modal('<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div class="mono">'+(ref?'Refacciones':'Ingeniería')+' · Requisición</div>'+st(r.estatus)+'</div>'+
   '<div class="rq-f"><div class="rq-fh"><h3>REQUISICIÓN DE COMPRA <span class="no">'+esc(r.folio)+'</span></h3><span class="dim" style="font-size:.8rem">F-COM-004 · Versión 002</span></div>'+
-  '<div class="rq-fr"><span><b>Proveedor sugerido</b>'+esc(r.proveedor_sugerido||'—')+'</span><span><b>Fecha</b>'+fd(r.creado)+'</span><span><b>Tiempo requerido</b>'+esc(tiempoN(r.tiempo))+(r.fecha_requerida?' · para el '+fd(r.fecha_requerida):'')+'</span></div>'+
+  '<div class="rq-fr">'+(r.proveedor_sugerido?'<span><b>Proveedor sugerido</b>'+esc(r.proveedor_sugerido)+'</span>':'')+'<span><b>Fecha</b>'+fd(r.creado)+'</span><span><b>Tiempo requerido</b>'+esc(tiempoN(r.tiempo))+(r.fecha_requerida?' · para el '+fd(r.fecha_requerida):'')+'</span></div>'+
   '<div style="overflow:auto"><table class="rq-t" id="vqT" style="border:0"></table></div>'+
   '<div class="rq-fr"><span><b>O.T.</b>'+(t?esc(t.ot):'—')+'</span><span><b>Cliente</b>'+esc(t&&t.cliente||'—')+'</span><span><b>Trabajo</b>'+esc(t&&t.descripcion||'—')+'</span>'+(r.notas?'<span style="flex-basis:100%"><b>Observaciones</b>'+esc(r.notas)+'</span>':'')+'</div>'+
   '<div class="rq-fr"><span><b>Solicitante</b>'+esc(nom(r.solicitante))+'</span><span><b>Autorizó</b>'+(r.autorizo&&(r.estatus==='autorizada')?esc(nom(r.autorizo))+' · '+fd(r.resuelto_en):'—')+'</span><span><b>Cotización de Refacciones</b>'+esc(r.ref_cot_numero||'—')+'</span>'+(r.atiende?'<span><b>Atiende</b>'+esc(r.atiende)+'</span>':'')+'<span><b>O.C. Oleo #</b>'+(puedeResp||ref?'<input class="inp" id="vqOc" style="width:130px;display:inline-block;padding:3px 8px" value="'+esc(r.oc_oleo||'')+'">':esc(r.oc_oleo||'—'))+'</span></div></div>'+
