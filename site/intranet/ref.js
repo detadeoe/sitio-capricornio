@@ -70,15 +70,16 @@ function esDirR(){return A.esDir()}
 // ================= render =================
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
- var tabs=esDirR()?[['res','Resumen'],['vivo','Ventas en vivo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['inv','Inventario']]
-  :[['tab','Tablero'],['vivo','Ventas del día'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
+ var tabs=esDirR()?[['res','Resumen'],['vivo','Ventas en vivo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
+  :[['tab','Tablero'],['vivo','Ventas del día'],['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
  if(!tabs.some(function(t){return t[0]===TAB}))TAB=tabs[0][0];
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Refacciones</h2></div></div>'+
   '<div class="tabs" id="rtabs">'+tabs.map(function(t){return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="rsub"></div><div id="rbody"><div class="empty">Cargando…</div></div>';
  $('rtabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await base();
  if(window.REFA_ABRIR){var dd=window.REFA_ABRIR;window.REFA_ABRIR=null;if(esDirR())setTimeout(function(){verDoc(dd)},300)}
- ({res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos}[TAB]||cotizaciones)();
+ ({res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos,req:function(){if(window.REQ)return REQ.paraRef($('rbody'),A);$('rbody').innerHTML='<div class="empty">No disponible.</div>'}}[TAB]||cotizaciones)();
+ if(window.REQ)REQ.pendRef(A).then(function(n){var t=document.querySelector('#rtabs [data-t="req"]');if(t&&n)t.innerHTML='Requisiciones de Ingeniería <span class="st ab">'+n+'</span>'}).catch(function(){});
 }
 
 // ================= Resumen del día (con lo que llega de CONTPAQi) =================
