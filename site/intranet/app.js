@@ -113,7 +113,18 @@ var idle; function tick(){clearTimeout(idle);idle=setTimeout(function(){if(ME){a
 function alertarSalida(){salir(true).then(function(){$('eLogin').textContent='Su sesión se cerró por inactividad.'})}
 ['click','keydown','mousemove','touchstart'].forEach(function(e){document.addEventListener(e,tick,{passive:true})});
 
-async function verErrores(){if(!window.OFF)return;var L=(await OFF.errores()).filter(function(x){return ME&&x.uid===ME.user_id});if(!L.length)return;
+async function verCola(){var L=await OFF.cola();if(!L.length)return;var ue=OFF.ultimoError();
+ function que(x){var t=(x.url.split('/v1/')[1]||x.url).split('?')[0];var b='';try{var j=JSON.parse(x.body||'null');b=JSON.stringify(Array.isArray(j)?j[0]:j)}catch(e){b=x.body||''}
+  return{t:(x.tipo==='archivo'?'Archivo · ':x.method==='POST'?'Alta · ':x.method==='PATCH'?'Cambio · ':x.method==='DELETE'?'Borrado · ':'')+t.replace(/^object\/[^/]+\//,'').slice(0,70),b:b.slice(0,200)}}
+ var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="mdl"><div class="mono">En este equipo</div><h3>Cambios por enviar</h3><p style="color:var(--tx2);font-size:.9rem">Son cambios que usted hizo y que este equipo todavía no logra mandar al servidor. Se mandan solos en orden; si uno se atora, los demás esperan.</p>'+
+  (ue?'<div style="border:1px solid rgba(239,68,68,.5);border-radius:10px;padding:8px 12px;color:#FCA5A5;font-size:.85rem;margin-bottom:8px">Último intento: '+esc(ue)+'</div>':'')+
+  L.map(function(x){var q=que(x);return'<div style="border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.82rem"><b>'+esc(q.t)+'</b> <span style="color:var(--tx3)">'+new Date(x.creado).toLocaleString('es-MX')+'</span><div style="color:var(--tx2);margin:4px 0;word-break:break-all">'+esc(q.b)+'</div><button class="btn ghost sm" data-d="'+x.id+'">Descartar este cambio</button></div>'}).join('')+
+  '<div class="acts"><button class="btn ghost" id="cX">Cerrar</button><button class="btn" id="cE">Enviar ahora</button></div></div>';
+ document.body.appendChild(o);o.querySelector('#cX').onclick=function(){o.remove()};
+ o.querySelector('#cE').onclick=async function(){this.disabled=true;this.textContent='Enviando…';await OFF.enviar();o.remove();if((await OFF.pendientes())>0)verCola()};
+ o.onclick=async function(e){var b=e.target.closest('[data-d]');if(b&&confirm('¿Descartar este cambio? No se guardará.')){await OFF.descartar(+b.dataset.d);b.parentNode.remove()}};
+}
+async function verErrores(){if(!window.OFF)return;var L=(await OFF.errores()).filter(function(x){return ME&&x.uid===ME.user_id});if(!L.length)return verCola();
  var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="mdl"><div class="mono">Atención</div><h3>Cambios que no se pudieron guardar</h3><p style="color:var(--tx2);font-size:.9rem">El servidor rechazó estos cambios hechos sin internet (por ejemplo, un folio que otra persona registró primero). Revíselos y captúrelos de nuevo si hace falta; después márquelos como revisados.</p>'+
   L.map(function(x){var b='';try{var j=JSON.parse(x.body||'null');b=JSON.stringify(Array.isArray(j)?j[0]:j).slice(0,220)}catch(e){b=(x.body||'').slice(0,220)}
    return'<div style="border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.82rem"><b>'+esc(x.method)+' · '+esc(x.url.split('/v1/')[1]||x.url).slice(0,60)+'</b> <span style="color:var(--tx3)">'+new Date(x.creado).toLocaleString('es-MX')+'</span><div style="color:var(--tx2);margin:4px 0;word-break:break-all">'+esc(b)+'</div><div style="color:#FCA5A5">'+esc(x.detalle||('Error '+x.status))+'</div><button class="btn ghost sm" data-ok="'+x.id+'" style="margin-top:6px">Revisado</button></div>'}).join('')+
@@ -132,7 +143,7 @@ function start(){
   if(!$('netst')){var ns=document.createElement('div');ns.id='netst';ns.className='netst';var w=document.querySelector('.who');w.insertBefore(ns,w.querySelector('.aSalir'));
    ns.onclick=verErrores;
    OFF.escucha(function(e){var er=(e.errores||[]).filter(function(x){return x.uid===ME.user_id});ns.className='netst'+(er.length?' err':(!e.online||e.pendientes)?' off':'');
-    ns.innerHTML='<i></i><span>'+(er.length?er.length+' cambio(s) no se pudieron guardar · ver':!e.online?'Sin internet · '+(e.pendientes?e.pendientes+' cambio(s) guardados en este equipo':'puede seguir trabajando'):e.enviando?'Enviando cambios…':e.pendientes?e.pendientes+' cambio(s) por enviar':'En línea · todo guardado')+'</span>'})}}
+    ns.innerHTML='<i></i><span>'+(er.length?er.length+' cambio(s) no se pudieron guardar · ver':!e.online?'Sin internet · '+(e.pendientes?e.pendientes+' cambio(s) guardados en este equipo':'puede seguir trabajando'):e.enviando?'Enviando cambios…':e.pendientes?e.pendientes+' cambio(s) por enviar · ver':'En línea · todo guardado')+'</span>'})}}
  if(!sessionStorage.getItem('cap-logged')){log('ingreso');sessionStorage.setItem('cap-logged','1')}
  $('wNombre').textContent=ME.nombre;
  $('wDepto').textContent=areaN(ME.departamento)+(ME.rol==='jefe'?' · Jefe de área':ME.rol==='direccion'?' · Dirección':'');

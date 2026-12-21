@@ -38,6 +38,17 @@ function cliN(id){return H.cliN?H.cliN(id):''}
 async function miembros(){if(MIEM)return MIEM;var r=await sb.rpc('intra_companeros');MIEM=(r.data||[]).filter(function(x){return x.user_id});return MIEM}
 async function misOts(){if(OTS)return OTS;var r=await sb.rpc('intra_ots_req');OTS=r.data||[];return OTS}
 function ini(api,h){A=api;sb=api.sb;esc=api.esc;if(h)H=h}
+// Buscador de productos de Refacciones al escribir (clave o descripción)
+var AUL=null;
+function autoProd(inp,onPick){var t,R=[],k=-1;
+ if(!AUL){AUL=document.createElement('div');AUL.className='bsc-l';AUL.style.position='fixed';AUL.style.zIndex=200;document.body.appendChild(AUL)}
+ function cierra(){AUL.style.display='none';AUL.dueno=null}
+ function pinta(){if(!R.length){cierra();return}var b=inp.getBoundingClientRect();AUL.style.left=b.left+'px';AUL.style.top=(b.bottom+3)+'px';AUL.style.width=Math.max(b.width,420)+'px';AUL.dueno=inp;
+  AUL.innerHTML=R.map(function(p,i){return'<div data-i="'+i+'" class="'+(i===k?'on':'')+'"><b style="color:var(--or)">'+esc(p.codigo)+'</b> '+esc(p.descripcion)+'<span style="float:right;color:var(--tx3);font-size:.78rem">'+(p.existencia!=null?'Exist. '+(+p.existencia):'')+(p.precio!=null?' · lista '+mx(+p.precio):'')+'</span></div>'}).join('');AUL.style.display='block';
+  AUL.onmousedown=function(e){e.preventDefault();var d=e.target.closest('[data-i]');if(d){onPick(R[+d.dataset.i]);cierra()}}}
+ inp.addEventListener('input',function(){clearTimeout(t);var v=inp.value.trim();if(v.length<2){R=[];cierra();return}t=setTimeout(async function(){var r=await sb.rpc('ref_buscar_productos',{q:v});if(inp.value.trim()!==v)return;R=r.data||[];k=-1;pinta()},250)});
+ inp.addEventListener('keydown',function(e){if(AUL.dueno!==inp)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();k=Math.max(0,Math.min(R.length-1,k+(e.key==='ArrowDown'?1:-1)));pinta()}else if(e.key==='Enter'&&k>=0){e.preventDefault();onPick(R[k]);cierra()}else if(e.key==='Escape')cierra()});
+ inp.addEventListener('blur',function(){setTimeout(function(){if(AUL.dueno===inp)cierra()},150)})}
 
 // =============== 1) ¿Quién puede ver? (con o sin montos) ===============
 // Lista de ingenieros con 3 opciones: No ve · Ve sin montos · Ve todo (montos y archivo)
@@ -98,8 +109,10 @@ async function costeo(box,cfg){
   '<p class="dim" style="margin:-2px 0 10px;font-size:.84rem">Lo que realmente cuesta su trabajo: materiales y horas de mano de obra. Mismo formato que la hoja de costos de Oleo. Importes <b>sin IVA</b>.</p>'+
   (cfg.cot&&!tid?'<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><b style="font-size:.86rem">Su OT:</b><select class="inp" id="csOt" style="max-width:360px"><option value="">— Elija su OT —</option>'+ots.map(function(t){return'<option value="'+t.id+'"'+(String(t.id)===String(miOt)?' selected':'')+'>OT '+esc(t.ot)+' · '+esc(t.cliente||'')+' · '+esc(t.descripcion||'')+'</option>'}).join('')+'</select><span class="dim" style="font-size:.8rem">Así el sistema liga su OT con esta cotización.</span></div>':'')+
   '<div style="overflow:auto"><table class="rq-t" id="csT" style="min-width:880px;table-layout:fixed"></table></div>'+
+  (puede?'<div class="reco" style="margin:0 0 10px"><b>📎 Suba su hoja de costos (Excel)</b> y el sistema llena todo solo: piezas, actividades, materiales, horas, tarifas y porcentajes. Si después cambia algo, suba la hoja nueva: queda como <b>nueva versión</b> y las anteriores se guardan. <label class="btn sm" style="display:inline-flex;width:auto;margin:6px 0 0 6px;cursor:pointer;color:#fff">📎 Subir archivo<input type="file" id="csF" accept=".xlsx,.xls,.xlsm" style="display:none"></label> <span id="csFm" style="font-weight:600"></span></div>':'')+
+  (cf.version>1||cf.archivo?'<div class="dim" style="font-size:.82rem;margin:-4px 0 8px">Versión actual: <b>'+(cf.version||1)+'</b>'+(cf.nombre_archivo?' · archivo <a href="#" id="csVa">'+esc(cf.nombre_archivo)+'</a>':'')+(cf.actualizado?' · '+fd(cf.actualizado):'')+'</div>':'')+
   (puede?'<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" id="csAdd">+ Renglón</button><button class="btn sm" id="csOk">Guardar costos</button><span class="dim" id="csMsg" style="align-self:center;font-size:.82rem"></span></div>':'')+
-  '<div class="rq-sug" id="csSug"></div></div><div id="csAn"></div>';
+  '<div class="rq-sug" id="csSug"></div><div id="csVer"></div></div><div id="csAn"></div>';
  box.innerHTML=html;
  var q=function(i){return box.querySelector('#'+i)};
  function lee(){[].forEach.call(box.querySelectorAll('#csT tr[data-i]'),function(tr){var f=filas[+tr.dataset.i];['pieza','actividad','descripcion'].forEach(function(k){f[k]=tr.querySelector('[data-k="'+k+'"]').value.trim()});['mat_costo','mat_venta','horas','tarifa'].forEach(function(k){f[k]=num(tr.querySelector('[data-k="'+k+'"]').value)})})}
@@ -119,28 +132,76 @@ async function costeo(box,cfg){
    '<span></span><span class="dim">con IVA</span><div class="rq-p">'+mx(s.t*(1+(p1+p2)/100)*1.16)+'</div>';
   if(q('csP1'))[q('csP1'),q('csP2')].forEach(function(e){e.onchange=function(){lee();cf.pct1=num(q('csP1').value);cf.pct2=num(q('csP2').value);pinta()}});
  }
- pinta();
+ pinta();var ARCH=null;
+ if(q('csVa'))q('csVa').onclick=function(e){e.preventDefault();abrir(cf.archivo)};
+ versiones(q('csVer'),cid,tid,cfg.puedeVerMontos);
+ if(q('csF'))q('csF').onchange=async function(){var f=this.files[0];if(!f)return;q('csFm').textContent='Leyendo…';
+  var R=null;try{R=await leerCosteo(f)}catch(e){R=null}
+  if(!R||!R.filas.length){q('csFm').innerHTML='<span style="color:#DC2626">No encontré la tabla de costos en ese archivo (busco las columnas Pza., Actividad, Descripción, $ Costo, $ Venta, horas y $/hr).</span>';return}
+  lee();filas=filas.filter(function(x){return x.origen==='requisicion'}).concat(R.filas.map(function(x){return Object.assign({},x)}));
+  if(R.pct1!=null)cf.pct1=R.pct1;if(R.pct2!=null)cf.pct2=R.pct2;ARCH=f;pinta();
+  var s=tot(filas.filter(function(x){return x.origen!=='requisicion'}));
+  q('csFm').innerHTML='✓ Leí '+R.filas.length+' renglones de “'+esc(f.name)+'”: total '+mx(s.t)+(R.sugerido?' · precio sugerido en la hoja '+mx(R.sugerido)+(Math.abs(R.sugerido-s.t*(1+((+cf.pct1||0)+(+cf.pct2||0))/100))<1?' ✓ coincide':' <span style="color:#DC2626">(no coincide con el cálculo; revise)</span>'):'')+'. Revise y pulse <b>Guardar costos</b>.'};
  if(puede){
   q('csT').addEventListener('change',function(e){var t=e.target;if(t.dataset.k==='actividad'){var tr=t.closest('tr'),ta=tr.querySelector('[data-k="tarifa"]');var k=t.value.trim().toLowerCase();if(TAR[k]&&!num(ta.value))ta.value=TAR[k]}lee();pinta()});
   q('csT').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;lee();filas.splice(+b.dataset.del,1);pinta()});
   q('csAdd').onclick=function(){lee();filas.push({});pinta();var L=box.querySelectorAll('#csT tr[data-i]');L[L.length-1].querySelector('input').focus()};
   q('csOk').onclick=async function(){lee();var ot=q('csOt')?(+q('csOt').value||null):tid;
    if(cfg.cot&&!tid&&!ot)return alert('Elija su OT para ligarla con esta cotización.');
+   var previas=M.filter(function(x){return x.origen!=='requisicion'});var motivo=null;
+   if(previas.length&&(ARCH||cf.archivo)){motivo=prompt('Va a guardar la versión '+((cf.version||1)+1)+' de sus costos. ¿Qué cambió? (la versión anterior se guarda)','');if(motivo==null)return}
    var btn=this;btn.disabled=true;q('csMsg').textContent='Guardando…';
    var vivas=filas.filter(function(f){return f.origen!=='requisicion'&&(f.descripcion||f.pieza||f.actividad||+f.mat_costo||+f.mat_venta||+f.horas)});
    var ids=vivas.filter(function(f){return f.id}).map(function(f){return f.id});
    var quitar=M.filter(function(x){return x.origen!=='requisicion'&&ids.indexOf(x.id)<0}).map(function(x){return x.id});
    try{
+    var nv=cf.version||1,ruta=cf.archivo||null,nomA=cf.nombre_archivo||null;
+    if(previas.length&&(ARCH||cf.archivo)){var sp=tot(previas);var h=await sb.from('intra_costeo_hist').insert({cotizacion_id:cid,trabajo_id:ot||tid,version:nv,archivo:cf.archivo||null,nombre_archivo:cf.nombre_archivo||null,motivo:motivo||null,
+      filas:previas.map(function(x){return{pieza:x.pieza,actividad:x.actividad,descripcion:x.descripcion,mat_costo:x.mat_costo,mat_venta:x.mat_venta,horas:x.horas,tarifa:x.tarifa}}),total:sp.t,pct1:cf.pct1,pct2:cf.pct2});if(h.error)throw h.error;nv++}
+    if(ARCH){ruta='costeos/'+(cid?'c'+cid:'t'+(ot||tid))+'/'+me()+'/'+Date.now()+'__'+ARCH.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.\- ]+/g,'_');
+     var up=await sb.storage.from('intranet').upload(ruta,ARCH,{contentType:ARCH.type||undefined});if(up.error)throw up.error;nomA=ARCH.name}
+    var quitarIds=M.filter(function(x){return x.origen!=='requisicion'&&(ARCH||ids.indexOf(x.id)<0)}).map(function(x){return x.id});if(ARCH){vivas.forEach(function(f){delete f.id})}quitar=quitarIds;
     if(quitar.length){var d=await sb.from('intra_costos').delete().in('id',quitar);if(d.error)throw d.error}
     var cidU=cid||(M.filter(function(x){return x.cotizacion_id})[0]||{}).cotizacion_id||null;
     for(var i=0;i<vivas.length;i++){var f=vivas[i],row={trabajo_id:ot||tid,orden:i+1,pieza:f.pieza||null,actividad:f.actividad||null,descripcion:f.descripcion||null,mat_costo:+f.mat_costo||0,mat_venta:+f.mat_venta||0,horas:+f.horas||0,tarifa:+f.tarifa||0};if(cidU)row.cotizacion_id=cidU;
      var x=f.id?await sb.from('intra_costos').update(row).eq('id',f.id):await sb.from('intra_costos').insert(row);if(x.error)throw x.error}
-    var c2=await sb.from('intra_costeo_cfg').upsert({autor:me(),cotizacion_id:cid||0,trabajo_id:cid?0:(tid||0),pct1:+cf.pct1||0,pct2:+cf.pct2||0,actualizado:new Date().toISOString()});if(c2.error)throw c2.error;
+    var c2=await sb.from('intra_costeo_cfg').upsert({autor:me(),cotizacion_id:cid||0,trabajo_id:cid?0:(tid||0),pct1:+cf.pct1||0,pct2:+cf.pct2||0,version:nv,archivo:ruta,nombre_archivo:nomA,actualizado:new Date().toISOString()});if(c2.error)throw c2.error;
    }catch(e){btn.disabled=false;q('csMsg').textContent='';return err(e)}
    costeo(box,cfg)};
  }
  if(cfg.puedeVerMontos&&cfg.cot)analisis(q('csAn'),cfg.cot,T,ots);
 }
+async function abrir(p){var u=await sb.storage.from('intranet').createSignedUrl(p,60);if(u.error)return err(u.error);window.open(u.data.signedUrl,'_blank','noopener')}
+async function versiones(box,cid,tid,todos){if(!box)return;var r=cid?await sb.from('intra_costeo_hist').select('*').eq('cotizacion_id',cid).order('creado',{ascending:false}):await sb.from('intra_costeo_hist').select('*').eq('trabajo_id',tid).order('creado',{ascending:false});
+ var L=(r.data||[]).filter(function(h){return todos||h.autor===me()});if(!L.length){box.innerHTML='';return}
+ box.innerHTML='<div class="mono" style="margin:14px 0 6px">Versiones anteriores del costeo</div><table class="rq-t"><tr><th>Versión</th><th>Quién</th><th>Fecha</th><th class="n">Total</th><th>Qué cambió</th><th></th></tr>'+
+  L.map(function(h){return'<tr><td><b>'+h.version+'</b></td><td>'+esc(nom(h.autor))+'</td><td>'+fd(h.creado)+'</td><td class="n">'+mx(h.total)+'</td><td class="dim">'+esc(h.motivo||'')+'</td><td>'+(h.archivo?'<button class="btn ghost sm" data-a="'+esc(h.archivo)+'">Archivo</button>':'')+' <button class="btn ghost sm" data-v="'+h.id+'">Ver</button></td></tr>'}).join('')+'</table>';
+ box.onclick=function(e){var a=e.target.closest('[data-a]');if(a)return abrir(a.dataset.a);var v=e.target.closest('[data-v]');if(!v)return;var h=L.filter(function(x){return x.id===+v.dataset.v})[0];
+  modal('<div class="mono">Costeo · versión '+h.version+' · '+esc(nom(h.autor))+' · '+fd(h.creado)+'</div><h3>'+mx(h.total)+' <span class="dim" style="font-size:.9rem;font-weight:400">sin IVA</span></h3>'+(h.motivo?'<p class="dim">Cambió después: '+esc(h.motivo)+'</p>':'')+
+   '<table class="rq-t"><tr><th>Pza.</th><th>Actividad</th><th>Descripción</th><th class="n">$ costo</th><th class="n">$ venta</th><th class="n">Horas</th><th class="n">$/hr</th><th class="n">Total</th></tr>'+(h.filas||[]).map(function(f){return'<tr><td>'+esc(f.pieza||'')+'</td><td>'+esc(f.actividad||'')+'</td><td>'+esc(f.descripcion||'')+'</td><td class="n">'+mx(+f.mat_costo||0)+'</td><td class="n">'+mx(+f.mat_venta||0)+'</td><td class="n">'+(+f.horas||0)+'</td><td class="n">'+mx(+f.tarifa||0)+'</td><td class="n">'+mx((+f.mat_venta||0)+(+f.horas||0)*(+f.tarifa||0))+'</td></tr>'}).join('')+'</table><div class="acts"><button class="btn ghost" onclick="this.closest(\'.ov\').remove()">Cerrar</button></div>','900px')}}
+// Lee la hoja de costos de Oleo (Excel): encuentra la fila de encabezados y toma piezas, actividades, materiales y mano de obra
+async function leerCosteo(file){if(!window.XLSX)throw new Error('Falta el lector de Excel');
+ var wb=XLSX.read(await file.arrayBuffer(),{type:'array'});var best=null;
+ wb.SheetNames.forEach(function(sn){var R=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:null});var r=leerHoja(R);if(r&&(!best||r.filas.length>best.filas.length))best=r});return best}
+function txt(v){return String(v==null?'':v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function nm(v){if(typeof v==='number')return v;var n=parseFloat(String(v==null?'':v).replace(/[$,\s]/g,''));return isNaN(n)?null:n}
+function leerHoja(R){var h=-1,C={};
+ for(var i=0;i<Math.min(R.length,40);i++){var row=R[i]||[];var ia=row.findIndex(function(c){return/^actividad/.test(txt(c))}),id=row.findIndex(function(c){return/^descrip/.test(txt(c))});if(ia>=0&&id>=0){h=i;C.act=ia;C.des=id;break}}
+ if(h<0)return null;var H=R[h].map(txt);
+ C.pza=H.findIndex(function(c){return/^(pza|pieza)/.test(c)});
+ C.costo=H.findIndex(function(c){return/costo/.test(c)});C.venta=H.findIndex(function(c){return/venta/.test(c)});
+ C.hrs=H.findIndex(function(c){return/(hrs|horas|cant)/.test(c)});
+ if(C.hrs<0){var up=(R[h-1]||[]).map(txt);C.hrs=up.findIndex(function(c){return/mano de obra/.test(c)})}
+ if(C.hrs<0)return null;C.tar=C.hrs+1;
+ var F=[],fin=R.length;for(var j=h+1;j<R.length;j++){var r=R[j]||[];var pz=r[C.pza],ac=r[C.act],de=r[C.des];
+  var tiene=[pz,ac,de].some(function(v){return v!=null&&String(v).trim()!==''});
+  if(!tiene){if(F.length&&r.some(function(v){return typeof v==='number'})){fin=j;break}continue}
+  var f={pieza:pz==null?'':String(pz).trim(),actividad:ac==null?'':String(ac).trim(),descripcion:de==null?'':String(de).trim(),mat_costo:nm(r[C.costo])||0,mat_venta:nm(r[C.venta])||0,horas:nm(r[C.hrs])||0,tarifa:nm(r[C.tar])||0};
+  F.push(f)}
+ var out={filas:F,pct1:null,pct2:null,sugerido:null},P=[];
+ for(var k=fin;k<R.length;k++){var rr=R[k]||[];rr.forEach(function(c,ci){var t=txt(c);if(/precio sugerido/.test(t)){for(var z=ci+1;z<rr.length;z++){var v=nm(rr[z]);if(v!=null){out.sugerido=v;break}}}
+   if(typeof c==='number'&&c>0&&c<1&&ci>C.des){P.push(Math.round(c*1000)/10)}else if(/^\d+(\.\d+)?\s*%$/.test(String(c==null?'':c).trim()))P.push(parseFloat(c))})}
+ if(P.length)out.pct1=P[0];if(P.length>1)out.pct2=P[1];return out}
 // Análisis: cuánto cuesta de verdad el trabajo contra lo cotizado (dueño de la cotización y Dirección)
 function analisis(box,cot,T,ots){
  var por={};T.forEach(function(x){var k=x.autor;var p=por[k]=por[k]||{autor:k,ot:x.trabajo_id,mat:0,mo:0,co:0,ve:0};var mo=(+x.horas||0)*(+x.tarifa||0);p.mat+=+x.mat_costo||0;p.mo+=mo;p.co+=(+x.mat_costo||0)+mo;p.ve+=(+x.mat_venta||0)+mo;if(x.trabajo_id)p.ot=x.trabajo_id});
@@ -194,10 +255,13 @@ async function nueva(base,onOk,pre){await misOts();var P=base?await partidas(bas
   (base&&base.comentario_ing?'<div class="reco">Cambios que pidió: <b>'+esc(base.comentario_ing)+'</b></div>':'')+'</div></div>'+
   '<div class="acts"><button class="btn ghost" id="nqX">Cancelar</button><button class="btn" id="nqOk">'+(base?'Reenviar a Refacciones':'Enviar a Refacciones')+'</button></div>','900px');
  var q=function(i){return o.querySelector('#'+i)};
- function lee(){P=[].map.call(o.querySelectorAll('#nqT tr[data-i]'),function(tr,i){var p=P[+tr.dataset.i];return Object.assign(p,{cantidad:num(tr.querySelector('[data-k=cantidad]').value)||null,unidad:tr.querySelector('[data-k=unidad]').value.trim(),en_stock:tr.querySelector('[data-k=en_stock]').value===''?null:tr.querySelector('[data-k=en_stock]').value==='si',descripcion:tr.querySelector('[data-k=descripcion]').value.trim()})})}
+ function lee(){P=[].map.call(o.querySelectorAll('#nqT tr[data-i]'),function(tr,i){var p=P[+tr.dataset.i];return Object.assign(p,{cantidad:num(tr.querySelector('[data-k=cantidad]').value)||null,unidad:tr.querySelector('[data-k=unidad]').value.trim(),en_stock:tr.querySelector('[data-k=en_stock]').value===''?null:tr.querySelector('[data-k=en_stock]').value==='si',descripcion:tr.querySelector('[data-k=descripcion]').value.trim(),codigo:tr.querySelector('[data-k=descripcion]').dataset.cod||p.codigo||null})})}
  function pinta(){q('nqT').innerHTML='<tr><th style="width:44px">Part.</th><th style="width:70px" class="n">Cant.</th><th style="width:80px">Unidad</th><th style="width:100px">En stock</th><th>Descripción</th><th style="width:30px"></th></tr>'+
-  P.map(function(p,i){return'<tr data-i="'+i+'"><td class="n"><b>'+(i+1)+'</b></td><td><input data-k="cantidad" class="n" inputmode="decimal" value="'+(p.cantidad==null?'':+p.cantidad)+'"></td><td><input data-k="unidad" list="nqU" value="'+esc(p.unidad||'')+'" placeholder="PZA"></td><td><select data-k="en_stock"><option value="">—</option><option value="si"'+(p.en_stock===true?' selected':'')+'>Sí ✓</option><option value="no"'+(p.en_stock===false?' selected':'')+'>No ✕</option></select></td><td><input data-k="descripcion" value="'+esc(p.descripcion||'')+'" placeholder="Ej. O-RING 145 MM X 159 MM EXT, SECC 7MM"></td><td><button class="x" data-del="'+i+'">×</button></td></tr>'}).join('')+
+  P.map(function(p,i){return'<tr data-i="'+i+'"><td class="n"><b>'+(i+1)+'</b></td><td><input data-k="cantidad" class="n" inputmode="decimal" value="'+(p.cantidad==null?'':+p.cantidad)+'"></td><td><input data-k="unidad" list="nqU" value="'+esc(p.unidad||'')+'" placeholder="PZA"></td><td><select data-k="en_stock"><option value="">—</option><option value="si"'+(p.en_stock===true?' selected':'')+'>Sí ✓</option><option value="no"'+(p.en_stock===false?' selected':'')+'>No ✕</option></select></td><td><input data-k="descripcion" value="'+esc(p.descripcion||'')+'" placeholder="Escriba clave o descripción; si existe en Refacciones, elíjala"'+(p.codigo?' data-cod="'+esc(p.codigo)+'"':'')+'></td><td><button class="x" data-del="'+i+'">×</button></td></tr>'}).join('')+
   '<datalist id="nqU"><option value="PZA"><option value="JGO"><option value="KIT"><option value="MT"><option value="KG"><option value="LT"></datalist>'}
+ function engancha(){[].forEach.call(o.querySelectorAll('#nqT [data-k=descripcion]'),function(inp){if(inp.__a)return;inp.__a=1;inp.addEventListener('input',function(){delete inp.dataset.cod});
+  autoProd(inp,function(pr){inp.value=pr.descripcion;inp.dataset.cod=pr.codigo;var tr=inp.closest('tr');var u=tr.querySelector('[data-k=unidad]');if(!u.value&&pr.unidad)u.value=pr.unidad;var es=tr.querySelector('[data-k=en_stock]');if(es&&es.value==='')es.value=(+pr.existencia>0?'si':'no')})})}
+ var _p=pinta;pinta=function(){_p();engancha()};
  pinta();
  q('nqTi').onchange=function(){[].forEach.call(o.querySelectorAll('#nqTi label'),function(l){l.classList.toggle('on',l.querySelector('input').checked)})};
  q('nqAdd').onclick=function(){lee();P.push({});pinta()};
@@ -215,7 +279,7 @@ async function nueva(base,onOk,pre){await misOts();var P=base?await partidas(bas
    if(base){var u=await sb.from('ref_requisiciones').update(Object.assign(cab,{estatus:'pendiente',actualizado:new Date().toISOString()})).eq('id',base.id);if(u.error)throw u.error;id=base.id;
     var d=await sb.from('ref_req_partidas').delete().eq('req_id',id);if(d.error)throw d.error}
    else{var r=await sb.from('ref_requisiciones').insert(cab).select().single();if(r.error)throw r.error;id=r.data.id}
-   var ins=await sb.from('ref_req_partidas').insert(V.map(function(p,i){return{req_id:id,orden:i+1,cantidad:p.cantidad,unidad:p.unidad||null,en_stock:p.en_stock,descripcion:p.descripcion}}));if(ins.error)throw ins.error;
+   var ins=await sb.from('ref_req_partidas').insert(V.map(function(p,i){return{req_id:id,orden:i+1,cantidad:p.cantidad,unidad:p.unidad||null,en_stock:p.en_stock,descripcion:p.descripcion,codigo:p.codigo||null}}));if(ins.error)throw ins.error;
   }catch(e){btn.disabled=false;btn.textContent='Enviar a Refacciones';return err(e)}
   o.remove();onOk&&onOk()}
 }
@@ -237,7 +301,7 @@ async function ver(id,lado,onCambio){await miembros();await misOts();
   '<div class="acts" style="flex-wrap:wrap">'+
    (cotizable?'<button class="btn" id="vqCot">'+(r.estatus==='cotizado'?'Actualizar cotización':'Enviar cotización a Ingeniería')+'</button>':'')+
    (!ref&&puedeResp&&r.estatus==='cotizado'?'<button class="btn" id="vqAu">✓ Autorizar</button><button class="btn ghost" id="vqCa">Pedir cambios</button><button class="btn ghost" id="vqRe">✕ Rechazar</button>':'')+
-   (!ref&&r.solicitante===me()&&r.estatus==='cambios'?'<button class="btn" id="vqEd">Corregir y reenviar</button>':'')+
+   (!ref&&r.solicitante===me()&&(r.estatus==='cambios'||r.estatus==='pendiente')?'<button class="btn'+(r.estatus==='pendiente'?' ghost':'')+'" id="vqEd">'+(r.estatus==='pendiente'?'Corregir':'Corregir y reenviar')+'</button>':'')+
    (!ref&&puedeResp&&['pendiente','cambios','cotizado'].indexOf(r.estatus)>=0?'<button class="btn ghost" id="vqCn">Cancelar requisición</button>':'')+
    '<button class="btn ghost" id="vqPr">🖨 Imprimir formato</button><button class="btn ghost" id="vqX">Cerrar</button></div>','1000px');
  var q=function(i){return o.querySelector('#'+i)};
@@ -254,7 +318,11 @@ async function ver(id,lado,onCambio){await miembros();await misOts();
    '<tr><td colspan="'+(cotizable?7:5)+'" style="border:0"></td><td class="n">IVA 16 %</td><td class="n">'+mx(tt.iva)+'</td></tr>'+
    '<tr class="tot"><td colspan="'+(cotizable?7:5)+'" style="border:0;background:none"></td><td class="n">Total con IVA</td><td class="n">'+mx(tt.tot)+'</td></tr>'}
  function lee(){[].forEach.call(o.querySelectorAll('#vqT tr[data-i]'),function(tr){var p=P[+tr.dataset.i];['alternativa','respuesta','codigo','disponible'].forEach(function(k){var e=tr.querySelector('[data-k='+k+']');if(e)p[k]=e.value.trim()||null});var pr=tr.querySelector('[data-k=precio]');if(pr)p.precio=pr.value.trim()===''?null:num(pr.value);var es=tr.querySelector('[data-k=en_stock]');if(es&&es.tagName==='SELECT')p.en_stock=es.value===''?null:es.value==='true'})}
+ var _pv=pinta;pinta=function(){_pv();if(!cotizable)return;[].forEach.call(o.querySelectorAll('#vqT [data-k=codigo]'),function(inp){autoProd(inp,function(pr){var tr=inp.closest('tr');inp.value=pr.codigo;var pp=tr.querySelector('[data-k=precio]');
+   if(pr.precio!=null){pp.placeholder='lista '+(+pr.precio).toFixed(2);var h=tr.querySelector('.rq-lp');if(!h){h=document.createElement('div');h.className='rq-rsp rq-lp';pp.parentNode.appendChild(h)}h.innerHTML='Lista CONTPAQi: <b>'+mx(+pr.precio)+'</b> <a href="#" data-usa="'+(+pr.precio)+'">usar</a>'}
+   var es=tr.querySelector('[data-k=en_stock]');if(es&&es.value==='')es.value=+pr.existencia>0?'true':'false';lee()})})};
  pinta();
+ o.addEventListener('click',function(e){var a=e.target.closest('[data-usa]');if(!a)return;e.preventDefault();var pp=a.closest('td').querySelector('[data-k=precio]');pp.value=a.dataset.usa;pp.dispatchEvent(new Event('change',{bubbles:true}))});
  if(cotizable)q('vqT').addEventListener('change',function(){lee();pinta()});
  q('vqX').onclick=function(){o.remove()};
  q('vqPr').onclick=function(){imprimir(r,P,t)};
