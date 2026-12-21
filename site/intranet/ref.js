@@ -66,12 +66,15 @@ function buscaP(q,lim){q=String(q||'').trim().toLowerCase();if(!q)return[];var w
  r.sort(function(a,b){var ac=a.codigo.toLowerCase().indexOf(q)===0?0:1,bc=b.codigo.toLowerCase().indexOf(q)===0?0:1;return ac-bc||a.codigo.localeCompare(b.codigo,'es',{numeric:true})});
  return ex.concat(r.filter(function(x){return ex.indexOf(x)<0})).slice(0,lim||40)}
 function esDirR(){return A.esDir()}
+function esCotizador(){var m=A.me()||{};return m.rol==='cotizador'}
+var ATIENDE=['Jessy','Karla Xime','Isaura','Jessy Garibay'];
 
 // ================= render =================
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
  var tabs=esDirR()?[['res','Resumen'],['vivo','Ventas en vivo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
   :[['tab','Tablero'],['vivo','Ventas del día'],['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
+ if(esCotizador())tabs=[['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo']];
  if(!tabs.some(function(t){return t[0]===TAB}))TAB=tabs[0][0];
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Refacciones</h2></div></div>'+
   '<div class="tabs" id="rtabs">'+tabs.map(function(t){return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="rsub"></div><div id="rbody"><div class="empty">Cargando…</div></div>';
@@ -198,7 +201,7 @@ async function verCot(id){
  if(dir){var r=await sb.rpc('ref_cot_detalle',{cid:id});q=r.data.cot;pp=r.data.partidas}
  else{q=(await sb.from('ref_cotizaciones').select('*').eq('id',id).single()).data;pp=(await sb.from('ref_cot_partidas').select('id,codigo,descripcion,cantidad,precio,producto_id').eq('cot_id',id).order('id')).data||[]}
  var exc=0,cst=0;pp.forEach(function(p){cst+=Number(p.cantidad)*Number(p.costo||0);if(p.semaforo==='r'&&p.costo>0&&!p.autorizado_por)exc+=p.cantidad*(p.precio-p.costo*(1+p.margen_max/100))});
- var o=modal('<span class="tag">Cotización a Oleohidráulica</span><h3>'+esc(q.numero)+'</h3><p class="dim">'+ff(q.fecha)+' · OT '+esc(q.ot||'—')+' · pidió '+esc(q.solicitante)+(nom(q.usuario)?' · subió '+esc(nom(q.usuario)):'')+(q.factura?' · factura CONTPAQi '+esc(q.factura):'')+'</p>'+
+ var o=modal('<span class="tag">Cotización a Oleohidráulica</span><h3>'+esc(q.numero)+'</h3><p class="dim">'+ff(q.fecha)+' · OT '+esc(q.ot||'—')+' · pidió '+esc(q.solicitante)+(nom(q.usuario)?' · subió '+esc(nom(q.usuario)):'')+(q.factura?' · factura CONTPAQi '+esc(q.factura):'')+(q.atiende?' · atiende <b>'+esc(q.atiende)+'</b>':'')+'</p>'+
   '<p>'+estCot(q.estatus)+(q.motivo_rechazo?' · '+esc(q.motivo_rechazo):'')+(q.visto_ing?' · <span class="dim">Ingeniería ya la vio</span>':' · <span class="dim">Ingeniería aún no la abre</span>')+'</p>'+
   (q.nota_dir&&!dir?'<div class="reco"><b>Nota de Dirección:</b> '+esc(q.nota_dir)+'</div>':'')+
   '<div class="tbl"><table><thead><tr><th>Clave</th><th>Pieza</th><th class="num">Cant.</th>'+(dir?'<th class="num">Costo</th>':'')+'<th class="num">Precio</th>'+(dir?'<th class="num">Diferencia</th><th>Margen</th>':'')+'</tr></thead><tbody>'+
@@ -227,7 +230,7 @@ async function editarCot(q,pp0){
  var o=modal('<span class="tag">'+(q?'Editar':'Subir')+' cotización</span><h3>Cotización a Oleohidráulica</h3>'+
   '<div class="two"><div><label>Número de cotización (el de CONTPAQi)</label><div style="display:flex;gap:8px"><input class="inp" id="qN" value="'+esc(q?q.numero:'')+'" inputmode="numeric"><button class="btn ghost" id="qCQ" type="button" style="white-space:nowrap">Traer de CONTPAQi</button></div><small class="dim" id="qCQm"></small></div><div><label>OT a la que pertenece</label><input class="inp" id="qO" list="qotl" value="'+esc(q?q.ot:'')+'" placeholder="Número de OT"></div></div>'+
   '<div class="two"><div><label>Pidió</label><input class="inp" id="qP" value="'+esc(q?q.solicitante:'Paulin')+'"></div><div><label>Fecha en que se presenta</label><input class="inp" type="date" id="qF" value="'+(q?q.fecha:hoyStr())+'"></div></div>'+
-  '<div class="two"><div><label>Fecha de entrega</label><input class="inp" type="date" id="qE" value="'+(q&&q.fecha_entrega?q.fecha_entrega:'')+'"></div><div></div></div>'+
+  '<div class="two"><div><label>Fecha de entrega</label><input class="inp" type="date" id="qE" value="'+(q&&q.fecha_entrega?q.fecha_entrega:'')+'"></div><div><label>¿Quién atiende?</label><select class="inp" id="qAt"><option value="">— Elija —</option>'+ATIENDE.map(function(n){return'<option'+(q&&q.atiende===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div></div>'+
   '<label>Archivo de la cotización (PDF o Excel)'+(q&&q.archivo?' · ya tiene uno; suba otro solo para reemplazarlo':'')+'</label><input class="inp" type="file" id="qArc" accept=".pdf,.xlsx,.xls,.jpg,.jpeg,.png">'+
   '<label>Partidas (precios sin IVA)</label><div class="tbl"><table class="rf-pp"><thead><tr><th style="width:130px">Clave</th><th>Descripción</th><th style="width:90px">Cant.</th><th style="width:120px">Precio unitario</th>'+(dir?'<th style="width:170px">Revisión (solo Dirección)</th>':'')+'<th></th></tr></thead><tbody id="qR"></tbody></table></div>'+
   '<div class="tool" style="margin-top:8px"><button class="btn ghost" id="qAdd">Agregar partida</button><span class="dim">Escriba la clave de CONTPAQi para traer la descripción.</span></div>'+
@@ -262,14 +265,14 @@ async function editarCot(q,pp0){
  o.querySelector('#qAdd').onclick=function(){rows.push({pid:null,codigo:'',descripcion:'',cantidad:1,precio:''});pinta()};
  o.querySelector('#qG').onclick=async function(){
   var nu=o.querySelector('#qN').value.trim(),ot=o.querySelector('#qO').value.trim();
-  if(!nu)return aviso('Escriba el número de cotización','err');if(!ot)return aviso('Escriba la OT a la que pertenece','err');
+  if(!nu)return aviso('Escriba el número de cotización','err');if(!ot)return aviso('Escriba la OT a la que pertenece','err');if(!o.querySelector('#qAt').value)return aviso('Elija quién atiende','err');
   var R=rows.filter(function(r){return(r.descripcion||r.codigo)&&Number(r.precio)>0});if(!R.length)return aviso('Capture al menos una partida con precio','err');
   var otr=OTS.filter(function(x){return x.ot===ot})[0];
   var b=o.querySelector('#qG');b.disabled=true;
   var arch=q?q.archivo:'',f=o.querySelector('#qArc').files[0];
   if(f){var d=new Date(),ruta='ref/cotizaciones/'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'/'+Date.now()+'_'+f.name.replace(/[^\w.\-]+/g,'_');
    var up=await sb.storage.from('intranet').upload(ruta,f);if(up.error){b.disabled=false;return aviso('No se pudo subir el archivo: '+up.error.message,'err')}arch=ruta}
-  var row={numero:nu,ot:ot,ot_id:otr?otr.id:null,solicitante:o.querySelector('#qP').value.trim()||'Paulin',fecha:o.querySelector('#qF').value||hoyStr(),fecha_entrega:o.querySelector('#qE').value||null,cq_doc:CQ,archivo:arch,notas:o.querySelector('#qNo').value};
+  var row={numero:nu,ot:ot,ot_id:otr?otr.id:null,solicitante:o.querySelector('#qP').value.trim()||'Paulin',fecha:o.querySelector('#qF').value||hoyStr(),fecha_entrega:o.querySelector('#qE').value||null,cq_doc:CQ,archivo:arch,notas:o.querySelector('#qNo').value,atiende:o.querySelector('#qAt').value||null};
   var cid;
   if(q){var u=await sb.from('ref_cotizaciones').update(row).eq('id',q.id);if(err(u)){b.disabled=false;return}cid=q.id;var dl=await sb.from('ref_cot_partidas').delete().eq('cot_id',cid);if(err(dl)){b.disabled=false;return}}
   else{var ins=await sb.from('ref_cotizaciones').insert(row).select('id').single();if(err(ins)){b.disabled=false;return}cid=ins.data.id}
