@@ -72,8 +72,8 @@ var ATIENDE=['Jessy','Karla Xime','Isaura','Jessy Garibay'];
 // ================= render =================
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
- var tabs=esDirR()?[['res','Resumen'],['vivo','Ventas en vivo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
-  :[['tab','Tablero'],['vivo','Ventas del día'],['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
+ var tabs=esDirR()?[['res','Resumen'],['vivo','Ventas en vivo'],['precios','Cambios de precio'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
+  :[['tab','Tablero'],['vivo','Ventas del día'],['precios','Cambios de precio'],['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
  if(esCotizador())tabs=[['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo']];
  if(!tabs.some(function(t){return t[0]===TAB}))TAB=tabs[0][0];
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Refacciones</h2></div></div>'+
@@ -81,8 +81,34 @@ async function render(api){
  $('rtabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await base();
  if(window.REFA_ABRIR){var dd=window.REFA_ABRIR;window.REFA_ABRIR=null;if(esDirR())setTimeout(function(){verDoc(dd)},300)}
- ({res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos,req:function(){if(window.REQ)return REQ.paraRef($('rbody'),A);$('rbody').innerHTML='<div class="empty">No disponible.</div>'}}[TAB]||cotizaciones)();
+ ({precios:cambiosPrecio,res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos,req:function(){if(window.REQ)return REQ.paraRef($('rbody'),A);$('rbody').innerHTML='<div class="empty">No disponible.</div>'}}[TAB]||cotizaciones)();
+ if(!esCotizador())sb.rpc('ref_precio_avisos_lista').then(function(x){var n=(x.data||[]).filter(function(a){return a.estado==='pendiente'&&(a.tipo==='nueva'?!(a.lista>0):a.sugerido>a.lista+0.005)}).length;var t=document.querySelector('#rtabs [data-t="precios"]');if(t&&n)t.innerHTML='Cambios de precio <span class="st ab">'+n+'</span>'});
  if(window.REQ)REQ.pendRef(A).then(function(n){var t=document.querySelector('#rtabs [data-t="req"]');if(t&&n)t.innerHTML='Requisiciones de Ingeniería <span class="st ab">'+n+'</span>'}).catch(function(){});
+}
+
+// ================= Cambios de precio: aumentos de costo en compras y piezas nuevas =================
+var CPF='ajuste';
+async function cambiosPrecio(){var r=await sb.rpc('ref_precio_avisos_lista');if(err(r))return;var L=r.data||[],dir=esDirR();
+ var nec=function(a){return a.tipo==='aumento'&&a.sugerido>a.lista+0.005},sinp=function(a){return a.tipo==='nueva'&&!(a.lista>0)};
+ var pend=L.filter(function(a){return a.estado==='pendiente'});
+ var c={ajuste:pend.filter(nec).length,aum:pend.filter(function(a){return a.tipo==='aumento'}).length,nueva:pend.filter(function(a){return a.tipo==='nueva'}).length,sinp:pend.filter(sinp).length,hechos:L.filter(function(a){return a.estado!=='pendiente'}).length,todos:L.length};
+ var V=L.filter(function(a){return CPF==='ajuste'?a.estado==='pendiente'&&nec(a):CPF==='aum'?a.estado==='pendiente'&&a.tipo==='aumento':CPF==='nueva'?a.estado==='pendiente'&&a.tipo==='nueva':CPF==='hechos'?a.estado!=='pendiente':true});
+ V.sort(function(a,b){return(nec(b)-nec(a))||((b.pct||0)-(a.pct||0))});
+ var iva=function(x){return x==null?'—':money(x)};
+ $('rbody').innerHTML='<p class="dim" style="margin:-4px 0 12px">Cada vez que llega una compra de CONTPAQi, el sistema compara el costo con la compra anterior de esa pieza. Si subió más de 3 %, aparece aquí con el precio que se recomienda (costo + 40 %, o + 25 % si cuesta más de $10,000; dólar a $23 + 4.6 %) y el de Oleo (15 % menos, sin bajar de costo + 15 %). También salen las piezas nuevas que se dan de alta. Precios sin IVA.</p>'+
+  '<div class="tool">'+[['ajuste','Hay que subir precio',c.ajuste],['aum','Todos los aumentos',c.aum],['nueva','Piezas nuevas',c.nueva],['hechos','Ya atendidos',c.hechos],['todos','Todo',c.todos]].map(function(f){return'<button class="chip'+(CPF===f[0]?' on':'')+'" data-pf="'+f[0]+'">'+f[1]+'<b>'+f[2]+'</b></button>'}).join('')+'</div>'+
+  (c.sinp?'<div class="reco" style="border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.07)"><b>'+c.sinp+' pieza'+(c.sinp>1?'s':'')+' nueva'+(c.sinp>1?'s':'')+' sin precio.</b> Póngales precio en CONTPAQi; aquí se actualiza solo.</div>':'')+
+  (V.length?'<div class="tbl"><table><thead><tr><th>Pieza</th><th>Compra</th><th class="num">Aumento</th>'+(dir?'<th class="num">Costo antes → ahora</th><th class="num">Utilidad hoy</th>':'')+'<th class="num">Precio actual</th><th class="num">Recomendado mostrador</th><th class="num">Recomendado Oleo</th><th></th></tr></thead><tbody>'+
+   V.map(function(a){var hay=nec(a);
+    if(a.tipo==='nueva')return'<tr><td><b>'+esc(a.codigo||'')+'</b> <span class="st ab">Nueva</span><div class="dim">'+esc(a.descripcion||'')+'</div></td><td>'+ff(a.fecha)+'</td><td class="num">—</td>'+(dir?'<td></td><td></td>':'')+'<td class="num">'+(a.lista>0?iva(a.lista)+'<div class="dim">guardado</div>':'<span class="rf-neg"><b>SIN PRECIO</b></span>')+'</td><td></td><td></td><td>'+btns(a)+'</td></tr>';
+    return'<tr><td><b>'+esc(a.codigo||'')+'</b>'+(a.raro?' <span class="st pa" title="El costo cambió demasiado: puede ser error de captura en la compra (pesos como dólares, por caja o por rollo)">Revisar captura</span>':'')+'<div class="dim">'+esc(a.descripcion||'')+(a.existencia!=null?' · existencia '+num(a.existencia):'')+'</div></td>'+
+     '<td>'+esc(a.folio||'')+'<div class="dim">'+esc(a.proveedor||'')+' · '+ff(a.fecha)+(a.moneda==='USD'?' · USD':'')+'</div></td><td class="num"><b class="'+(a.pct>=10?'rf-neg':'')+'">+'+a.pct+' %</b></td>'+
+     (dir?'<td class="num">'+money0(a.costo_ant)+' → <b>'+money0(a.costo_nuevo)+'</b></td><td class="num">'+(a.margen==null?'—':'<b class="'+(a.margen<0?'rf-neg':'')+'">'+pct(a.margen)+'</b>')+'</td>':'')+
+     '<td class="num">'+iva(a.lista)+'</td><td class="num">'+(hay?'<b>'+iva(a.sugerido)+'</b>':'<span class="dim">Se queda igual</span>')+'</td><td class="num">'+iva(a.oleo_sugerido)+'</td><td>'+btns(a)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">'+(CPF==='ajuste'?'Ninguna pieza necesita subir de precio por ahora.':'No hay nada con ese filtro.')+'</div>');
+ function btns(a){if(a.estado!=='pendiente')return'<span class="dim">'+(a.estado==='corregido'?'✓ Corregido':'Sin cambio')+(a.atendido_en?' · '+ff(String(a.atendido_en).slice(0,10)):'')+'</span><br><button class="btn ghost" data-pa="'+a.id+'" data-e="pendiente" style="padding:3px 9px;font-size:.75rem">Regresar</button>';
+  return'<button class="btn" data-pa="'+a.id+'" data-e="corregido" style="padding:4px 10px;font-size:.78rem">'+(a.tipo==='nueva'?'Visto':'Ya lo corregí')+'</button>'+(a.tipo==='aumento'?' <button class="btn ghost" data-pa="'+a.id+'" data-e="sin_cambio" style="padding:4px 10px;font-size:.78rem">No cambia</button>':'')}
+ $('rbody').querySelectorAll('[data-pf]').forEach(function(b){b.onclick=function(){CPF=b.dataset.pf;cambiosPrecio()}});
+ $('rbody').querySelectorAll('[data-pa]').forEach(function(b){b.onclick=async function(){var x=await sb.rpc('ref_precio_aviso_marcar',{aid:+b.dataset.pa,est:b.dataset.e});if(err(x))return;cambiosPrecio()}});
 }
 
 // ================= Resumen del día (con lo que llega de CONTPAQi) =================
