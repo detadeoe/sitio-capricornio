@@ -367,7 +367,7 @@ async function ver(id,lado,onCambio){await miembros();await misOts();
   (r.respuesta?'<div class="reco" style="border-color:rgba(59,130,246,.5);background:rgba(59,130,246,.07)"><b>Refacciones:</b> '+esc(r.respuesta)+'</div>':'')+
   (r.comentario_ing?'<div class="reco"><b>'+(r.estatus==='cambios'?'Cambios que pidió Ingeniería':r.estatus==='rechazada'?'Motivo del rechazo':'Comentario de Ingeniería')+':</b> '+esc(r.comentario_ing)+'</div>':'')+
   (cotizable?'<div style="margin-top:10px"><label>¿Quién atiende?</label><select class="inp" id="vqAt" style="max-width:320px"><option value="">— Elija —</option>'+['Jessy','Karla Xime','Isaura','Jessy Garibay'].map(function(n){return'<option'+(r.atiende===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div>':'')+
-  (cotizable?'<div class="two" style="margin-top:10px"><div><label>No. de cotización (CONTPAQi)</label><input class="inp" id="vqNo" value="'+esc(r.ref_cot_numero||'')+'" placeholder="Ej. 5182"></div><div><label>Comentario para Ingeniería</label><input class="inp" id="vqRs" value="'+esc(r.respuesta||'')+'" placeholder="Ej. El chevrón llega en 8 días; el O-ring hay en stock"></div></div>':'')+
+  (cotizable?'<div class="two" style="margin-top:10px"><div><label>No. de cotización (CONTPAQi)</label><div style="display:flex;gap:8px"><input class="inp" id="vqNo" value="'+esc(r.ref_cot_numero||'')+'" placeholder="Ej. 5182"><button class="btn ghost" id="vqTr" type="button" style="white-space:nowrap">Traer de CONTPAQi</button></div><small class="dim" id="vqTm"></small></div><div><label>Comentario para Ingeniería</label><input class="inp" id="vqRs" value="'+esc(r.respuesta||'')+'" placeholder="Ej. El chevrón llega en 8 días; el O-ring hay en stock"></div></div>':'')+
   '<div class="acts" style="flex-wrap:wrap">'+
    (cotizable?'<button class="btn" id="vqCot">'+(r.estatus==='cotizado'?'Actualizar cotización':'Enviar cotización a Ingeniería')+'</button>':'')+
    (!ref&&puedeResp&&r.estatus==='cotizado'?'<button class="btn" id="vqAu">✓ Autorizar</button><button class="btn ghost" id="vqCa">Pedir cambios</button><button class="btn ghost" id="vqRe">✕ Rechazar</button>':'')+
@@ -390,6 +390,23 @@ async function ver(id,lado,onCambio){await miembros();await misOts();
    '<tr><td colspan="'+(cotizable?7:5)+'" style="border:0"></td><td class="n">IVA 16 %</td><td class="n">'+mx(tt.iva)+'</td></tr>'+
    '<tr class="tot"><td colspan="'+(cotizable?7:5)+'" style="border:0;background:none"></td><td class="n">Total con IVA</td><td class="n">'+mx(tt.tot)+'</td></tr>'}
  function lee(){[].forEach.call(o.querySelectorAll('#vqT tr[data-i]'),function(tr){var p=P[+tr.dataset.i];['alternativa','respuesta','codigo','disponible'].forEach(function(k){var e=tr.querySelector('[data-k='+k+']');if(e)p[k]=e.value.trim()||null});var pr=tr.querySelector('[data-k=precio]');if(pr)p.precio=pr.value.trim()===''?null:num(pr.value);var es=tr.querySelector('[data-k=en_stock]');if(es&&es.tagName==='SELECT')p.en_stock=es.value===''?null:es.value==='true'})}
+ // Trae la cotización de CONTPAQi y llena código y precio de cada partida
+ async function traerCQ(auto){if(!q('vqNo'))return;var nu=q('vqNo').value.trim(),m=q('vqTm');if(!nu){if(!auto)m.textContent='Escriba el número de cotización.';return}
+  m.textContent='Buscando en CONTPAQi…';var x=await sb.rpc('ref_cot_desde_cq',{num:nu});var c=x.data;
+  if(x.error||!c||c.no_encontrada){m.textContent='La cotización '+nu+' todavía no aparece en CONTPAQi'+(c&&c.ultima?' (la última que llegó es la '+c.ultima.folio+')':'')+'.';return}
+  lee();var C=(c.partidas||[]).map(function(z){return{codigo:z.codigo||'',descripcion:z.descripcion||'',cantidad:+z.cantidad||0,precio:Math.round(Number(z.precio)*100)/100,usada:false}});
+  var pal=function(t){return String(t||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^A-Z0-9]+/).filter(function(w){return w.length>1})};
+  var parecido=function(a,b){var A2=pal(a),B=pal(b);if(!A2.length||!B.length)return 0;var n=A2.filter(function(w){return B.indexOf(w)>=0}).length;return n/Math.max(A2.length,B.length)};
+  var llenas=0;
+  P.forEach(function(p,i){var z=null;
+   if(p.codigo)z=C.filter(function(y){return!y.usada&&y.codigo.toUpperCase()===String(p.codigo).trim().toUpperCase()})[0];
+   if(!z){var best=null,bs=0.34;C.forEach(function(y){if(y.usada)return;var sc=parecido(p.descripcion,y.descripcion);if(sc>bs){bs=sc;best=y}});z=best}
+   if(!z&&C.length===P.length&&!C[i].usada)z=C[i];
+   if(z){z.usada=true;p.codigo=z.codigo;p.precio=z.precio;if(!p.disponible||p.disponible==='no')p.disponible='si';llenas++}});
+  var sobran=C.filter(function(y){return!y.usada});
+  pinta();
+  m.innerHTML='✓ CONTPAQi: '+llenas+' de '+P.length+' partida(s) con precio'+(sobran.length?' · <b>La cotización trae '+sobran.length+' pieza(s) más:</b> '+sobran.map(function(y){return esc(y.codigo+' '+y.descripcion)+' ('+(+y.cantidad)+' a '+mx(y.precio)+')'}).join('; ')+'. Si es alternativa, póngala en la partida.':'')+(llenas<P.length?' · Revise las que quedaron sin precio.':'')+(c.cancelado?' · <b>cancelada en CONTPAQi</b>':'')}
+ if(q('vqTr')){q('vqTr').onclick=function(){traerCQ(false)};q('vqNo').addEventListener('change',function(){if(!P.some(function(p){return p.precio!=null&&p.precio!==''}))traerCQ(true)})}
  var _pv=pinta;pinta=function(){_pv();if(!cotizable)return;[].forEach.call(o.querySelectorAll('#vqT [data-k=codigo]'),function(inp){autoProd(inp,function(pr){var tr=inp.closest('tr');inp.value=pr.codigo;var pp=tr.querySelector('[data-k=precio]');
    if(pr.precio!=null){pp.placeholder='lista '+(+pr.precio).toFixed(2);var h=tr.querySelector('.rq-lp');if(!h){h=document.createElement('div');h.className='rq-rsp rq-lp';pp.parentNode.appendChild(h)}h.innerHTML='Lista CONTPAQi: <b>'+mx(+pr.precio)+'</b> <a href="#" data-usa="'+(+pr.precio)+'">usar</a>'}
    var es=tr.querySelector('[data-k=en_stock]');if(es&&es.value==='')es.value=+pr.existencia>0?'true':'false';lee()})})};
