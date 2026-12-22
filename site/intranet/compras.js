@@ -51,7 +51,7 @@ function dm(n,m){return n==null||n===''?'—':mx(n)+mon(m)}
 function tcDe(m){return!m||m==='MXN'?1:+((D&&D.S.tc||{})[m])||0}
 // para ordenar y recomendar se compara en pesos; en pantalla siempre se muestra la moneda original
 function val(r){var f=(r.moneda&&r.moneda!=='MXN'&&r.precio_unit)?(r.precio_mxn/r.precio_unit):1;return r.precio_kg?r.precio_kg*f:r.precio_mxn}
-function precio(r){var m=r.moneda||'MXN';var s=r.precio_kg?mx(r.precio_kg)+' /kg':mx(r.precio_unit);return s+mon(m)+(m!=='MXN'&&r.precio_mxn?'<div class="dim" style="font-size:.72rem">≈ '+mx(val(r))+' MXN al TC de hoy</div>':'')}
+function precio(r){var m=r.moneda||'MXN';var u=r.precio_unit!=null?r.precio_unit:(m==='MXN'?r.precio_mxn:null);var s=r.precio_kg?mx(r.precio_kg)+' /kg':mx(u);return s+mon(m)+(m!=='MXN'&&r.precio_mxn?'<div class="dim" style="font-size:.72rem">≈ '+mx(val(r))+' MXN al TC de hoy</div>':'')}
 function quien(u){return PER[u]||'—'}
 function otTxt(id){var t=OTS.filter(function(x){return x.id===id})[0];return t?'OT '+t.ot+(t.cliente?' · '+t.cliente:''):'Sin OT'}
 // Proveedores para un material: no sólo el más barato. Puntaje = precio (50 %), calidad (30 %), cumplimiento (20 %)
@@ -249,7 +249,7 @@ function materiales(){var b=$('cmB');var cats=D.S.cats||{};
  async function pinta(){Q.m=$('cmQ').value;var yo=++turno;var r=await sb.rpc('cmp_materiales_lista',{q:Q.m||'',cat:Q.c&&Q.c!=='Todas'?Q.c:''});if(yo!==turno)return;var L=r.data||[];
   function pr(u,kg){return kg?mx(kg)+' /kg':mx(u)}
   $('cmR').innerHTML='<p class="dim">'+(L.length>=300?'Los 300 más comprados; escriba para afinar':L.length+' material'+(L.length===1?'':'es'))+'</p><div class="tbl"><table class="cm-t"><tr><th>Material</th><th>Familia</th><th>Marca</th><th class="n">Compras</th><th class="n">Proveedores</th><th class="n">Último precio sin IVA</th><th class="n">Mejor precio</th><th>Última</th></tr>'+
-   L.map(function(m){return'<tr data-mt="'+m.material_id+'" style="cursor:pointer"><td>'+esc(m.nombre)+'</td><td class="dim">'+esc(m.categoria||'')+'</td><td>'+esc(m.marcas||'')+'</td><td class="n">'+m.compras+'</td><td class="n">'+m.proveedores+'</td><td class="n">'+pr(m.ultimo,m.ultimo_kg)+'</td><td class="n"><b>'+pr(m.mejor,m.mejor_kg)+'</b></td><td>'+fd(m.fecha)+'</td></tr>'}).join('')+'</table></div>'}
+   L.map(function(m){return'<tr data-mt="'+m.material_id+'" style="cursor:pointer"><td>'+esc(m.nombre)+'</td><td class="dim">'+esc(m.categoria||'')+'</td><td>'+esc(m.marcas||'')+'</td><td class="n">'+m.compras+'</td><td class="n">'+m.proveedores+'</td><td class="n">'+pr(m.ultimo,m.ultimo_kg)+mon(m.ultimo_moneda)+'</td><td class="n">'+([['MXN',m.mejor_mxn],['USD',m.mejor_usd],['EUR',m.mejor_eur]].filter(function(x){return x[1]!=null}).map(function(x){return'<div><b>'+mx(x[1])+'</b>'+mon(x[0])+'</div>'}).join('')||'—')+'</td><td>'+fd(m.fecha)+'</td></tr>'}).join('')+'</table></div>'}
  $('cmC').onclick=function(e){var c=e.target.closest('[data-c]');if(!c)return;Q.c=c.dataset.c;materiales()};
  var t;$('cmQ').oninput=function(){clearTimeout(t);t=setTimeout(pinta,350)};pinta();b.onclick=clics}
 async function verMat(id){await precios('material_id',id);var m=D.M[id];if(!m)return;var op=opciones(m);
