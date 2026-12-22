@@ -864,14 +864,31 @@ async function planosDeOT(t,box,own){pcss();var r=await sb.from('intra_planos').
   if(row){versionesPlano(L.filter(function(x){return x.id==row.dataset.p})[0],re);return}if(e.target.id==='plUp')subirPlanos({t:t},re)};
 }
 var PF={q:'',cli:'',maq:'',todas:false};
+var PNAV=[];
 async function planos(){pcss();await cargaClientes();var b=$('ibody');b.innerHTML='<div class="dim">Cargando planos…</div>';
  var r=await todo(function(){return sb.from('intra_planos').select('*').order('creado_en',{ascending:false})});if(r.error)return b.innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';var ALL=r.data||[];
  var clis={};ALL.forEach(function(p){clis[p.cliente_id||0]=1});var mqs={};ALL.forEach(function(p){if(p.maquina)mqs[p.maquina]=1});
  b.innerHTML='<div class="tool"><input class="inp" id="plQ" placeholder="Buscar número, pieza u OT…" style="width:240px" value="'+esc(PF.q)+'"><select class="inp" id="plC"><option value="">Todos los clientes</option>'+Object.keys(clis).map(function(k){return'<option value="'+k+'"'+(PF.cli===k?' selected':'')+'>'+esc(k==='0'?'Sin cliente':cliN(+k))+'</option>'}).join('')+'</select>'+
   '<select class="inp" id="plM"><option value="">Todas las máquinas</option>'+Object.keys(mqs).map(function(k){return'<option value="'+k+'"'+(PF.maq===k?' selected':'')+'>'+esc(maqN(k))+'</option>'}).join('')+'</select>'+
   '<label class="dim" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="plV"'+(PF.todas?' checked':'')+'> Ver versiones anteriores</label><span style="flex:1"></span>'+(A.esDir()||A.me().departamento==='ingenieria'?'<button class="btn" id="plN">+ Subir planos</button>':'')+'</div>'+
-  '<p class="dim" style="margin:-4px 0 8px">Planos de todas las OT, por cliente. Cada número de plano guarda sus versiones; toque uno para ver el historial o subir una nueva versión.</p><div id="plL"></div>';
- function pinta(){var T=normTxt(PF.q).split(' ').filter(Boolean);var L=ALL.filter(function(p){if(!PF.todas&&!p.vigente)return false;if(PF.cli&&String(p.cliente_id||0)!==PF.cli)return false;if(PF.maq&&p.maquina!==PF.maq)return false;
+  '<p class="dim" style="margin:-4px 0 8px">Carpetas por '+(A.esDir()?'ingeniero, ':'')+'empresa y OT. Cada plano guarda sus versiones; toque uno para ver el historial o subir una nueva. Al buscar o filtrar se ven todos juntos.</p><div id="plL"></div>';
+ // Carpetas: (Dirección) Ingeniero › Empresa › OT/equipo › planos. Al buscar o filtrar se ve la lista directa.
+ var TO={};var rt=await todo(function(){return sb.from('intra_trabajos').select('id,owner,ot,descripcion')});(rt.data||[]).forEach(function(t){TO[t.id]=t});
+ function due(p){return(p.trabajo_id&&TO[p.trabajo_id]&&TO[p.trabajo_id].owner)||p.subido_por}
+ if(!A.esDir())ALL=ALL.filter(function(p){return due(p)===A.me().user_id});
+ function empN(id){var c=CLIS.filter(function(x){return x.id===id})[0];return c?c.empresa:'Sin cliente'}
+ function otN(p){var t=p.trabajo_id&&TO[p.trabajo_id];return p.ot?'OT '+p.ot+(t&&t.descripcion?' · '+t.descripcion:''):'Sin OT'}
+ function carpetas(){var dir=A.esDir(),nv=PNAV.length+(dir?0:1);var L=ALL.filter(function(p){return PF.todas||p.vigente});var j=0;
+  if(dir&&PNAV[0]!=null)L=L.filter(function(p){return due(p)===PNAV[0]});if(PNAV[dir?1:0]!=null)L=L.filter(function(p){return empN(p.cliente_id)===PNAV[dir?1:0]});if(PNAV[dir?2:1]!=null)L=L.filter(function(p){return otN(p)===PNAV[dir?2:1]});
+  var cr='<div class="crumbs" style="margin:0 0 12px;font-size:.95rem"><a data-pn="-1" style="cursor:pointer;color:var(--or)">📁 '+(dir?'Ingenieros':'Mis planos')+'</a>'+PNAV.map(function(v,i){return' › <a data-pn="'+i+'" style="cursor:pointer">'+esc(dir&&i===0?quien(v):v)+'</a>'}).join('')+'</div>';
+  function grid(fk,lb){var g={};L.forEach(function(p){var k=fk(p);(g[k]=g[k]||[]).push(p)});return'<div class="grid">'+Object.keys(g).sort(function(a,b){return a.localeCompare(b,'es')}).map(function(k){return'<div class="card ck" data-pv="'+esc(k)+'" style="cursor:pointer"><div style="font-size:1.6rem">📁</div><h3 style="margin:6px 0 2px">'+esc(lb?lb(k):k)+'</h3><p>'+g[k].length+' plano'+(g[k].length===1?'':'s')+'</p></div>'}).join('')+'</div>'}
+  var h;if(!L.length)h='<div class="empty">'+(ALL.length?'Esta carpeta está vacía.':'Aún no hay planos. Súbalos aquí o desde cada OT.')+'</div>';
+  else if(nv===0)h=grid(due,quien);else if(nv===1)h=grid(function(p){return empN(p.cliente_id)});else if(nv===2)h=grid(otN);
+  else h=L.sort(function(a,b){return a.numero<b.numero?-1:a.numero>b.numero?1:b.version-a.version}).map(function(p){return filaPlano(p,true)}).join('');
+  $('plL').innerHTML=cr+h;
+  $('plL').querySelector('.crumbs').onclick=function(e){var a=e.target.closest('[data-pn]');if(!a)return;var n=+a.dataset.pn;PNAV=n<0?[]:PNAV.slice(0,n+1);carpetas()}}
+ function pinta(){if(!PF.q&&!PF.cli&&!PF.maq)return carpetas();
+  var T=normTxt(PF.q).split(' ').filter(Boolean);var L=ALL.filter(function(p){if(!PF.todas&&!p.vigente)return false;if(PF.cli&&String(p.cliente_id||0)!==PF.cli)return false;if(PF.maq&&p.maquina!==PF.maq)return false;
    var s=normTxt([p.numero,p.titulo,p.ot,p.nombre,p.revision,cliN(p.cliente_id),p.maquina?maqN(p.maquina):''].join(' '));return T.every(function(w){return s.indexOf(w)>=0})});
   if(!L.length){$('plL').innerHTML='<div class="empty">'+(ALL.length?'No hay planos con ese filtro.':'Aún no hay planos. Súbalos aquí o desde cada OT.')+'</div>';return}
   var g={};L.forEach(function(p){(g[p.cliente_id||0]=g[p.cliente_id||0]||[]).push(p)});
@@ -879,7 +896,7 @@ async function planos(){pcss();await cargaClientes();var b=$('ibody');b.innerHTM
    return'<div class="pl-g">'+esc(k==='0'?'Sin cliente':cliN(+k))+'<span>'+G.length+' plano'+(G.length===1?'':'s')+'</span></div>'+G.map(function(p){return filaPlano(p,true)}).join('')}).join('')}
  pinta();var tm;$('plQ').oninput=function(){PF.q=this.value;clearTimeout(tm);tm=setTimeout(pinta,150)};$('plC').onchange=function(){PF.cli=this.value;pinta()};$('plM').onchange=function(){PF.maq=this.value;pinta()};$('plV').onchange=function(){PF.todas=this.checked;pinta()};
  if($('plN'))$('plN').onclick=function(){subirPlanos({},function(){planos()})};
- $('plL').onclick=function(e){var v=e.target.closest('[data-ver]'),row=e.target.closest('[data-p]');if(v){var p=ALL.filter(function(x){return x.id==v.dataset.ver})[0];abrirArchivo(p.archivo);return}
+ $('plL').onclick=function(e){var pv=e.target.closest('[data-pv]');if(pv){PNAV.push(pv.dataset.pv);return pinta()}var v=e.target.closest('[data-ver]'),row=e.target.closest('[data-p]');if(v){var p=ALL.filter(function(x){return x.id==v.dataset.ver})[0];abrirArchivo(p.archivo);return}
   if(row)versionesPlano(ALL.filter(function(x){return x.id==row.dataset.p})[0],function(){planos()})};
 }
 
