@@ -87,12 +87,12 @@ async function leePdf(file){if(!window.pdfjsLib)throw new Error('Falta el lector
  var rfcs=t.match(/R\.?F\.?C\.?:?\s*([A-Z&Ñ]{3,4}\d{6}[A-Z0-9]{3})/g)||[];
  var tot=(t.match(/Total\s+([\d,]+\.\d\d)/g)||[]).pop();
  var desc=g(/Importe\s+(?:[\d.,]+\s+)?(?:\d+\s+[A-Z0-9]{2,3}\s+\d{8}\s+)?(.+?)\s+Importe con letra/i)||'';desc=desc.replace(/[\d,]+\.\d\d/g,'').replace(/\s+/g,' ').trim().slice(0,300);
- return{folio:g(/Folio\s+(\d+)/),uuid:(g(/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/)||'').toLowerCase()||null,fecha:g(/Fecha\s+(\d{4}-\d\d-\d\d)/),
+ return{folio:g(/Folio\s+(\d+)/),uuid:(g(/([0-9a-fA-F]{8}\s*-\s*[0-9a-fA-F]{4}\s*-\s*[0-9a-fA-F]{4}\s*-\s*[0-9a-fA-F]{4}\s*-\s*[0-9a-fA-F]{12})/)||'').replace(/\s+/g,'').toLowerCase()||null,fecha:(g(/Fecha\s+(\d{4}\s*-\s*\d\d\s*-\s*\d\d)/)||'').replace(/\s+/g,'')||null,
   cliente:g(/Cliente:\s+(.+?)\s+R\.F\.C/),rfc:rfcs.length>1?rfcs[1].replace(/.*:\s*/,''):null,metodo:g(/(PPD|PUE)\s*-/),
   subtotal:num(g(/Subtotal\s+([\d,]+\.\d\d)/)),iva:num(g(/Impuestos Trasladados\s+([\d,]+\.\d\d)/)),total:tot?num(tot.replace('Total','')):null,
   oc:g(/Orden de Compra:?\s*(\d{6,13})/i),descripcion:desc}}
-function subir(){var o=modal('<div class="mono">Administración</div><h3>Subir facturas</h3><p class="dim">Elija o arrastre los PDF de las facturas (pueden ser varios). El sistema lee folio, cliente, montos y OC; si la factura ya está cargada solo le pone el PDF. Si la OC coincide con un trabajo, la liga al ingeniero.</p><input type="file" id="suF" multiple accept=".pdf"><div id="suM" class="dim" style="margin-top:10px"></div><div class="acts"><button class="btn ghost" data-x>Cerrar</button></div>');
- o.querySelector('#suF').onchange=async function(){var fs=[].slice.call(this.files),m=o.querySelector('#suM'),ok=0,nu=0,mal=[];
+function subir(){var o=modal('<div class="mono">Administración</div><h3>Subir facturas</h3><p class="dim">Elija o arrastre los PDF de las facturas (pueden ser varios). El sistema lee folio, cliente, montos y OC; si la factura ya está cargada solo le pone el PDF. Si la OC coincide con un trabajo, la liga al ingeniero.</p><div class="tool"><label class="btn" style="cursor:pointer">📁 Elegir la carpeta completa<input type="file" id="suD" webkitdirectory multiple hidden></label><label class="btn ghost" style="cursor:pointer">Elegir archivos PDF<input type="file" id="suF" multiple accept=".pdf" hidden></label></div><div id="suM" class="dim" style="margin-top:10px"></div><div class="acts"><button class="btn ghost" data-x>Cerrar</button></div>');
+ o.querySelector('#suD').onchange=o.querySelector('#suF').onchange=async function(){var fs=[].slice.call(this.files).filter(function(f){return/\.pdf$/i.test(f.name)}),m=o.querySelector('#suM'),ok=0,nu=0,mal=[];
   for(var i=0;i<fs.length;i++){var f=fs[i];m.textContent='Leyendo '+(i+1)+' de '+fs.length+'…';
    try{var d=await leePdf(f);if(!d.uuid||!d.folio)throw new Error('no parece factura');
     var ruta='adm/facturas/'+d.fecha.slice(0,4)+'/'+d.folio+'_'+d.uuid+'.pdf';
