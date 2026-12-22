@@ -64,7 +64,7 @@ async function buscaMat(texto,max){var ws=norm(texto).replace(/\(?EJEMPLO\)?/g,'
  async function q(t){var r=await sb.rpc('cmp_buscar',{q:t,lim:max||3});addRows(r.data||[]);var ids=[];(r.data||[]).forEach(function(x){if(ids.indexOf(x.material_id)<0)ids.push(x.material_id)});return ids.map(function(i){return D.M[i]}).sort(function(a,b){return b.R.length-a.R.length})}
  var L=await q(ws.join(' '));if(!L.length&&ws.length>2)L=await q(ws.slice(0,2).join(' '));if(!L.length&&ws.length>1)L=await q(ws[0]);return L.slice(0,max||3)}
 async function render(api){A=api;sb=api.sb;esc=api.esc;$=api.$;
- var tabs=[['req','Requisiciones'],['buscar','Dónde comprar'],['cmp','Comparar precios'],['prov','Proveedores'],['oc','Órdenes de compra'],['mat','Materiales'],['gas','Gastos'],['doc','Archivo (OC, facturas)']];
+ var tabs=[['req','Requisiciones'],['buscar','Dónde comprar'],['cmp','Comparar precios'],['prov','Proveedores'],['oc','Órdenes de compra'],['mat','Materiales'],['doc','Archivo (OC, facturas)']];
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Compras</h2></div></div><div class="tabs" id="cmT">'+tabs.map(function(t){return'<div class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="cmB"><div class="empty">Cargando…</div></div>';
  $('cmT').onclick=function(e){var t=e.target.closest('[data-t]');if(t){TAB=t.dataset.t;render(api)}};
  try{await carga()}catch(e){$('cmB').innerHTML='<div class="empty">No se pudo cargar: '+esc(e.message||e)+'</div>';return}
