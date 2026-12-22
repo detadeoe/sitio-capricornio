@@ -757,7 +757,7 @@ function verTrab(id,byId){
   '<div id="wAsg"></div><div id="wPla"></div><div id="wRef"></div><div id="wCos"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
  o.querySelector('.mdl').style.maxWidth='1000px';
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
- if(window.REQ){REQ.ini(A,hreq());q('wReq').onclick=function(){REQ.nueva(null,function(){alert('Requisición enviada a Refacciones. Véala en Ingeniería › Refacciones.')},{trabajo_id:t.id})};
+ if(window.REQ){REQ.ini(A,hreq());q('wReq').onclick=function(){REQ.nueva(null,function(){alert('Requisición enviada. Véala en Ingeniería › Refacciones › Requisiciones.')},{trabajo_id:t.id})};
   (async function(){var c=null;if(t.cotizacion_id){var rc=await sb.from('intra_cotizaciones').select('*').eq('id',t.cotizacion_id);c=rc.data&&rc.data[0]}REQ.costeo(q('wCos'),c?{cot:c,trab:t,puedeVerMontos:mio(c)}:{trab:t})})()}else q('wReq').style.display='none';
  var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);refaDeOT(t,q('wRef'));planosDeOT(t,q('wPla'),own);
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
