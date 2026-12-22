@@ -19,7 +19,26 @@ function css(){if(document.getElementById('avCss'))return;var st=document.create
  '.avD{margin:10px 2px 2px;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);font-size:.82rem;line-height:1.45}.avD .btn{margin-top:8px;width:100%}'+
  '@media (max-width:860px){.avB{top:12px;right:12px}.avP{top:62px;right:12px}}';document.head.appendChild(st)}
 
-async function cargar(){try{var r=await A.sb.from('intra_notifs').select('*').order('creado',{ascending:false}).limit(30);if(!r.error){L=r.data||[];pinta()}}catch(e){}}
+var VISTOS=null,AC=null;
+function sonar(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime;[[880,0],[1175,.18],[880,.42],[1175,.6]].forEach(function(x){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=x[0];g.gain.setValueAtTime(0.0001,t+x[1]);g.gain.exponentialRampToValueAtTime(0.35,t+x[1]+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+x[1]+0.16);o.connect(g);g.connect(AC.destination);o.start(t+x[1]);o.stop(t+x[1]+0.18)})}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+var TIT=null,TT=null;function parpadea(n){if(!TIT)TIT=document.title;clearInterval(TT);var k=0;TT=setInterval(function(){document.title=(k++%2)?TIT:'🔔 ('+n+') Aviso nuevo';if(!document.hidden&&k>6){clearInterval(TT);document.title=TIT}},1000)}
+async function cargar(){try{var r=await A.sb.from('intra_notifs').select('*').order('creado',{ascending:false}).limit(30);if(!r.error){L=r.data||[];
+ var nuevos=L.filter(function(x){return!x.leida&&VISTOS&&!VISTOS[x.id]});if(VISTOS===null)VISTOS={};L.forEach(function(x){VISTOS[x.id]=1});
+ if(nuevos.length){sonar();parpadea(noLeidas());if(window.OFF&&OFF.aviso)OFF.aviso('🔔 '+nuevos[0].titulo,'ok')}
+ pinta()}}catch(e){}}
+// Aviso grande para activar notificaciones en cada dispositivo
+async function invitar(){var e=await estadoPush();var b=document.getElementById('avInv');
+ if(e.k==='on'||e.k==='no'){if(b)b.remove();return}
+ try{if(sessionStorage.getItem('avInvNo'))return}catch(x){}
+ if(!b){b=document.createElement('div');b.id='avInv';document.body.appendChild(b)}
+ b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;width:min(560px,calc(100vw - 24px));background:#1f2430;border:2px solid #FF7900;border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);color:#fff;font-size:.9rem;line-height:1.45';
+ b.innerHTML='<b style="font-size:1rem">🔔 Active las notificaciones en este '+(esIOS()||/android/i.test(navigator.userAgent)?'teléfono':'equipo')+'</b><br>Así le suena cada requisición, cotización o factura aunque tenga el portal cerrado, para que no se le pase nada.'+
+  (e.k==='ios'?'<div style="margin-top:8px">En iPhone: abra el portal en <b>Safari</b> → <b>Compartir</b> → <b>Agregar a pantalla de inicio</b>. Luego ábralo desde ese ícono y toque <b>Activar</b>.</div>':
+   e.k==='bloq'?'<div style="margin-top:8px">Están <b>bloqueadas</b> en este navegador: toque el candado junto a la dirección → Notificaciones → <b>Permitir</b> y recargue.</div>':'')+
+  '<div style="display:flex;gap:8px;margin-top:10px">'+(e.k==='off'?'<button class="btn" id="avInvA" style="flex:1">Activar notificaciones</button>':'')+'<button class="btn ghost" id="avInvN">Ahora no</button></div>';
+ var a=b.querySelector('#avInvA');if(a)a.onclick=async function(){await activar();invitar()};
+ b.querySelector('#avInvN').onclick=function(){try{sessionStorage.setItem('avInvNo','1')}catch(x){}b.remove()}}
 function noLeidas(){return L.filter(function(x){return!x.leida}).length}
 function pinta(){if(!btn)return;var n=noLeidas();btn.innerHTML='🔔'+(n?'<b>'+(n>99?'99+':n)+'</b>':'');
  try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
@@ -39,7 +58,7 @@ async function activar(){
   var j=s.toJSON();var u=A.me();
   var r=await A.sb.from('intra_push').upsert({endpoint:j.endpoint,user_id:u.user_id,p256dh:j.keys.p256dh,auth:j.keys.auth,dispositivo:(esIOS()?'iPhone/iPad':/android/i.test(navigator.userAgent)?'Android':'Computadora')+' · '+new Date().toLocaleDateString('es-MX')});
   if(r.error)throw r.error;
-  aviso('Listo: este dispositivo ya recibe avisos.','ok');
+  aviso('Listo: este dispositivo ya recibe avisos.','ok');try{await A.sb.rpc('intra_push_prueba')}catch(x){}
  }catch(e){aviso('No se pudieron activar los avisos: '+(e.message||e))}
  panel();
 }
@@ -74,10 +93,11 @@ window.AVISOS={init:function(api,irA){
  A=api;IR=irA;css();
  if(!btn){btn=document.createElement('button');btn.className='avB';btn.title='Avisos';btn.onclick=function(){pan?cerrar():panel()};document.body.appendChild(btn)}
  btn.style.display='';
- cargar();clearInterval(T);T=setInterval(cargar,60000);
+ cargar();clearInterval(T);T=setInterval(cargar,30000);setTimeout(invitar,1500);
+ if(!window.__avU){window.__avU=1;var un=function(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}document.removeEventListener('click',un,true)};document.addEventListener('click',un,true)}
  if(!window.__avF){window.__avF=1;document.addEventListener('visibilitychange',function(){if(!document.hidden&&A)cargar()});
   if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.tipo==='aviso'){cargar();if(ev.data.url)ir(ev.data.url)}})}
  // Si ya tenía avisos activados, renovar el registro por si cambió
  estadoPush().then(function(e){if(e.k==='on')navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(!s)return;var j=s.toJSON();A.sb.from('intra_push').upsert({endpoint:j.endpoint,user_id:A.me().user_id,p256dh:j.keys.p256dh,auth:j.keys.auth})}).catch(function(){})});
-},ocultar:function(){if(btn)btn.style.display='none';cerrar();clearInterval(T)}};
+},ocultar:function(){if(btn)btn.style.display='none';cerrar();clearInterval(T);var b=document.getElementById('avInv');if(b)b.remove()}};
 })();
