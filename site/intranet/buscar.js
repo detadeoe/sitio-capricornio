@@ -22,6 +22,7 @@ function mejora(sel){
  var box=document.createElement('span');box.className='bsc';
  var inp=document.createElement('input');inp.className='bsc-i';inp.type='text';inp.autocomplete='off';inp.spellcheck=false;
  var lst=document.createElement('div');lst.className='bsc-l';
+ var w0=sel.offsetWidth,pw=sel.parentNode&&sel.parentNode.clientWidth||0;if(w0>0&&pw&&w0<pw-24){box.style.display='inline-block';box.style.width=Math.max(150,w0+24)+'px';box.style.verticalAlign='middle'}
  if(sel.style.width)box.style.width=sel.style.width;if(sel.style.maxWidth)box.style.maxWidth=sel.style.maxWidth;if(sel.style.flex)box.style.flex=sel.style.flex;if(sel.style.minWidth)box.style.minWidth=sel.style.minWidth;
  box.appendChild(inp);box.appendChild(lst);sel.parentNode.insertBefore(box,sel);sel.style.display='none';
  var R=[],k=-1,abierto=false;

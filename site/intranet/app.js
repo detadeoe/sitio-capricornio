@@ -40,7 +40,8 @@ async function route(){
  if(!s){show('vLogin');return}
  if(location.hash.indexOf('type=recovery')>=0||sessionStorage.getItem('cap-recovery')){show('vReset');return}
  var aal=(await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data;
- if(aal.currentLevel!=='aal2'){
+ var sinMfa=false;if(aal.currentLevel!=='aal2'){var rm=await sb.rpc('intra_miembro');sinMfa=!!(rm.data&&rm.data.sin_mfa)}
+ if(aal.currentLevel!=='aal2'&&!sinMfa){
    var f=(await sb.auth.mfa.listFactors()).data;
    var totp=(f&&f.totp||[]).filter(function(x){return x.status==='verified'});
    if(totp.length){show('vMfa');$('cMfa').value='';$('cMfa').focus();return}
