@@ -175,6 +175,47 @@ async function analisis(){
 }
 
 // ================= Cotizaciones a Oleohidráulica =================
+// Lee un PDF o Excel de cotización y encuentra su número (del nombre o del contenido) y la OT
+async function detectaCot(f){var txt='';
+ try{var ext=(f.name.split('.').pop()||'').toLowerCase();
+  if(ext==='pdf'&&window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='/pdfjs/pdf.worker.min.js';var doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(var pg=1;pg<=Math.min(doc.numPages,4);pg++){var tc=await(await doc.getPage(pg)).getTextContent();txt+=tc.items.map(function(i){return i.str}).join(' ')+' '}}
+  else if((ext==='xlsx'||ext==='xls'||ext==='csv')&&window.XLSX){var wb=XLSX.read(await f.arrayBuffer(),{type:'array'});wb.SheetNames.forEach(function(n){txt+=XLSX.utils.sheet_to_csv(wb.Sheets[n])+' '})}
+ }catch(e){}
+ txt=txt.replace(/\s+/g,' ');var nom=f.name.replace(/\.[^.]+$/,'');
+ if(!detectaCot.C){var rc=await sb.rpc('ref_cots_recientes');detectaCot.C=rc.data||[]}var C=detectaCot.C;
+ var existe=function(n){return C.filter(function(c){return String(c.folio)===String(n)})[0]};
+ var cand=[],add=function(n){n=String(+n);if(n!=='NaN'&&cand.indexOf(n)<0)cand.push(n)},mm,re;
+ re=/(\d{3,6})/g;while((mm=re.exec(nom)))add(mm[1]);
+ re=/(?:cotizaci[oó]n|folio|cot)[^0-9]{0,20}(\d{3,6})/ig;while((mm=re.exec(txt)))add(mm[1]);
+ var num=cand.filter(existe)[0];
+ if(!num&&txt){var dinero=function(v){var a=Number(v).toFixed(2);return[a,Number(a).toLocaleString('en-US',{minimumFractionDigits:2})]};
+  num=(C.filter(function(c){return new RegExp('\\b'+c.folio+'\\b').test(txt)&&dinero(c.total).concat(dinero(c.neto)).some(function(x){return txt.indexOf(x)>=0})})[0]||{}).folio}
+ if(!num&&cand.length)num=cand[0];
+ var otm=(nom+' '+txt).match(/\bO\.?\s?T\.?[\s\/\-_#:.]*(\d{3,5})\b/i),ot=null;
+ if(otm){var ox=OTS.filter(function(x){return String(x.ot).replace(/\D/g,'')===otm[1]})[0];if(ox)ot=ox.ot}
+ return{num:num||null,ot:ot,otNum:otm?otm[1]:null}}
+// Subir una o muchas cotizaciones: se leen solas y se llenan con CONTPAQi
+async function subirVarias(){await ots();detectaCot.C=null;
+ var o=modal('<span class="tag">Refacciones</span><h3>Subir cotizaciones</h3><p class="dim">Escoja una o varias cotizaciones (PDF o Excel). El sistema lee el número de cada una y la llena sola con CONTPAQi: partidas, cantidades y precios. Si ya se había subido ese número, se guarda como <b>versión nueva</b> y la anterior queda guardada.</p>'+
+  '<label>Comentarios para Paulin (opcional: si falta alguna pieza o hay otra opción que les pueda servir)</label><textarea class="inp" id="svC" placeholder="Ej. La pieza 3 no la tenemos; podemos ofrecer la misma en Viton"></textarea>'+
+  '<div class="two"><div><label>¿Quién atiende? (opcional)</label><select class="inp" id="svA"><option value="">—</option>'+ATIENDE.map(function(n){return'<option>'+n+'</option>'}).join('')+'</select></div><div><label>Archivos</label><input class="inp" type="file" id="svF" multiple accept=".pdf,.xlsx,.xls,.csv"></div></div>'+
+  '<div id="svR" style="margin-top:10px"></div><div class="acts"><button class="btn" id="svX">Cerrar</button></div>',true);
+ o.querySelector('#svX').onclick=function(){o.remove();if(TAB==='cot')cotizaciones()};
+ o.querySelector('#svF').onchange=async function(){var fs=[].slice.call(this.files),box=o.querySelector('#svR'),out=[];this.disabled=true;
+  for(var i=0;i<fs.length;i++){var f=fs[i],res={archivo:f.name};box.innerHTML='<div class="dim">Leyendo '+(i+1)+' de '+fs.length+'…</div>'+tabla(out);
+   try{var x=await detectaCot(f);if(!x.num)throw new Error('No encontré el número de cotización en el archivo ni en su nombre');res.num=x.num;
+    var r=await sb.rpc('ref_cot_desde_cq',{num:x.num});var c=r.data;if(r.error)throw r.error;
+    if(!c||c.no_encontrada)throw new Error('La cotización '+x.num+' todavía no llega de CONTPAQi'+(c&&c.ultima?' (la última es la '+c.ultima.folio+')':''));
+    var d=new Date(),ruta='ref/cotizaciones/'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'/'+Date.now()+'_'+f.name.replace(/[^\w.\-]+/g,'_');
+    var up=await sb.storage.from('intranet').upload(ruta,f);if(up.error)throw up.error;
+    var s2=await sb.rpc('ref_cot_subir',{d:{numero:x.num,ot:x.ot||'',fecha:c.fecha?String(c.fecha).slice(0,10):null,cq_doc:c.id_doc,archivo:ruta,notas:o.querySelector('#svC').value.trim(),atiende:o.querySelector('#svA').value,
+     partidas:(c.partidas||[]).map(function(p){return{producto_id:p.producto_id,codigo:p.codigo||'',descripcion:p.descripcion||'',cantidad:Number(p.cantidad)||1,precio:Math.round(Number(p.precio)*100)/100}})}});
+    if(s2.error)throw s2.error;res.ok=s2.data;res.partidas=(c.partidas||[]).length;res.cancelada=c.cancelado}
+   catch(e){res.error=e.message||String(e)}out.push(res)}
+  box.innerHTML=tabla(out);this.disabled=false;this.value=''};
+ function tabla(L){if(!L.length)return'';return'<div class="tbl"><table><thead><tr><th>Archivo</th><th>Cotización</th><th>OT</th><th class="num">Partidas</th><th class="num">Total sin IVA</th><th>Resultado</th></tr></thead><tbody>'+L.map(function(r){
+  return'<tr><td>'+esc(r.archivo)+'</td><td>'+esc(r.num||'—')+'</td><td>'+(r.ok?(r.ok.ot?esc(r.ok.ot):'<span class="rf-neg">falta OT</span>'):'')+'</td><td class="num">'+(r.partidas!=null?r.partidas:'')+'</td><td class="num">'+(r.ok?money(r.ok.total):'')+'</td><td>'+(r.error?'<span class="rf-neg">'+esc(r.error)+'</span>':(r.ok.nueva?'✓ Nueva · enviada a Paulin':'✓ Versión '+r.ok.version+' · enviada a Paulin')+(r.cancelada?' · <b class="rf-neg">cancelada en CONTPAQi</b>':''))+'</td></tr>'}).join('')+'</tbody></table></div>'+
+  (L.some(function(r){return r.ok&&!r.ok.ot})?'<p class="dim">Las que dicen "falta OT": ábralas en la lista y toque Editar para escribir la OT.</p>':'')}}
 async function cotizaciones(){
  var r=await todo(function(a,b){return sb.from('ref_cotizaciones').select('*').order('fecha',{ascending:false}).order('id',{ascending:false}).range(a,b)});
  var D={};if(esDirR()){var x=await sb.rpc('ref_cots_dir');(x.data||[]).forEach(function(k){D[k.id]=k})}
@@ -182,7 +223,7 @@ async function cotizaciones(){
  var L=r.filter(function(q){return CF==='todas'||(CF==='pendiente'?q.revision==='pendiente':q.estatus===CF)});
  var dir=esDirR();
  $('rbody').innerHTML='<div class="tool">'+[['todas','Todas'],dir?['pendiente','Precios por revisar']:null,['enviada','Enviadas'],['autorizada','Autorizadas por Oleo'],['rechazada','No autorizadas'],['surtida','Surtidas']].filter(Boolean).map(function(f){
-   return'<button class="chip'+(CF===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<b>'+c[f[0]]+'</b></button>'}).join('')+'<span style="flex:1"></span><button class="btn" id="cN">Subir cotización</button></div>'+
+   return'<button class="chip'+(CF===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'<b>'+c[f[0]]+'</b></button>'}).join('')+'<span style="flex:1"></span><button class="btn ghost" id="cN">Capturar a mano</button><button class="btn" id="cV">Subir cotizaciones</button></div>'+
   '<p class="dim" style="margin:-4px 0 12px">Al guardarla le llega a Paulin en Ingeniería → Refacciones'+(dir?'. Dirección ve el costo de cada pieza y cuánto se le está cobrando de más a Oleo.':'.')+'</p>'+
   '<div class="tbl"><table><thead><tr><th>Fecha</th><th>Cotización</th><th>OT</th><th>Pidió</th><th class="num">Total</th>'+(dir?'<th class="num">Costo</th><th class="num">Diferencia</th><th>Precios</th>':'<th>Ingeniería</th>')+'<th>Estatus</th></tr></thead><tbody>'+
   (L.map(function(q){var d=D[q.id]||{},dif=Number(q.total)-Number(d.costo_total||0);
@@ -192,7 +233,7 @@ async function cotizaciones(){
     '<td>'+estCot(q.estatus)+'</td></tr>'}).join('')||'<tr><td colspan="9" class="dim">No hay cotizaciones.</td></tr>')+
   '</tbody></table></div>';
  $('rbody').querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){CF=b.dataset.f;cotizaciones()}});
- $('cN').onclick=function(){editarCot(null)};
+ $('cN').onclick=function(){editarCot(null)};$('cV').onclick=subirVarias;
  $('rbody').querySelectorAll('[data-c]').forEach(function(tr){tr.onclick=function(){verCot(+tr.dataset.c)}});
 }
 function estCot(s){return{enviada:'<span class="st ab">Enviada</span>',autorizada:'<span class="st ac">Autorizada</span>',rechazada:'<span class="st re">No autorizada</span>',surtida:'<span class="st te">Surtida</span>'}[s]||s}
@@ -211,12 +252,15 @@ async function verCot(id){
   (dir&&cst>0?'<div class="rf-tot" style="font-size:.95rem"><span>Costo '+money(cst)+' · diferencia</span><b style="font-size:1.2rem">'+money(q.total-cst)+' ('+pct((q.total-cst)/cst*100)+')</b></div>':'')+
   (dir&&exc>0?'<div class="reco">Esta cotización trae <b>'+money(exc)+'</b> por arriba del margen permitido.</div>':'')+
   (dir?'<label class="dim" style="display:block;margin-top:12px">Nota para Refacciones (la ven al abrir la cotización)</label><textarea class="inp" id="qND" style="width:100%">'+esc(q.nota_dir||'')+'</textarea>':'')+
-  (q.notas?'<p class="dim">'+esc(q.notas)+'</p>':'')+
+  (q.notas?'<div class="reco"><b>Comentarios de Refacciones:</b> '+esc(q.notas)+'</div>':'')+(q.version>1?'<div class="dim" style="margin-top:8px">Versión '+q.version+' · <a href="#" id="qVer">ver versiones anteriores</a></div><div id="qVL"></div>':'')+
   '<div class="acts">'+(q.archivo?'<button class="btn ghost" id="qA">Ver archivo</button>':'')+(dir?'<button class="btn ghost" id="qNG">Guardar nota</button>':'')+
    (q.estatus!=='surtida'?'<button class="btn ghost" id="qE">Editar</button><button class="btn ghost" id="qS">Marcar surtida</button>':'')+'<button class="btn" id="qX">Cerrar</button></div>',true);
  o.querySelector('#qX').onclick=function(){o.remove()};
  if(o.querySelector('#qA'))o.querySelector('#qA').onclick=async function(){var s2=await sb.storage.from('intranet').createSignedUrl(q.archivo,600);if(s2.data)window.open(s2.data.signedUrl,'_blank');else aviso('No se pudo abrir el archivo','err')};
  if(o.querySelector('#qE'))o.querySelector('#qE').onclick=function(){o.remove();editarCot(q,pp)};
+ if(o.querySelector('#qVer'))o.querySelector('#qVer').onclick=async function(e){e.preventDefault();var v=await sb.from('ref_cot_versiones').select('*').eq('cot_id',id).order('version',{ascending:false});var L=v.data||[];
+  o.querySelector('#qVL').innerHTML='<div class="tbl"><table><thead><tr><th>Versión</th><th>Subida</th><th class="num">Total sin IVA</th><th class="num">Partidas</th><th>Comentarios</th><th></th></tr></thead><tbody>'+L.map(function(x){return'<tr><td>'+x.version+'</td><td>'+fh(x.creado)+'</td><td class="num">'+money(x.total)+'</td><td class="num">'+((x.partidas||[]).length)+'</td><td>'+esc(x.notas||'')+'</td><td>'+(x.archivo?'<button class="btn ghost" data-va="'+esc(x.archivo)+'" style="padding:3px 9px">Archivo</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  o.querySelectorAll('[data-va]').forEach(function(b){b.onclick=async function(){var s3=await sb.storage.from('intranet').createSignedUrl(b.dataset.va,600);if(s3.data)window.open(s3.data.signedUrl,'_blank')}})};
  if(o.querySelector('#qNG'))o.querySelector('#qNG').onclick=async function(){var r=await sb.rpc('ref_cot_nota',{cid:id,nota:o.querySelector('#qND').value});if(err(r))return;aviso('Nota guardada','ok');o.remove();cotizaciones()};
  if(o.querySelector('#qS'))o.querySelector('#qS').onclick=async function(){var f=prompt('Folio de la factura o remisión en CONTPAQi:');if(!f)return;
   var r=await sb.rpc('ref_surtir_cot',{cid:id,factura:f});if(err(r))return;aviso('Marcada como surtida','ok');o.remove();cotizaciones()};
@@ -255,17 +299,24 @@ async function editarCot(q,pp0){
  var CQ=q&&q.cq_doc||null;
  async function traer(auto){var nu=o.querySelector('#qN').value.trim(),m=o.querySelector('#qCQm');if(!nu){if(!auto)aviso('Escriba el número de cotización','err');return}
   m.textContent='Buscando en CONTPAQi…';var r=await sb.rpc('ref_cot_desde_cq',{num:nu});var c=r.data;
-  if(r.error||!c){m.textContent=auto?'':'No se encontró la cotización '+nu+' en CONTPAQi. Puede capturar las partidas a mano.';return}
+  if(r.error||!c||c.no_encontrada){m.textContent=auto?'':'La cotización '+nu+' todavía no aparece en CONTPAQi'+(c&&c.ultima?' (la última que llegó es la '+c.ultima.folio+' del '+ff(c.ultima.fecha)+'; se copian cada minuto)':'')+'. Puede capturar las partidas a mano o intentar en un momento.';return}
   CQ=c.id_doc;rows=(c.partidas||[]).map(function(p){return{pid:p.producto_id,codigo:p.codigo||'',descripcion:p.descripcion||'',cantidad:Number(p.cantidad)||1,precio:Math.round(Number(p.precio)*100)/100}});
   if(!rows.length)rows.push({pid:null,codigo:'',descripcion:'',cantidad:1,precio:''});
   if(c.fecha)o.querySelector('#qF').value=String(c.fecha).slice(0,10);
   m.innerHTML='✓ Se llenó con la cotización de CONTPAQi: '+esc(c.cliente||'')+' · '+(c.partidas||[]).length+' partida(s) · '+money(c.neto)+' sin IVA'+(c.cancelado?' · <b class="rf-neg">cancelada en CONTPAQi</b>':'');pinta()}
  o.querySelector('#qCQ').onclick=function(){traer(false)};
+ // Al elegir el archivo: lee el PDF o Excel, encuentra el número de cotización y la OT, y llena todo desde CONTPAQi
+ async function leerArchivo(f){var m=o.querySelector('#qCQm');m.textContent='Leyendo el archivo…';var x=await detectaCot(f);
+  if(x.ot&&!o.querySelector('#qO').value)o.querySelector('#qO').value=x.ot;
+  if(!x.num){m.textContent='No encontré el número de cotización en el archivo. Escríbalo y toque "Traer de CONTPAQi".';return}
+  o.querySelector('#qN').value=x.num;await traer(false);
+  if(x.otNum&&!x.ot)m.innerHTML+=' · <span class="rf-neg">La OT '+esc(x.otNum)+' no está en el portal</span>';else if(!o.querySelector('#qO').value)m.innerHTML+=' · Falta escribir la OT.'}
+ o.querySelector('#qArc').addEventListener('change',function(){var f=this.files[0];if(f)leerArchivo(f)});
  o.querySelector('#qN').addEventListener('change',function(){if(!rows.some(function(r){return r.codigo||r.descripcion}))traer(true)});
  o.querySelector('#qAdd').onclick=function(){rows.push({pid:null,codigo:'',descripcion:'',cantidad:1,precio:''});pinta()};
  o.querySelector('#qG').onclick=async function(){
   var nu=o.querySelector('#qN').value.trim(),ot=o.querySelector('#qO').value.trim();
-  if(!nu)return aviso('Escriba el número de cotización','err');if(!ot)return aviso('Escriba la OT a la que pertenece','err');if(!o.querySelector('#qAt').value)return aviso('Elija quién atiende','err');
+  if(!nu)return aviso('Escriba el número de cotización','err');if(!ot)return aviso('Escriba la OT a la que pertenece','err');
   var R=rows.filter(function(r){return(r.descripcion||r.codigo)&&Number(r.precio)>0});if(!R.length)return aviso('Capture al menos una partida con precio','err');
   var otr=OTS.filter(function(x){return x.ot===ot})[0];
   var b=o.querySelector('#qG');b.disabled=true;
