@@ -140,7 +140,7 @@ async function verErrores(){if(!window.OFF)return;var L=(await OFF.errores()).fi
 window.addEventListener('unhandledrejection',function(e){var m=(e.reason&&e.reason.message)||String(e.reason||'');if(/fetch|network/i.test(m))return;if(window.OFF)OFF.aviso('Ocurrió un error: '+m.slice(0,120),'err');try{if(ME)log('error_js',m.slice(0,300))}catch(x){}});
 window.addEventListener('error',function(e){if(!e.message)return;if(window.OFF)OFF.aviso('Ocurrió un error: '+String(e.message).slice(0,120),'err');try{if(ME)log('error_js',String(e.message).slice(0,300)+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)}catch(x){}});
 // ---------- portal ----------
-function esDir(){return ME&&(ME.rol==='direccion'||ME.departamento==='direccion')}
+function esDir(){return ME&&(ME.rol==='direccion'||ME.rol==='ruedita'||ME.departamento==='direccion')}
 function areaN(id){var a=AREAS.filter(function(x){return x.id===id})[0];return a?a.n:id}
 function start(){
  show('vApp');tick();
@@ -151,7 +151,7 @@ function start(){
     ns.innerHTML='<i></i><span>'+(er.length?er.length+' cambio(s) no se pudieron guardar · ver':!e.online?'Sin internet · '+(e.pendientes?e.pendientes+' cambio(s) guardados en este equipo':'puede seguir trabajando'):e.enviando?'Enviando cambios…':e.pendientes?e.pendientes+' cambio(s) por enviar · ver':'En línea · todo guardado')+'</span>'})}}
  if(!sessionStorage.getItem('cap-logged')){log('ingreso');sessionStorage.setItem('cap-logged','1')}
  $('wNombre').textContent=ME.nombre;
- $('wDepto').textContent=areaN(ME.departamento)+(ME.rol==='jefe'?' · Jefe de área':ME.rol==='direccion'?' · Dirección':'');
+ $('wDepto').textContent=areaN(ME.departamento)+(ME.rol==='jefe'?' · Jefe de área':ME.rol==='direccion'?' · Dirección':ME.rol==='ruedita'?' · Ruedita de entrenamiento (ve todo; solo modifica Compras y Almacén)':'');
  var veMapa=esDir()||MAPA_DEPTOS.indexOf(ME.departamento)>=0;
  var items=(veMapa?[{id:'mapa',n:'Mapa de planta'}]:[]).concat(esDir()?[{id:'resumen',n:'Resumen general'}].concat(AREAS):AREAS.filter(function(a){return a.id===ME.departamento}));
  $('navs').innerHTML=items.map(function(a){return'<div class="nav" data-a="'+a.id+'"><i></i>'+esc(a.n)+'</div>'}).join('');
