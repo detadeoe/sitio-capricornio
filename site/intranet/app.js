@@ -11,6 +11,7 @@ var AREAS=[
  {id:'calidad',n:'Calidad',d:'Inspecciones, certificados, reportes dimensionales y no conformidades.'},
  {id:'administracion',n:'Administración',d:'Facturación, cobranza, contratos y documentos administrativos.'},
  {id:'compras',n:'Compras',d:'Órdenes de compra, proveedores y cotizaciones recibidas.'},
+ {id:'almacen',n:'Almacén',d:'Herramienta: catálogo, entregas a trabajadores y regresos.'},
  {id:'rh',n:'Recursos Humanos',d:'Expedientes, contratos, capacitación y vacantes.'},
  {id:'refacciones',n:'Refacciones',d:'Inventario, venta y control de refacciones.'},
  {id:'caseta',n:'Caseta',d:'Registro de todo lo que entra y sale de la planta.'}
@@ -21,6 +22,7 @@ var MODULOS={
  calidad:['Documentos','Inspecciones','Certificados'],
  administracion:['Documentos','Facturación','Cobranza'],
  compras:['Documentos','Órdenes de compra','Proveedores'],
+ almacen:['Herramienta','Entregas','Regresos'],
  rh:['Documentos','Expedientes','Capacitación'],
  refacciones:['Documentos','Inventario','Ventas y cotizaciones','Entradas y salidas'],
  caseta:['Entradas','Salidas']
@@ -199,6 +201,7 @@ function area(a){
  if(a==='caseta'&&window.CASETA){return CASETA.render(api())}
  if(a==='rh'&&window.RH){return RH.render(api())}
  if(a==='compras'&&window.COMPRAS){return COMPRAS.render(api())}
+ if(a==='almacen'&&window.ALMACEN){return ALMACEN.render(api())}
  if(a==='administracion'&&window.ADMIN){return ADMIN.render(api())}
  if(a==='calidad'&&window.ISO){var CT=window.__calT||(window.SGC?'sgc':'ot');$('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Calidad</h2></div></div><div class="tabs" id="calT">'+(window.SGC?'<div class="tab'+(CT==='sgc'?' on':'')+'" data-c="sgc">Cumplimiento ISO por área</div>':'')+'<div class="tab'+(CT==='ot'?' on':'')+'" data-c="ot">Expedientes ISO por OT</div>'+(window.CARPETAS?'<div class="tab'+(CT==='carp'?' on':'')+'" data-c="carp">Carpetas ISO</div>':'')+'</div><div id="isob"></div>';$('calT').onclick=function(e){var t=e.target.closest('[data-c]');if(t){window.__calT=t.dataset.c;area('calidad')}};if(CT==='sgc')return SGC.render(api(),$('isob'));if(CT==='carp')return CARPETAS.render(api(),$('isob'),window.__carA||'calidad',{areas:['calidad','rh','ingenieria','compras','administracion','refacciones']});return ISO.lista(api(),$('isob'),'Expediente ISO (F-PLA-007) de cada OT con los formatos de Calidad. Toque una OT para ver, subir o llenar sus documentos; marque varias para descargarlas juntas (una carpeta por OT).')}
  var A=AREAS.filter(function(x){return x.id===a})[0];
