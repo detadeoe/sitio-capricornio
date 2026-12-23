@@ -31,7 +31,7 @@ function masDias(n){var d=new Date(hoy()+'T12:00:00');d.setDate(d.getDate()+n);r
 function me(){return A.me().user_id}
 function esDir(){return A.esDir()}
 function nom(uid){var m=(MIEM||[]).filter(function(x){return x.user_id===uid})[0];return m?m.nombre:(A.nombres&&A.nombres[uid])||'—'}
-function esPaulin(){return /^paulin/i.test(A.me().nombre||'')}
+function esPaulin(){var m=A.me()||{};return /^paulin/i.test(m.nombre||'')||String(m.email||'').toLowerCase()==='pascualzamora@capricornioirapuato.com'}
 function err(e){alert((e&&e.message)||e)}
 function modal(html,ancho){var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="mdl">'+html+'</div>';if(ancho)o.querySelector('.mdl').style.maxWidth=ancho;document.body.appendChild(o);o.addEventListener('mousedown',function(e){if(e.target===o)o.remove()});return o}
 function cliN(id){return H.cliN?H.cliN(id):''}
