@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-23T05:57:33Z",
+"actualizado": "2026-12-23T13:44:20Z",
 "temas": [
 {
 "id": "minas",
@@ -37,7 +37,7 @@
 "t": "Concluye Kingsmen Resources estudios con drones en proyecto minero Las Coloradas a 30 km de Parral",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNHQ4Tjh3SzQxUEc3ZzJnMkFVcEwxclRDV0g2ZkltaHlKelhyV1ZRVzdTT1JwdGhzRjRaRkdNZldZVzQ4cVdCZ01kc2VteFhUWTRmcFdGUUtEVFFEN0pqZEJDbGYxSzNfMFBRUWZEQ2pIX2ZFUnVZajIzQzhjMEtIR0JuMGdZaWVJQUFnSV9xR3ZnN1A5Ykt4RVVMN0JPaUVMLUZtM0FhTVVyNmxBRllTZ2xsU081d294c2h5WjRGclRmVHg5dllUNC1IZ2duUzFXczIzV2pFb3RVMGFTOG1Z?oc=5",
-"d": "2026-12-19T04:29:09Z",
+"d": "2026-12-19T04:18:30Z",
 "o": 6
 },
 {
@@ -169,6 +169,13 @@
 "o": 7
 },
 {
+"t": "Industria del plástico en Nuevo León suma nueva planta: ¿de cuánto es la inversión?",
+"s": "Líder Empresarial",
+"u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcnN3OUhDcnBCNi1ITDhoaTlLZHV5aUI1MDNkbDVxN2FfN01YQ3hPZzYwdVgxMmxiRkZZYlRkM09PYllMTlBRNk9TZkRnSThtcDBScER6MlpJWThTMVQ3WlRmTlhxbHhsOUt0TFgtNmNDSDNfWW5Oa3dJdkFRREdVVjJ1em9zdmxtTE1VajFqWEhnbkNJaDdaMnEyUmlzcmtSaFdVTTBRMTJILVJsRDRnakVyYVo?oc=5",
+"d": "2026-12-18T00:09:46Z",
+"o": 7
+},
+{
 "t": "Motociclista sufre accidente cuando intentaba ingresar al Parque Industrial FINSA",
 "s": "RCG Media",
 "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjY4VnJaM2d4bDVSdXNreU13REtXRXl3NTFZcURsLUF0OVlTM0tFTnpuTWhPOGpwclk5QlhEQVpQdFBsczVFZkJBc1Zidlc0NFhVZ2ZmbENsdkZlclhtSUYwVDdSWkI2cExfTzVPRl9admRhOGs1anUtQUw1ajRtdHZkM04wZ3lNaURicldaRWV1VG9QcXBtd2Z3S251UE96ZVdXag?oc=5",
@@ -276,6 +283,13 @@
 "o": 4
 },
 {
+"t": "Seguridad Pública recupera unidades robadas en parque industrial de Hidalgo",
+"s": "Criterio Hidalgo",
+"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeVlvTDNLSkdUb3NaSkdTTGpBckt2TXJNTjJYY0FOME5PYXVRZWhucTFxc3B5T2wyNFRVaWt4MVdWbGVDTV9HckxXWEFnUWI0MWJOeXNyTEstQkl4eHlXRmVKUkNLNnkwRzlXQmZ4RVpxMGJoMUxjZl96R0t2bkpJUjhRRUNDYVY1TWpORDBLTkk5cU1GR3ZpSGxvcUFWSjVFYXdhVEU1X3B2bnlUZTB4bDViSFFiZnRXWVZQSQ?oc=5",
+"d": "2026-12-11T09:31:30Z",
+"o": 4
+},
+{
 "t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
 "s": "T21",
 "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
@@ -290,17 +304,10 @@
 "o": 4
 },
 {
-"t": "Seguridad Pública recupera unidades robadas en parque industrial de Hidalgo",
-"s": "Criterio Hidalgo",
-"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeVlvTDNLSkdUb3NaSkdTTGpBckt2TXJNTjJYY0FOME5PYXVRZWhucTFxc3B5T2wyNFRVaWt4MVdWbGVDTV9HckxXWEFnUWI0MWJOeXNyTEstQkl4eHlXRmVKUkNLNnkwRzlXQmZ4RVpxMGJoMUxjZl96R0t2bkpJUjhRRUNDYVY1TWpORDBLTkk5cU1GR3ZpSGxvcUFWSjVFYXdhVEU1X3B2bnlUZTB4bDViSFFiZnRXWVZQSQ?oc=5",
-"d": "2026-12-11T06:05:34Z",
-"o": 4
-},
-{
-"t": "Se incendian bodegas en parque industrial de Huixquilucan",
-"s": "Capital Estado de México",
-"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNS1NoMVFRNmFSRHp3dUpJOXMyTlBRbUc4aW1sdTBCcm1RODVZNTNiTnVTM3JMN2JLdDB5X2N1bUJzWjNLR2FTRG5SUXI5OHc5Q3VfOUFjb0ZfeWRhWXM1VTJpbFhCQlR5WFBVTFVERjJSRlY5YkNqUDkwTnUtcjZZT1FzNTM0QzB6aUtCQTJza0tEOWptZXNBNDRJN3Vod9IBngFBVV95cUxNS1NoMVFRNmFSRHp3dUpJOXMyTlBRbUc4aW1sdTBCcm1RODVZNTNiTnVTM3JMN2JLdDB5X2N1bUJzWjNLR2FTRG5SUXI5OHc5Q3VfOUFjb0ZfeWRhWXM1VTJpbFhCQlR5WFBVTFVERjJSRlY5YkNqUDkwTnUtcjZZT1FzNTM0QzB6aUtCQTJza0tEOWptZXNBNDRJN3Vodw?oc=5",
-"d": "2026-12-10T22:53:20Z",
+"t": "Incendio consume tres bodegas de parque industrial en Edomex",
+"s": "gamavisión",
+"u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU05JTzVDM3JkZTVRem1pMENYTGw4WmNFRjBiZGlDUkhlX00zSGxZLTA0SzZFZWkxeUpfbEkyTE9KODJJS1VDckpiTnpkT2RUT2JVVkYzZTRQMTdOVlBxdVRQbTNYRC1sRklxeTA0WXczX29abWFFZGJidnI2Sk90TjYta2NGaWNyRDFJNmpfMzFQVElWMWc0?oc=5",
+"d": "2026-12-10T15:39:01Z",
 "o": 4
 },
 {
@@ -323,13 +330,6 @@
 "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdnlRWG5GYVBwWGVqbWxxNHFFTjQ0T2F0X0RjUnB1N3ppY3Z6bTRsZzJCcjVHbndPLWZiLXd6OXJ5NS1heUVaOU5YMlhtQnk1emw2emctS09MRmxQVzhPME5OZHNzTlVidDRtTUN5bHZJQjVlRy1mNl9ldjRZNWRFM0ZPV2tFaUZ4VHlGbEJXcFhwNkt6R0plNGNwRUVDak1uN3VrNUswYlllNjhBZlVUVzIyV29DY1JpejM1TXVqR2ZsdzhzTUJnaUtn?oc=5",
 "d": "2026-12-10T12:08:37Z",
 "o": 4
-},
-{
-"t": "Hubbell invertirá mil millones de pesos en nueva planta en Toluca; generará 500 empleos",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNk9OS2xHcHREN1dmVXhLUmh3N2FsUmkzUW40azJIUVBKY1Z5ZU80SDF2OXIyUzFuWVpKUUZqZXZxSmRWRmN5UmNaOTRzMnVxSzhWV3V0UmRhVXhiZTlaZFk4ME9OUllWMEtVR19tekd6ZGxGZ21CX3g4R3NDS1dMYThWa0hvTFhDRmhoRFpGa2ZCYndVdHRrX2dhM0VLcWpOeGtnTjFTSEYwZDdhUW1VT3k5aWZESDFUaWFuWGRQZUdPN3M5eXh4dTIwaThLNm5B?oc=5",
-"d": "2026-12-10T08:00:00Z",
-"o": 8
 }
 ]
 },
@@ -361,8 +361,8 @@
 {
 "t": "Avanza consorcio para adquirir AHMSA, pero aún no hay compromisos de inversión",
 "s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNM0EtbWlkbVVkTzVvWVJTcGZyWHNJRWkyakhqNGoxU2NHNG5Uc1lOdFkwaU9CVGlMMzlwSzd6QTJvMnJGdFZsZFV2cG5HNEcxNW9rcHdEcGRsZmZzOHNXYURPQ0s4V0RjOE5WX0cwWXllbnFpazRSU1E1ZjVrZHJySXhJXzl2a0hkNVRlQ1d5WUhLSW9RaURLY0tqMW9vTGxjSU1aa1k4WWVrcFFhaVJYRGt4RVZUYnFvb3hXTHJmZTNteTdUT0U2dVRGU3poclFfNng1b3htZG0?oc=5",
-"d": "2026-12-17T03:47:37Z",
+"u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNE1nX0YxU0JNOHkzZFJfaThOU2NGSkN0QjBPNGtTWk9ZWlFjb29VeHh4bGJqNnB5V3BkdTR6TU9UWE54NUlaRXV4UVNhb1ZwVklwWUtOM19fVHdiVmFoeFplYXF5Y2FxZVd6X2lVQlRHeUdRZnRkaVB1RjhvNTd0TTVSc0Nlc2ZGRGswMzEyZTkxT3ZtRDJoLWlNMDh5bG1nanZjYkxSMWcxWFVscmdUQXFjZ0VGUHZqcW00YllEQ0FYc0VndkE?oc=5",
+"d": "2026-12-17T03:50:05Z",
 "o": 3
 },
 {
@@ -407,11 +407,11 @@
 "nombre": "Licitaciones",
 "items": [
 {
-"t": "Hacienda adjudica a tres empresas el arrendamiento de hasta 18 mil vehículos para el Gobierno federal",
-"s": "24-horas",
-"u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNek1Bb2VYcGpLRkdhV1BpanpkSEQxQnYzX0V2STI1eDFodHU2VVdvNk14M0hYM25PTGwwUUFlWVl5TFNQcW1wcnY1eURVWlU2azROcW1maGpLTHlLUTNSUXYyVFBiRVNWb0swSjRpZV81cEo5eTktNkREcnRhSXFhT3ZBd3BxbVNIZlJzZTRKc28tRjl3SnZZXw?oc=5",
-"d": "2026-12-21T00:12:13Z",
-"o": 3
+"t": "Antes de cerrar 2026, Cenegas adjudica contrato por 498 millones de pesos para la inspección de gasoductos",
+"s": "Infobae",
+"u": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZUhnRFpsVF9DVEhOd3hQaDJjNHZOMm9XOE9IbTVHbzRzcFRrUER0ZWVXSjRhZEZfdzliS296Y21BbTNGQi1qSDd5SjVFVXI1dFFkbnpCcHZrby16MTQtdm93WndDd2g3S2NsbWJNX1lxa3FuMkxjOXZTQTNUYUhTTlNNOGQtUFVIWlFSRk5WS3B2dXRrcVpfREpERlk3UWxzLXdCT3czc2NsQTVYSFZkWWpMeDJOUUNzY09FYzYtRUt0cENtSmltQktRaHc2bC0xSDgwZkg1SHVKZkNobERxUm530gH8AUFVX3lxTFB0cVl3Wk1JdWdDMTFjcGphdFcyU0IycDdNLTJpNXp0YkNSWm9ZTVRUdW1SdXRheXVmX2NfWWowN2hmV3c5RzJ2Z2VIYzJ3M1FmNDFoQnFLOXNlY0JLaGEwVkt2NEowUW1lbmZoSzRyZEJ4UnVnbDlNZUNKZm0yVWw2QlZidU9CdFd0U1VQRlJ4SktTUkh1OThZZ2ZHcWRWeEwwNlhpRXJpTVlWcGJudDRPOGh0WjhHMEFNQ2R1RXpVMlZweVdJQ1NVQmFxUkNlTFRTN3NBaDM4MThEbDdCRDNRM3ZZNGhMczZTR3hrWDR3d0xhUWMwei1vcTNLOQ?oc=5",
+"d": "2026-12-22T22:29:00Z",
+"o": 6
 },
 {
 "t": "Puente bulevar Aeropuerto León: prevén iniciar en enero de 2027 con inversión de 413 MDP",
@@ -438,7 +438,7 @@
 "t": "Revela Banxico que Pemex frenó licitaciones por presupuesto",
 "s": "El Diario de Chihuahua",
 "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNV2RVTy00R1dub2xNSERwTVBKQXVLOTBLRnY3cDN1WE1kdlRsRDFXNTE3bUNMdmdxMUxSSEpVX09DLWVNUUtROFBOM3VvYkpEOWdISVRCVWlYemZOR0lFTlRIazBybG5xSHR1UW9hOWFDdUxDRGluZFZ6bVNGZXRzdGZEbjZZUFYyTXJCWHFJMHRmMkdTVVotYjk2b0JaOGhZaUZBenN5UU1GLV9ac1NldEFXZk5HMTlzZGc5b3dla2NwSjBLTEHSAcsBQVVfeXFMTlN4MTlXbGNGQUNkS3JlWFk2YzNvejJxSGNZbFU4MDRwdHAyOGh1QnY5Zm9QbmZGcS1ZS2JjVnFKWG9CTjN6dVdIeUdMSmxDTVVicktGdHJKTy1rRTJHQzRLaWxDRmRwTFJXRk5zRG9mcHJlWXFOLUlFbDBwSXFEZXM0QUdUR2lsMWtqa0Z5b3lBX1VXUGJGSkxvcGdld3RYRUZ0ODFSOFZOelZHWUhxN2tCX2dyWDhzc2lhTDNJZVVIdEgtV0hyOUdvdDQ?oc=5",
-"d": "2026-12-10T21:46:00Z",
+"d": "2026-12-10T08:00:00Z",
 "o": 3
 },
 {
@@ -461,120 +461,13 @@
 "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5WSlFBTUZaRl9aSEFVWjlYa01vMUlSTV9tNzF5cjlkLW9GLWNlU0NIcThQLXZnN1Rpa2tCWDZDVEFGZ2xXTm1iSlg4X3lsNUFyMjZDRnFhQ2thZWhULXc?oc=5",
 "d": "2026-12-02T21:06:00Z",
 "o": 3
-},
-{
-"t": "¿Quién podrá portar fusiles en Laguna Verde? Licitación de la CFE abre dudas sobre su legalidad - Diario de Xalapa",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOVkJneDd3TDBXbXBhSWpNN2RQRTMySHhwWUQ3QkVydm04UXlISHc3UVlTcFNETkFBM0Z6d21uMmMwZ2pKN1Z4V1NFaEgwYnJtNkhEMnVvcThYSG8yOWppSC0zSXZwSkVvbXNHRURpeENUbDBVY2pVdEpzOXVXYW0xVUp3SnhFWGJFLU1tMEg1M1BWZ0FOVUVCMmgzalpXdGRnNUtwX0t2dFBROG1GU2M2UVJpYUR3WktTRmxWTDk1RU9IQUFKaDNNSk1JdjJKdVNXaUVaSzRuM3Vodw?oc=5",
-"d": "2026-12-02T08:00:00Z",
-"o": 3
-},
-{
-"t": "Licitación de CFE para Laguna Verde exige armas de uso exclusivo militar",
-"s": "Imagen del Golfo",
-"u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVngzVFBSWTFramVoU0pnTmtwZ2RZcnVGTmdoMjdqeFRyODRMU1h3MUFiVHhHdGJJNE9TRkRqa2ZyWWhUTFZqUHk4cFJFZmJJM3d0STRzS2NkMXZfR1RuM0NBbGhwUjZxUmJBSmJJQVZsV1ZnXy1FNHhiX2c1NFpmSllpMU4zYkF2QWJfU2R5UnBVZkJVZlZhVExRMi14MjVpYnJQWjB1NElwbUhwb25DQ0cyTmk3WllKUktJVEdteTcwVGfSAcgBQVVfeXFMTVVxcEIyY2tTMEIzWUo2ZFNITkY0Nm84emg2Z09TOG9HWXZ6WVBXWm9MdU1QU3JLRE92TTFLZHJDdnpSZV8wN3B5ajZucXlDU0lObmJuUmF6eDZZTk9GdG1aYkdFSm9zVW5jdlBHX0FWcEN5WlVIRDY0LTJKekVIYjR4dFlVZU5QUU5NNWRkOUdwYmZubEg5b2o4eXc1MlJ3VldCVUpaQk5IY0hjNldnTXBTTlhjaERIN0R6LW9mdUNsNW52U2JoLU0?oc=5",
-"d": "2026-12-02T08:00:00Z",
-"o": 3
 }
 ]
 },
 {
 "id": "jugadores",
 "nombre": "Empresas del sector",
-"items": [
-{
-"t": "Construirá planta eléctrica 'hermana' de Ternium",
-"s": "Reforma",
-"u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeGZVaXNxTlVsZTB6NlJKYV8yQ240TmFOU0ptSUNCdmVGbnEwaWhGQWZTblRWU3llUVZrVHQyX0dtdDl1Nmp2STNyQlh6QjdCRk1PU25hQ21uSWhydTR1ZjNaMzRFdWplMXotRWFiX0FOY01HSUtLbC1ycThicng4Tm11Y3k4RDQ?oc=5",
-"d": "2026-12-22T07:49:14Z",
-"o": 3
-},
-{
-"t": "Grupo México Transportes acelera su expansión ferroviaria con una inversión de 370 mdd",
-"s": "Industry & Energy Magazine",
-"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNal9jTjN6M25MWjNZdFl1R0Zrb19UbGo2OWNkYWdtR3VGZWZ2cFotWlhvV182dXVJWVVNVHo4ZWRKT0l3WVNqZG8zOVdNU1FWeVZVZHB0cGNKMGpQbW1aSHpHSUNXWUJ2emJuWmV0VVJhbE5ESXIxM2hESU5IYnhzSHh5LXJqTHdMVzVKRG9saEwzbTZrQVZEQXpqMFZqR2ZaRjFya0RLZlMwWkpqZmZybjItZ2xYZUxuTEFqMDVB?oc=5",
-"d": "2026-12-21T19:15:34Z",
-"o": 6
-},
-{
-"t": "Belgrano Cargas: qué reclamaron las cerealeras y Grupo México antes de quedar fuera de la licitación",
-"s": "Shale24",
-"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUUVIRm1INDI2UGJ5Rm5velExWVdFX1lwUTdCTGxsbXhXX255TU5XM2o4Wl9uU2ZPZnA3RmhsSmJadmVjMWNNUDh6R25rb0FuMnkwaHBVU1VDUVRuQ1R5VFJlUkVMMnNfOHhKSTRSeTFQbUp2YjFZYkdBcXV0SE4zbEJHOVJSWXZ0UThFVkYzRHNpRm9Ja3Q2b09RT3hRWWtUX19keDhWNlBMT1FXSFZfTlpKd0NNSkc4eUHSAb8BQVVfeXFMT1NvUmg2RlhFYUNtMkFmdEZLbE45YzFsbGx4Tm12SHItTUt3b3RxM2U3YjV5UUFuZ3o5ampBSExyQ2lDSUhWV3V3V3c1QVZYeW5jUFU5bHdBc1lRTWh1QjQxWE14bnh1NWg0TVU1MHExQ3gwZlR3czZNZmpLMUJmVi1YRU9BRHYzR2lZZk1NeVJBbzg4dlpjTkROaERXazlTMDY3OWpMWHUzQUxlREpGbi1WbGJ1ajM1QWdLRUtvTEE?oc=5",
-"d": "2026-12-21T17:26:00Z",
-"o": 3
-},
-{
-"t": "First Majestic acuerda comprar Endeavour Silver por 2,600 mdd y fortalece su presencia en México",
-"s": "Xpectro",
-"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOd2NGeTdLRzdyRm55SGY1SHNKbUVvRkhMeng0YVhWd0FnSzFjeE95b1lmd3NtcjhQQWFTMHVXbDVYR0g3dmswZzBJUXRtMnNWeVR4QU9SQzBZVzdtT3MzbXI1ODZzX2xjbE1MNTNxUjd3a2dabjh0bzNfckRQNHpjdWU1anNqWkRUU0VmVUZPWFgxUlFMV2p3Y1JIUVVFZ0hubVlvQmx5dUd2R3N3M0hDVF9LWWhUTkFWTnc?oc=5",
-"d": "2026-12-18T21:10:21Z",
-"o": 3
-},
-{
-"t": "First Majestic compra Endeavour por 2,600 mdd y busca convertirse en el mayor productor de plata de México",
-"s": "Expansión",
-"u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNMHdWdFVaNE50bElOWkJMeXlRbDZCTlQzTXY4LVBwMkx6dFZseEZGVElLSjBZbjE5U0JkTmdKTTV0V0cwRGY4RVVOQ05XNXZnaG1KTXBZX1Y5ZHJEaF9jWTJxdXdaM0VLTlExZmswVEo5c01pZ1BETFA5ZHRBV0R0ZVRSeW1qdmZiU1F6RjNESUJJUHJCNzZCcVdndnI4dTRzVGtN0gGwAUFVX3lxTE5TS2QtWmdYY2hIa0gybjhzamtwTmljRkpaUXZMdGo3OXpDMTNtYU9zQm5OOGF0MFYwcFQ3aXJBN3NJc0g5S0diWmtGcE5oX3hzMkt5M2I2R0dIYmZIcXVzN0VkMHdhNFRNZHEzTnpJOTdqUzdjTF9MT0doUUlpd3dZY3l4M1BlX3BBdkhDcVVGc3pfR05ZOVpSRjlqQWViWHgyTWRnRzVzbHJNQ3hlVEVw?oc=5",
-"d": "2026-12-17T20:51:00Z",
-"o": 3
-},
-{
-"t": "Los líderes de Tecpetrol, Techint, Tenaris y Ternium coincidieron en que Vaca Muerta y la minería aseguran inversión por muchos años",
-"s": "Shale24",
-"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQeDRmd1RuTFcydUFPYWRYcldLZzl1MDV2VzNtN2ZhM1RoZGFHc3FmcUN1VmN0TTJ1dDNlU21YQVJzQUdfSU4tcGhWM3loVkxKcVRGWTBMYlotdmZXSExqdWNSV2RjWlhHbTJvNXNRSVVJbVRxQnZINEpvQkVWd2RJQzZlMDU5X1dReWlfNm1MQ1hVYk9fUmRwV0dkbmhDNWgyVTJGWmxiaU1Hel83VTc4a3ZZTHpWQlNXLU1ZclU2R1RMSmgyNWlKZzJndHd6LWtXUUhKdEdoQjNEZnd0UFhXQtIB5gFBVV95cUxPQkRUMXBoeVUzdjI1bW5iN1VpRURwTHRBRU9KbXJYcmkzQ05hQms4bC05WXVtOWZqM3VrSjltYzdDNko2SnN6Tl9ZcUV3TkpnazN3LWp2YXFZOGppcnJ3cG1jSjZTT0psb01ISENHQmlUZWdyWmVDWHEydlFMSC10YlVyWUs5RTRtSTZ6R3lOeWhwTm1ReWtBWUJvaDhsU1VOQVh6TjBiRDU3Q25SRW1WQy1UcGNHMTN1M3lfWW4tZUpFSjZJSEFIYjF6LW5ULU1lanRKYU96OVFGXzJBZTVhbTJRdDU3QQ?oc=5",
-"d": "2026-12-12T08:00:00Z",
-"o": 3
-},
-{
-"t": "Puente del Paseo del Mineral en Fresnillo requiere reconstrucción por daños estructurales",
-"s": "B15 Digital",
-"u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObUNKaGlHOHBva1pTX2hhMmJTY3dwSVp2ZnJrR1FrNEFOQWRRVWZRMUVGLV9NazhqQ19PZFVTczhXYkJ4UmctQ09UWGRnTmZ6MjRENUpPTjdIVFZXZ1hyRVZUUHpzZDE1QWxabXNERWZOQ2gzYTNWaGJwUXIzOVY3S2ZWTTAxY1BQUFk1VUdlZWw4RHNwTmxjbGgxZVlwVjE2d3RWc2pJck4yeHRkWWcyS19xeHVhSXVYQ2hqMEQzU29YV0FicHA0?oc=5",
-"d": "2026-12-11T19:00:04Z",
-"o": 4
-},
-{
-"t": "Contrato histórico: Peñoles y Atlas garantizan energía solar por dos décadas en Coahuila -",
-"s": "Petróleo y Energía",
-"u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxORU9QU1Q5WTlyS3FuTW82S3BKLWQtRzJ5UDB5SjRRdTM4THJ2YkphRDg2ekVxakt3dDlIX3FTZlNONlZVVnQ1b3lKcUthbHdKVlJ2ck9qTDdSRlM0VzZiOHpOeHN5eVpSb2pDdXJwb2NKRXN3bjNpOU1vWm1YVi1ZS2pVamNicGZWTjhUN3lpOXRUeTlqU2lYdjdWeVNic2F2N1FiVWxheTFlYkdHdTJPY2hfYkxKOENOcmhFWjZRYlBHVzQ?oc=5",
-"d": "2026-12-07T20:04:14Z",
-"o": 3
-},
-{
-"t": "Nuevo León apuesta por la inversión industrial y la obra pública para generar empleos",
-"s": "Radio Fórmula",
-"u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQR0NnZDFHN0dtNE9SYmZnV212MDRkUEtrQzhxTFBzd1IxSW16M3BQa2hYR3pMLXAtcDNOamNJamNYQnVVZWoza0pQUnlvWG9QTHBJZVJFWUxwNkN5alRoSGg2X0lVaHA4eEp4MHpfUFB1Wmg5cXdSOEcyd1pvVUVxODJVemduMEk0S1pwRmNZUGFCZWRKcFlhNFA3WWdTYU1saGxudTJiS2EzcWNyajZUMU80ZGtzZDJyT3I0X2JhN0NaMnd3dmxPOWg3ejUzY0NQUEktSmhOQ25PS2JVRjU40gHkAUFVX3lxTE9DV2JKZHAtRTZOR0VxU24wYmpWeWlWNXdwZGpOa3A2ZGhYNTJTNFB4VmFfS0thcTQzU0hNcnJKWnozVlBYd1NsVzNQQ1JxRlgzUXZFUXpZZUU0WW1DcXVlT29DLTdkMTM0WDB6WmdWaGxyVUVmUTNkMkk0YUQ0dHVTYWZ3enhIaDc4bHEzVUQ3ZnlGS2JTWklBb0c0Mm9maW5jSk9XQ1RwbkdOSFlJSUoxRmt2cVhWMDIweG1XVDhRdE10WlZ6ak9HaVVTWEhjS3VZeGRsUk1Gei1LNmhPQjhQVnByQg?oc=5",
-"d": "2026-12-06T08:00:00Z",
-"o": 4
-},
-{
-"t": "INVIERTE GOBIERNO DE ZACATECAS 19.3 MDP EN CALLES DE FRESNILLO",
-"s": "ECODiario. Zacatecas",
-"u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOS2poSU14MEFFZFBPRzNla09hS2otYm1tZmhRMVhXRE5BdzljUHI0OG1ydXU4NnRwN3Frb3B5VkszRndsb09VRHFiSmsyVTJBblJQalR0SW5WZkdsQTJlYnBCUGZ2S3F6ZTRrWWpEZXRQbmF0Y2JNd2o1QVAwZTBJcjVmcmg1a0VRWE5TaVU2SVh1OHpD?oc=5",
-"d": "2026-12-05T21:04:17Z",
-"o": 3,
-"c": 1
-},
-{
-"t": "Grupo México invertirá 6,000 millones en Asarco para consolidar operaciones cupríferas en Arizona",
-"s": "Minería en Línea",
-"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNzNhZkdDanpDdmNLQ3RKMHhua1VQdHZJOFF1Ynk3RV9WNkpYUlYxSWFhcEc5MzNjY0RTM1VHSlRYcm9lUFRnT1dScWRpV0s0Y2hYQ2tjb2x0NGZiYmhadGpoMWUxalRoZWpaM3poN2RNMWEtY01Ia2Y0Znlqd1ZFTlBLd2ROeUJfQmpzWmZRSk85RF9TYkhmdmdBa0xjaU5NUmdqdk56VDhubVlMeFNicmVfQXQ5MFZlc0JVYWpyWEoxR0Ewd1hRYWxWaHY?oc=5",
-"d": "2026-12-04T20:15:41Z",
-"o": 3
-},
-{
-"t": "Grupo México planea invertir hasta 6,000 millones de dólares en Asarco para fortalecer su minería en Arizona",
-"s": "Petróleo y Energía",
-"u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNLWozNThIZndMV0Q1dkJaTURpVVVkc19PVEFnbTM3b1drTndVRzFkYWI0U25YMTZiRDJPcmpITjQzQUNXX1VBSy1xemhuZXlmdThydDhRcXJmUVZiWi04UnFpOTJYTXg1UExZVmdrNEZsLUhyb1ZIN3E4WjNCUV9renVlallUelpJZkVyaDhiT1BDeGp0by1SdHdYcnpaMzJUaG82bDJOblFwaktrNGRpWEVHb1JOdmE1cGtlUlE2dmdLM1Rjc1VLSnRXckVfRjJmdkZjV2hYMHBhSWtCb1JhMzhrTnJJcVB0Ry1B?oc=5",
-"d": "2026-12-03T08:00:00Z",
-"o": 3
-},
-{
-"t": "Atlas Renewable Energy construirá una central solar en Coahuila bajo el esquema mixto de CFE y busca crecer con empresas privadas como Peñoles",
-"s": "Expansión",
-"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTm9XelZzelBpYl9iM1Q4czhISGpRUWJUZ2U2b3hfVUgtckpqZjFUaVFMQm5NUHhoeVlRM3BXUW5STXNWWDRfWlAzZGNzZFpySlhYS2FGbUJsdFlCNk9XaFJDRk9XVlJJTUdSenR5SmhZWV9lTU1tWkExY2JQTGlyNm0zZHZxT2M0YnRYS0Q5WlJLYW1yY3dwYld5S280QdIBqwFBVV95cUxNVGxpd1JNaExHQ0MtZWRJc1N6Yjg0YTdSQzJKcXQ2X0d4a1ZuSS1mZ0VwV0JsbHJHNFQwY1FSeVJ4c1hwWXRVVS1EWm5Oc1Y1YXJxckIxc2dLZUFnM0JmZno5Qmg0V3ZNeThPZmdFS2haa0JGZkZhQW9wODVsQ3ZPT292OXBhTEU2OTZwTEEwb0VNVnFDd0xEbEU2czhEekJKdDlWakZ0OVNaME0?oc=5",
-"d": "2026-12-03T08:00:00Z",
-"o": 3
-}
-]
+"items": []
 },
 {
 "id": "bajio",
@@ -595,6 +488,13 @@
 "d": "2026-12-21T11:55:00Z",
 "o": 4,
 "c": 1
+},
+{
+"t": "Empresa coreana anunciará inversión en Matehuala en SLP: ¿Qué ventajas ofrece la región?",
+"s": "Líder Empresarial",
+"u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNczJuLVhyMC11cGllZUZtX3pRTXNTTEJSWUJDS3ZSalpidlVnU3BmTHcyY1ZFTC1uQTBjbGwtLVpkMmY5WFZ4N1kxX0tiYlZxNElQelpGSXhieXlwamFjM2ZjMXBZZ2tBckgtRzNmMUZhOXAxOFlDUjV6Y2hMNXB0dTM3Q1JIYzdUelhFYk5SQlY2S09VSmszWkRKS3pnQlVnN1NKN2QxckR2bl92SDd0UHFTdWc3ZXBudGVN0gHAAUFVX3lxTFBkSGx3QUMyYVNXTVRpVExTT092cGpSNmNxNi10WlQ0UUF6ZzFCczVWT2FQMU5OM2YyN196ME55MnZsZlh2N2VydjJLMjBWQ1FnN1BtcEdKWTYtWlQ1TGdaT2dCZTE2THhxYzNlLW1TNmRvcXp4YnYydWgtdlN0NUhSa01xSGNvbWpTVk50TUhJLURvem40RTZza2VCSHYyYWdaMDR1ZjhXcDVIQkNMR1NHNTNveDZIckwtek13MXZSbQ?oc=5",
+"d": "2026-12-16T17:20:46Z",
+"o": 3
 },
 {
 "t": "Empresa surcoreana HS Hyosung invertirá 60 millones de dólares en San Luis Potosí",
@@ -667,14 +567,6 @@
 "c": 1
 },
 {
-"t": "Empresa surcoreana invertirá 60 millones de dólares en San Luis Potosí; generará 250 empleos",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMk13V3phNk41bUFCLUg3MUlYdDlseHdqTWdZa3NJM2RLMGM1ODFzaERJTElleXRTNURXUElPUXc2Z0RYaGRpcU5kYUZ1bGlQZWtXaWVqUkFfdzVWUFFycDRuQTBtYVNYVlducGpFSjQzNDRqbnlUaHk4RDNsWXVmWGtyU3lNYTBqSEVlN21WU21meHJEeWFiZ3hzZ1lkY3RIRUpaNkFvek9NUzhOQnBLLXVtbGdIb05FaV9xZGl4NzlYVHNQTDFxdUNNMFNmOTZ3eU9DYnZOVQ?oc=5",
-"d": "2026-12-11T08:00:00Z",
-"o": 4,
-"c": 1
-},
-{
 "t": "La planta de Honda en Celaya alcanza dos millones de vehículos en 2026 - El Sol del Bajío",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTU81clJSbkxCTW40bktTSTNwbW9fZ3p6b0d5LVZPTGMySmNpM1hxUGNhRFZqTndteEFKNzZMSGRrN1dKeW5YSXBqX0dJWWlQM3BJRW14bWVuNXFDZFhzMkY2b1E1RVp3RlhvdXRNQ09OZm5wODNWRVNQVjZYRThyNzJXYTAySUloX1czM2loV0xQaHh5dGRnbTVJU091RElsLXRsM29EUHJFem9BaG1PRTNmTXBXcF9kRXc?oc=5",
@@ -688,6 +580,14 @@
 "u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPT2xkdTNoVDJETERfNjRrZTNJX0V2WGhnYXRVS0podnZmdG5YbkhWVUd5N3FseHE3V2R0VFB0ZDZBSTFmNVZfQ094T2hQMGVqcThMTHc2TngxSGtzc3p6UUhKVW1xWklMZk5vaDc0WEpiZ0FaVmQ4R3RqSE5KU1dsbGV3RHpDTWxXZVkyZVhZanVKWmFWeEtJRnJPeDE1ZWVxWlFyTkdRdndDblRwNmJ4QUlMYVVOMHdFYi1lSjZ0RS1sU25yUnZ4YzF0ZGp1STRWeDRJRFRkWUtwTVNpU0VSTkZrdGlQZ9IB-gFBVV95cUxOT3pZckQwOE1PQzF6ejNRZDFJNjhva1I1TzlXVjMyLThLdE53WlhPU2J2WjFqdXhsYmNDcFZlRjFjYXliRFM5U2dpR0tCTjJBRG9SQjFYZWQ5S3NkQ2pBVXVkSU1TaDA4SUsxdWF5TUxjU2FMMmZ2d19FbXM0Wnd4OXFGbnJhMVZRQWxHbFhmWDFxZHVjTS1fdExCVmNNeS1fOHQ5U1NKUGpabkp5bFlQZ3hjeU9uaUZiOUFGNkIwYlZnemlFNXprRVYtU3pjNS1oSUZNMldCV0VOekFTYk9ISGFEOHhaeWF2OTVseEVlN0dlYTltbDBTYVN3?oc=5",
 "d": "2026-12-11T08:00:00Z",
 "o": 3,
+"c": 1
+},
+{
+"t": "Empresa surcoreana invertirá 60 millones de dólares en San Luis Potosí; generará 250 empleos",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMk13V3phNk41bUFCLUg3MUlYdDlseHdqTWdZa3NJM2RLMGM1ODFzaERJTElleXRTNURXUElPUXc2Z0RYaGRpcU5kYUZ1bGlQZWtXaWVqUkFfdzVWUFFycDRuQTBtYVNYVlducGpFSjQzNDRqbnlUaHk4RDNsWXVmWGtyU3lNYTBqSEVlN21WU21meHJEeWFiZ3hzZ1lkY3RIRUpaNkFvek9NUzhOQnBLLXVtbGdIb05FaV9xZGl4NzlYVHNQTDFxdUNNMFNmOTZ3eU9DYnZOVQ?oc=5",
+"d": "2026-12-11T08:00:00Z",
+"o": 4,
 "c": 1
 },
 {
@@ -730,19 +630,19 @@
 "o": 3
 },
 {
+"t": "Zacatecas proyecta cobrar 1,895 millones por nómina. ¿A dónde va el dinero? · P24",
+"s": "www.p24.com.mx",
+"u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQM3dtckJ0Q0dHTWlOTWZnSy1CbVA3TF85SnFYWmotV3hXTm5xbW5PN3dlMFJhUVFMUUo5WTBRYlFXWDZCeHBsWWQtSF8wUXFnSXk1cHA0ZWFJaGp0UkdCQ1g0UlZma214bm9jVS0yTlI2WGZJdnZ5Rm9mdmIyc1FDaEtMZjNMcV83V1dWNFhPUFpGWjFDbTctOHFDSzVobUt4d0pHZ3RGNmM4Zw?oc=5",
+"d": "2026-12-07T08:00:00Z",
+"o": 4,
+"c": 1
+},
+{
 "t": "Manufactura en Querétaro capta más de 12,200 millones de dólares en inversión extranjera",
 "s": "https://stornia.com/",
 "u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPT2gzM25UT3NlMmpIQU8yVS1rNFB5VDdaMXZzSE9uTi1ESmRZZl9VNy1BMkhvOTlmYmVhVkwzTk0xX2MzbTBtTHhCNnJiTTNpa0R6cXpXVzUtOXkxaHBrMGEwNHFCYmpOUjRhWVEtZzhSQ24zSUJGZXBNcjVXSXVaUFd4MmhmX1lTcElKaGx6OGF6N2E1X3pTV1VkR1ZYZnpGeVM1ajJ0NEpvOHRXV2xLNXZoOElhUHNybzk4YjFMZXVfVmpvMFRnTkVIckZsTnEyVjBubW5Gb0hTRFV3SURfOQ?oc=5",
 "d": "2026-12-03T15:03:31Z",
 "o": 3,
-"c": 1
-},
-{
-"t": "VinFast comprará la planta COMPAS en Aguascalientes por 370 millones de dólares; Canacintra pide certeza sobre empleos",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQVm90X0x4c0FJUmNab3hkYnJqYjhxQW5zTEJDSUVLNTFHN2xFNHVxTWJuSWpKcEpXN3pWY3pYbDJjMHR6c1BPbC1wUDhrV0xTM0ZhSVhJYV9MRXJ0Q3J6emlOemo3Q0swbUxYaWNDRGYtcUw4RUtwa0tUeE01T00yRWppWGdHeTFneGd3T2Y1X2NGOE1OQmM1TmVqVkNQazQ2M09TTlhxSEZHVHFiNWZhUjZXVmhqakR3VHZEWjhIdjV5YV90SWsxcWxWVTgzR3RHcDd2MzNuam94dTZiaDRORVNDcmo4MGJFMWpacFlwSVU2M1RyNFZGaThKVmFoUQ?oc=5",
-"d": "2026-12-02T08:00:00Z",
-"o": 4,
 "c": 1
 }
 ]
