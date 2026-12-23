@@ -72,16 +72,16 @@ var ATIENDE=['Jessy','Karla Xime','Isaura','Jessy Garibay'];
 // ================= render =================
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
- var tabs=esDirR()?[['res','Resumen'],['vivo','Ventas en vivo'],['precios','Aumentos de costo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
-  :[['tab','Tablero'],['vivo','Ventas del día'],['precios','Aumentos de costo'],['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
- if(esCotizador())tabs=[['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo']];
+ var tabs=esDirR()?[['res','Resumen'],['vivo','Ventas en vivo'],['precios','Aumentos de costo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['aut','Autorización cotización Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
+  :[['tab','Tablero'],['vivo','Ventas del día'],['precios','Aumentos de costo'],['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['aut','Autorización cotización Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
+ if(esCotizador())tabs=[['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['aut','Autorización cotización Oleo']];
  if(!tabs.some(function(t){return t[0]===TAB}))TAB=tabs[0][0];
  $('view').innerHTML='<div class="top"><div><div class="mono">Área</div><h2>Refacciones</h2></div></div>'+
   '<div class="tabs" id="rtabs">'+tabs.map(function(t){return'<div class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</div>'}).join('')+'</div><div id="rsub"></div><div id="rbody"><div class="empty">Cargando…</div></div>';
  $('rtabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await base();
  if(window.REFA_ABRIR){var dd=window.REFA_ABRIR;window.REFA_ABRIR=null;if(esDirR())setTimeout(function(){verDoc(dd)},300)}
- ({precios:cambiosPrecio,res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos,req:function(){if(window.REQ)return REQ.paraRef($('rbody'),A);$('rbody').innerHTML='<div class="empty">No disponible.</div>'}}[TAB]||cotizaciones)();
+ ({precios:cambiosPrecio,res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,aut:autorizaOleo,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos,req:function(){if(window.REQ)return REQ.paraRef($('rbody'),A);$('rbody').innerHTML='<div class="empty">No disponible.</div>'}}[TAB]||cotizaciones)();
  if(!esCotizador())sb.rpc('ref_precio_avisos_lista').then(function(x){var n=(x.data||[]).filter(function(a){return a.estado==='pendiente'&&(a.tipo==='nueva'?!(a.lista>0):a.sugerido>a.lista+0.005)}).length;var t=document.querySelector('#rtabs [data-t="precios"]');if(t&&n)t.innerHTML='Aumentos de costo <span class="st ab">'+n+'</span>'});
  if(window.REQ)REQ.pendRef(A).then(function(n){var t=document.querySelector('#rtabs [data-t="req"]');if(t&&n)t.innerHTML='Requisiciones de Ingeniería <span class="st ab">'+n+'</span>'}).catch(function(){});
 }
@@ -199,6 +199,54 @@ async function analisis(){
  $('aD').onchange=function(){AN.d=+this.value;analisis()};
  $('rbody').querySelectorAll('[data-p]').forEach(function(tr){if(tr.dataset.p)tr.onclick=function(){var p=prod(+tr.dataset.p);if(p)editarP(p)}});
 }
+
+
+// ================= Autorización de cotizaciones a Oleo =================
+// Se sube la cotización (o se escribe su número); se lee de CONTPAQi y se revisa partida por partida contra el costo real.
+var AUTO={num:null,costos:{},r:null,archivo:null};
+var AEST={ok:['v','✅ Bien'],debajo:['r','🔴 Debajo del costo'],bajo_piso:['r','🔴 Gana menos de 15 %'],desc_mayor:['a','🟠 Descuento mayor a 15 %'],lista_baja:['a','🟡 Precio abajo del de mostrador'],sin_costo:['g','⚪ Sin costo registrado']};
+async function autorizaOleo(){
+ $('rbody').innerHTML='<p class="dim" style="margin:-4px 0 12px">Suba aquí la cotización que se le va a mandar a <b>Oleohidráulica</b>. El sistema la lee de CONTPAQi y revisa cada partida contra su <b>costo real</b> (última compra registrada, sin contar compras a Oleo; dólar a $23 + 4.6 %). La regla: <b>15 % de descuento</b>, pero ninguna pieza puede quedar con menos de <b>15 % de ganancia</b> sobre su costo; si la pieza gana poco, el descuento se reduce. Todo sin IVA, salvo donde dice "con IVA".</p>'+
+  '<div class="reco"><div class="two"><div><label>Archivo de la cotización (PDF o Excel)</label><input class="inp" type="file" id="auF" accept=".pdf,.xlsx,.xls,.csv"></div><div><label>…o escriba el número de cotización</label><div style="display:flex;gap:8px"><input class="inp" id="auN" placeholder="Ej. 3977"><button class="btn" id="auB">Revisar</button></div></div></div><div id="auM" class="dim" style="margin-top:8px"></div></div>'+
+  '<div id="auR"></div><h3 style="margin:26px 0 8px">Revisiones anteriores</h3><div id="auH"><div class="dim">Cargando…</div></div>';
+ $('auB').onclick=function(){var n=$('auN').value.trim();if(!n)return;AUTO={num:n,costos:{},r:null,archivo:null};autoCorre()};
+ $('auF').onchange=async function(){var f=this.files[0];if(!f)return;$('auM').textContent='Leyendo archivo…';
+  try{await ots();detectaCot.C=null;var x=await detectaCot(f);if(!x.num)throw new Error('No encontré el número de cotización en el archivo. Escríbalo a mano.');
+   var d=new Date(),ruta='ref/autoriza/'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'/'+Date.now()+'_'+f.name.replace(/[^\w.\-]+/g,'_');
+   var up=await sb.storage.from('intranet').upload(ruta,f,{contentType:f.type||'application/octet-stream'});
+   AUTO={num:x.num,costos:{},r:null,archivo:up.error?null:ruta};$('auN').value=x.num;autoCorre()}catch(e){$('auM').textContent=e.message||e}};
+ autoHist();
+}
+async function autoCorre(){$('auM').textContent='Revisando la cotización '+AUTO.num+' contra CONTPAQi…';
+ var r=await sb.rpc('ref_oleo_analiza',{num:AUTO.num,costos:AUTO.costos});if(r.error){$('auM').textContent=r.error.message;return}
+ var c=r.data;if(!c||c.no_encontrada){$('auM').textContent='La cotización '+AUTO.num+' todavía no llega de CONTPAQi'+(c&&c.ultima?' (la última que llegó es la '+c.ultima.folio+')':'')+'. Espere un par de minutos y vuelva a intentar.';return}
+ AUTO.r=c;$('auM').textContent='';autoPinta($('auR'),c,true)}
+function autoPinta(box,c,vivo){var P=c.partidas||[],mal=P.filter(function(p){return['debajo','bajo_piso','desc_mayor','sin_costo'].indexOf(p.estado)>=0}),deb=P.filter(function(p){return p.estado==='debajo'||p.estado==='bajo_piso'});
+ var util=c.tot_costo>0?((c.tot_cot/c.tot_costo-1)*100).toFixed(1):'—',utilOk=c.tot_costo>0?((c.tot_correcto/c.tot_costo-1)*100).toFixed(1):'—';
+ var falta=P.filter(function(p){return p.existencia!=null&&Number(p.existencia)<Number(p.cantidad)});
+ box.innerHTML='<div class="reco" style="border-color:'+(mal.length?'rgba(239,68,68,.55);background:rgba(239,68,68,.07)':'rgba(22,163,74,.55);background:rgba(22,163,74,.07)')+'"><h3 style="margin:0 0 4px">'+(mal.length?'⚠️ Cotización '+esc(c.folio)+': hay que corregir '+mal.length+' partida'+(mal.length>1?'s':''):'✅ Cotización '+esc(c.folio)+': está bien')+'</h3>'+
+  '<div class="dim">'+esc(c.cliente||'')+' · fecha en CONTPAQi '+ff(c.fecha)+(deb.length?' · <b style="color:#DC2626">'+deb.length+' pieza'+(deb.length>1?'s':'')+' debajo del costo o con menos de 15 % de ganancia</b>':'')+'</div>'+
+  '<div class="kpis" style="margin-top:10px"><div class="kpi"><p>Así como está</p><h3>'+money0(c.tot_cot)+'</h3><small>'+money0(c.tot_cot*1.16)+' con IVA · gana '+util+' %</small></div><div class="kpi"><p>Como debe quedar</p><h3>'+money0(c.tot_correcto)+'</h3><small>'+money0(c.tot_correcto*1.16)+' con IVA · gana '+utilOk+' %</small></div><div class="kpi"><p>Costo de las piezas</p><h3>'+money0(c.tot_costo)+'</h3><small>sin IVA</small></div></div>'+
+  (falta.length?'<div class="dim" style="margin-top:8px">📦 Sin existencia suficiente en CONTPAQi: '+falta.map(function(p){return esc(p.codigo)+' (hay '+Number(p.existencia)+', se piden '+Number(p.cantidad)+')'}).join(', ')+'</div>':'')+'</div>'+
+  '<div class="tbl"><table><tr><th>Pieza</th><th class="num">Cant.</th><th class="num">Precio cotizado</th><th class="num">Desc.</th><th class="num">Precio final</th><th class="num">Costo</th><th class="num">Ganancia</th><th class="num">Debe quedar en</th><th>Revisión</th></tr>'+
+  P.map(function(p){var e=AEST[p.estado]||['g',p.estado];
+   return'<tr><td><b>'+esc(p.codigo||'—')+'</b><div class="dim">'+esc(p.descripcion||'')+'</div>'+(p.existencia!=null&&Number(p.existencia)<Number(p.cantidad)?'<div class="dim" style="color:#CA8A04">Existencia: '+Number(p.existencia)+'</div>':'')+'</td><td class="num">'+Number(p.cantidad)+'</td>'+
+    '<td class="num">'+money0(p.precio_cot)+(p.lista_hoy&&Math.abs(p.lista_hoy-p.precio_cot)>0.01?'<div class="dim">mostrador hoy '+money0(p.lista_hoy)+'</div>':'')+'</td><td class="num">'+(p.descuento!=null?p.descuento+' %':'—')+'</td><td class="num"><b>'+money0(p.precio_final)+'</b></td>'+
+    '<td class="num">'+(vivo?'<input class="inp" style="width:96px;text-align:right" data-cc="'+esc(p.codigo)+'" value="'+(p.costo!=null?p.costo:'')+'">':money0(p.costo))+'<div class="dim">'+(p.costo_manual?'escrito a mano':p.costo_fecha?esc((p.proveedor||'').slice(0,18))+' · '+ff(p.costo_fecha)+(p.moneda==='USD'?' · USD':''):'')+'</div>'+(p.costo_dudoso?'<div class="dim" style="color:#CA8A04">costo dudoso</div>':'')+'</td>'+
+    '<td class="num"><b style="color:'+(p.util_final==null?'inherit':p.util_final<0?'#DC2626':p.util_final<15?'#EA580C':'inherit')+'">'+(p.util_final!=null?p.util_final+' %':'—')+'</b>'+(p.util_mostrador!=null&&p.util_mostrador<40?'<div class="dim">mostrador gana '+p.util_mostrador+' %</div>':'')+'</td>'+
+    '<td class="num">'+money0(p.correcto)+(p.desc_max!=null&&p.desc_max<15?'<div class="dim">descuento máx. '+p.desc_max+' %</div>':'')+'</td><td><span class="sem '+e[0]+'"><i></i>'+e[1]+'</span></td></tr>'}).join('')+'</table></div>'+
+  (vivo?'<p class="dim">Si una pieza se va a comprar nueva (por ejemplo sellos especiales), escriba en <b>Costo</b> lo que cobra el proveedor sin IVA, incluyendo flete, y toque Recalcular.</p><label>Nota para Dirección (opcional)</label><textarea class="inp" id="auNo" placeholder="Ej. los K-35 se compran a MRO, cotización 6631"></textarea><div class="acts"><button class="btn ghost" id="auRe">Recalcular</button><button class="btn" id="auG">Guardar revisión y avisar a Dirección</button></div>':'');
+ if(!vivo)return;
+ box.querySelector('#auRe').onclick=function(){var k={};box.querySelectorAll('[data-cc]').forEach(function(i){var p=P.filter(function(x){return x.codigo===i.dataset.cc})[0];var v=parseFloat(String(i.value).replace(/[$,\s]/g,''));if(!isNaN(v)&&p&&(p.costo_manual||Math.abs(v-(p.costo||0))>0.005))k[i.dataset.cc]=v});AUTO.costos=k;autoCorre()};
+ box.querySelector('#auG').onclick=async function(){this.disabled=true;var r=await sb.rpc('ref_oleo_guardar',{num:AUTO.num,archivo:AUTO.archivo,costos:AUTO.costos,nota:box.querySelector('#auNo').value.trim()||null});
+  if(r.error){this.disabled=false;return alert(r.error.message)}this.textContent='✓ Guardada · Dirección ya fue avisada';autoHist()};
+}
+async function autoHist(){var r=await sb.from('ref_oleo_autoriza').select('id,folio,veredicto,creado,subido_por,nota,archivo,resultado').order('creado',{ascending:false}).limit(40);var h=$('auH');if(!h)return;
+ if(r.error){h.innerHTML='<div class="dim">'+esc(r.error.message)+'</div>';return}var L=r.data||[];
+ if(!L.length){h.innerHTML='<div class="dim">Todavía no se ha revisado ninguna.</div>';return}
+ h.innerHTML='<div class="tbl"><table><tr><th>Fecha</th><th>Cotización</th><th>Resultado</th><th class="num">Así como está</th><th class="num">Como debe quedar</th><th>Nota</th></tr>'+L.map(function(x){var c=x.resultado||{};return'<tr class="ck" data-h="'+x.id+'"><td>'+new Date(x.creado).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'})+'</td><td><b>'+esc(x.folio)+'</b></td><td><span class="sem '+(x.veredicto==='ok'?'v':'r')+'"><i></i>'+(x.veredicto==='ok'?'Bien':(c.n_mal||'')+' por corregir')+'</span></td><td class="num">'+money0(c.tot_cot)+'</td><td class="num">'+money0(c.tot_correcto)+'</td><td class="dim">'+esc(x.nota||'')+'</td></tr>'}).join('')+'</table></div>';
+ h.querySelectorAll('[data-h]').forEach(function(tr){tr.onclick=function(){var x=L.filter(function(y){return y.id==tr.dataset.h})[0];var o=modal('<span class="tag">Revisión guardada</span><div id="auV"></div><div class="acts">'+(x.archivo?'<button class="btn ghost" id="auA">Ver archivo</button>':'')+'<button class="btn" id="auX">Cerrar</button></div>',true);autoPinta(o.querySelector('#auV'),x.resultado||{},false);o.querySelector('#auX').onclick=function(){o.remove()};
+  if(x.archivo)o.querySelector('#auA').onclick=async function(){var s=await sb.storage.from('intranet').createSignedUrl(x.archivo,300);if(s.data)window.open(s.data.signedUrl,'_blank')}}})}
 
 // ================= Cotizaciones a Oleohidráulica =================
 // Lee un PDF o Excel de cotización y encuentra su número (del nombre o del contenido) y la OT
