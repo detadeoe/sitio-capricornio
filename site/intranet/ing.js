@@ -645,7 +645,7 @@ function editarCot(x){
 function editarTrab(t){
  var o=modal('<div class="mono">OT '+esc(t.ot)+'</div><h3>Corregir datos</h3>'+
   '<div class="two"><div><label>Fecha de inicio</label><input class="inp" type="date" id="eIn" value="'+(t.fecha_inicio||'')+'"></div><div><label>Fecha de entrega comprometida</label><input class="inp" type="date" id="eEn" value="'+(t.fecha_entrega||'')+'"></div></div>'+
-  (t.estatus==='terminado'?'<div class="two"><div><label>Fecha en que se terminó / entregó</label><input class="inp" type="date" id="eTe" value="'+(t.terminado_en||'')+'"></div><div></div></div>':'')+
+  (t.estatus==='terminado'?'<div class="two"><div><label>Fecha en que se terminó</label><input class="inp" type="date" id="eTe" value="'+(t.terminado_en||'')+'"></div><div></div></div>':'')+
   '<label>Cliente / planta</label><div>'+selCli('eCl',t.cliente_id)+'</div><label>Descripción</label><textarea class="inp" id="eDe">'+esc(t.descripcion||'')+'</textarea>'+
   '<div class="acts"><button class="btn ghost" id="eX">Cancelar</button><button class="btn" id="eOk">Guardar</button></div>');
  var q=function(i){return o.querySelector('#'+i)};hookCli(q('eCl'));q('eX').onclick=function(){o.remove()};
@@ -705,7 +705,7 @@ function aceptar(x){
 // ---------- trabajos ----------
 var TF='curso',TRAB=[];
 function semaforo(t){
- if(t.estatus==='terminado')return'<span class="sem g"><i></i>Entregado '+fd(t.terminado_en)+'</span>';
+ if(t.estatus==='terminado'){if(t.entregado_en)return'<span class="sem g"><i></i>Entregado '+fd(String(t.entregado_en).slice(0,10))+'</span>';if(!t.terminado_en)return'<span class="sem g"><i></i>Terminado</span>';var dp=dias(t.terminado_en,hoy());return'<span class="sem '+(dp>7?'r':'a')+'"><i></i>Terminado · en planta '+(dp<=0?'desde hoy':dp+' día'+(dp===1?'':'s'))+'</span>'}
  var d=dias(hoy(),t.fecha_entrega);
  if(d<0)return'<span class="sem r"><i></i>Atrasado '+(-d)+' día'+(d===-1?'':'s')+'</span>';
  if(d<=3)return'<span class="sem a"><i></i>Vence en '+d+' día'+(d===1?'':'s')+'</span>';
@@ -745,12 +745,12 @@ function verTrab(id,byId){
   (t.revisor?'<div>Revisó</div><div>'+esc(t.revisor)+'</div>':'')+(t.tornero?'<div>Tornero</div><div>'+esc(t.tornero)+'</div>':'')+
   (t.etapa?'<div>Etapa</div><div>'+esc({revision:'Revisión',autorizacion:'Autorización',produccion:'Producción',ensamble:'Ensamble',terminado:'Terminado'}[t.etapa])+'</div>':'')+
   (t.estatus==='terminado'&&t.a_tiempo!=null?'<div>Entrega</div><div>'+(t.a_tiempo?'<span class="st ac">A tiempo</span>':'<span class="st re">Tarde</span>')+(t.terminado_en?' · '+fd(t.terminado_en):'')+'</div>':'')+
-  (t.notas?'<div>Notas</div><div>'+esc(t.notas)+'</div>':'')+
+  (t.estatus==='terminado'?'<div>Salida de planta</div><div>'+(t.entregado_en?'<span class="st ac">Entregado</span> '+esc(new Date(t.entregado_en).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'}))+(t.entregado_a?' · a '+esc(t.entregado_a):''):'<span class="st pa">Esperando entrega en Caseta</span>')+'</div>':'')+(t.notas?'<div>Notas</div><div>'+esc(t.notas)+'</div>':'')+
   '<div>Ingeniero</div><div>'+esc(quien(t.owner))+'</div><div>Estatus</div><div>'+(t.estatus==='pausado'?'<span class="st pa">En pausa</span> '+esc(t.motivo_pausa||''):t.estatus==='terminado'?'<span class="st te">Terminado</span>':'<span class="st ac">Activo</span>')+'</div></div>'+
   '<div class="acts" style="justify-content:flex-start">'+(t.cotizacion_id?'<button class="btn ghost sm" id="wVc">Ver cotización</button>':'')+(t.oc_archivo?'<button class="btn ghost sm" id="wA">Ver orden de compra</button>':'')+
   (own&&!t.cotizacion_id?'<button class="btn sm" id="wAc">+ Adjuntar cotización</button>':'')+(own&&!t.oc_archivo?'<button class="btn sm" id="wAo">+ Adjuntar orden de compra / autorización</button>':'')+
   (own&&t.estatus==='activo'?'<button class="btn ghost sm" id="wP">Pausar</button>':'')+(own&&t.estatus==='pausado'?'<button class="btn sm" id="wR">Reanudar</button>':'')+
-  (own?'<button class="btn ghost sm" id="wE">Corregir datos</button>':'')+(own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado / entregado</button>':'')+
+  (own?'<button class="btn ghost sm" id="wE">Corregir datos</button>':'')+(own&&t.estatus!=='terminado'?'<button class="btn ghost sm" id="wF">Cambiar fecha de entrega</button><button class="btn sm" id="wT">✓ Terminado</button>':'')+
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
   '<div class="acts" style="justify-content:flex-start"><button class="btn sm" id="wIso">📁 Expediente ISO (F-PLA-007)</button></div>'+
   '<div class="acts" style="justify-content:flex-start"><button class="btn ghost sm" id="wReq">📦 Pedir material a Refacciones</button></div>'+
@@ -769,7 +769,7 @@ function verTrab(id,byId){
  if(q('wAo'))q('wAo').onclick=function(){o.remove();adjOc(t)};
  if(q('wP'))q('wP').onclick=function(){var m=prompt('¿Por qué se pausa la OT '+t.ot+'? (obligatorio)');if(!m||!m.trim())return;upd({estatus:'pausado',motivo_pausa:m.trim()},'Pausa: '+m.trim(),'pausa')()};
  if(q('wR'))q('wR').onclick=upd({estatus:'activo',motivo_pausa:null},'Se reanudó el trabajo.','reanuda');
- if(q('wT'))q('wT').onclick=function(){if(confirm('¿Marcar la OT '+t.ot+' como terminada/entregada hoy?'))upd({estatus:'terminado',terminado_en:hoy()},'Trabajo terminado y entregado.')()};
+ if(q('wT'))q('wT').onclick=function(){if(confirm('¿Marcar la OT '+t.ot+' como terminada hoy?\n\nPasará a Caseta: Francisco registrará la entrega cuando salga de planta.'))upd({estatus:'terminado',terminado_en:hoy()},'Trabajo terminado — pasa a Caseta para su entrega.')()};
  if(q('wF'))q('wF').onclick=function(){var f=prompt('Nueva fecha de entrega (AAAA-MM-DD):',t.fecha_entrega);if(!f||!/^\d{4}-\d{2}-\d{2}$/.test(f))return;var m=prompt('¿Motivo del cambio de fecha?')||'';upd({fecha_entrega:f},'Fecha de entrega cambiada de '+fd(t.fecha_entrega)+' a '+fd(f)+(m?' — '+m:''))()};
  if(q('wC'))q('wC').onclick=upd({compartida:!t.compartida});
 }

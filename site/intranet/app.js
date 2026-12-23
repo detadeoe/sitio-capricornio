@@ -12,7 +12,8 @@ var AREAS=[
  {id:'administracion',n:'Administración',d:'Facturación, cobranza, contratos y documentos administrativos.'},
  {id:'compras',n:'Compras',d:'Órdenes de compra, proveedores y cotizaciones recibidas.'},
  {id:'rh',n:'Recursos Humanos',d:'Expedientes, contratos, capacitación y vacantes.'},
- {id:'refacciones',n:'Refacciones',d:'Inventario, venta y control de refacciones.'}
+ {id:'refacciones',n:'Refacciones',d:'Inventario, venta y control de refacciones.'},
+ {id:'caseta',n:'Caseta',d:'Registro de todo lo que entra y sale de la planta.'}
 ];
 var MODULOS={
  direccion:['Resumen general','Indicadores','Documentos'],
@@ -21,7 +22,8 @@ var MODULOS={
  administracion:['Documentos','Facturación','Cobranza'],
  compras:['Documentos','Órdenes de compra','Proveedores'],
  rh:['Documentos','Expedientes','Capacitación'],
- refacciones:['Documentos','Inventario','Ventas y cotizaciones','Entradas y salidas']
+ refacciones:['Documentos','Inventario','Ventas y cotizaciones','Entradas y salidas'],
+ caseta:['Entradas','Salidas']
 };
 var ME=null, CUR=null, PATH='';
 var $=function(id){return document.getElementById(id)};
@@ -194,6 +196,7 @@ function area(a){
  if(a==='direccion')return direccion();
  if(a==='ingenieria'&&window.INGE){return INGE.render({sb:sb,$:$,esc:esc,log:log,esDir:esDir,me:function(){return ME},nombres:NOMBRES,docs:docs})}
  if(a==='refacciones'&&window.REFA){return REFA.render(api())}
+ if(a==='caseta'&&window.CASETA){return CASETA.render(api())}
  if(a==='rh'&&window.RH){return RH.render(api())}
  if(a==='compras'&&window.COMPRAS){return COMPRAS.render(api())}
  if(a==='administracion'&&window.ADMIN){return ADMIN.render(api())}
