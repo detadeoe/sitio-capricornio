@@ -1,15 +1,29 @@
 {
-"actualizado": "2026-12-25T05:57:01Z",
+"actualizado": "2026-12-25T13:42:13Z",
 "temas": [
 {
 "id": "minas",
 "nombre": "Minería",
 "items": [
 {
+"t": "Proyectos mineros en la región impulsan a Parral como centro estratégico de proveeduría",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPczVmSmVwaTN0ZDJuYms0RlJtbGNqcm1IajVFc2w2YndhdDNVSDNtVFc5NTJZdlU5Y294TW96VkQxRkpSSUtrY05lQTlwLUFSbFpDRVVuU2pLRnc4ZHg0UC1WYmdSc3dUbVRfVE82U3MyTXVRUXRndVNRWUVuVGd4eXFobGlNNEdtazktbXJaQWs4MC0yMnFCRTNWMXB3NzFOSGNmSW9fMVN1V1BycTBiT2k2MWtoR2VITjVQY3ZYb2JzbmtERkhhRXlZRHZVb1Y3?oc=5",
+"d": "2026-12-25T11:17:51Z",
+"o": 2
+},
+{
 "t": "Invertirían 585 millones de dólares para iniciar proyecto minero al norte de Durango",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV0lIRmljbU5DdVRGWmNwanQwNGxRUmx3WkVUUnF5eDZqNGVkNjVYUldVbmdvQ3Y2U19RT1BkdC1oLVpZSHpoeUNNaUxoclZ3QUpKYTJYUGk4MVY1eGhINXNsdGhsZnVud0UyWk41bjVUcWlNRTdyQk5WVUxQb09ETm5ONEJ4cFFYOGZndk1tcVNFdTA3QVlEeDZ4RjdfLXQzeHV6cmtWSmRjVGNYVTM3aHJtM2J0Q1J1MmFiYmREdW5sUTdtMEg5bHZwRUE?oc=5",
 "d": "2026-12-24T19:51:38Z",
+"o": 9
+},
+{
+"t": "Áncash: anuncian más inversión para proyecto minero Elida",
+"s": "Radio RSD",
+"u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY0FLWlhna0RlamJzV1ZLVXdIcjAzYzNSaWY1RU1JRVROOUw1QzdSeU5JSFdHWVF5Q1lIWGVDNW5ZaTA2SFBybUZIWDIxb05fU3p6Y3RVUExLZDFFbVYtVW9FbnRXWlVib3owZDVYOWdqdzI3UE9ISVhuam0xQjRmNTYxd0VOZmUzV19OZGRB?oc=5",
+"d": "2026-12-24T15:41:52Z",
 "o": 9
 },
 {
@@ -25,20 +39,6 @@
 "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMENVV3NjQWtjN0sxVEpwR08wNXNDTkh2RVplQW9Cc3lyYk1UbkpTclBHa1p3MGpWRElxZEEtZ3BjTFVrLU1oay1ZQTQzLTlXdFBRMU05U2RWY3pLWVJkUFc4TVdybERSVEpaMHRuclpieXVPd19CMWRNcm9UV1FSNWF5VTlsaG9yOWI1bzNWeE5PZXBzaWhIcFBQYjdUM3o3TUxCYy0yaVNwc19DbnhrcnQxbWRBbWZjcmhBOTVNOGtaYUV1cUZZSnJ3UGk5d0VuVHBQMHRBYnZnd1k?oc=5",
 "d": "2026-12-23T01:01:53Z",
 "o": 9
-},
-{
-"t": "Goldgroup intercepta 12,82 metros con 4,04 g/t de oro y busca ampliar la mineralización de la antigua mina San Francisco en México",
-"s": "Revista Digital Minera REDIMIN",
-"u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNeTlMNTFudHQ0VHhYTkdYRGpyRVFRR1A5RE8tdmROamNKX3d4MHJNcXNOUXlVWTJPZU94M2JZUHl6QWV5RW54TkdBdC0zQ0VuZFliVmNDblFyVUZ4Rng3dElZcXVqWGtCc29ueXlteDgxODc2Nmw3Vm9rV1BwOWhwNGdKLWhKZi1ZM2R3QllheFhuVjFvNi1wRzEtTl9QMUY4NlZ0RmVBYlZ6UlJtbXdJSmVKcE10VWs5SFBmV2VCdWZZRnJybTNmQmJFTE5oeVJPUno3eHk5SU1TYTU2VDh3ZFFDOTVic1RY?oc=5",
-"d": "2026-12-23T00:31:55Z",
-"o": 4
-},
-{
-"t": "Mercado Minerals completa los primeros 13 sondajes de su proyecto de plata y oro Zamora en México",
-"s": "Revista Digital Minera REDIMIN",
-"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQd2NMemh4Y2tQbHA3bHBOT282ZGk3b1g0TzZqZmJIdV9jZkhNNXg5OXp4QjFvZUllaFZXSGZyd0IzTHBUM0hVaFdvV2s5QktKeFVBMWpJWFpSQ0dER1ZYUDZwM3ZxaDJWcGJrMGp0M1FYcHFRNEcxcjdVM0lKdzA4SVpDTWJzckZGOXFjb0h3NnpGbHRQRWtNYzdBc0l4bmpJUGhhWVc1Vm5XdllnNU5xMzJZSjZCYzdDc3RaTA?oc=5",
-"d": "2026-12-22T14:08:18Z",
-"o": 2
 },
 {
 "t": "Concluye Kingsmen Resources estudios con drones en proyecto minero Las Coloradas a 30 km de Parral",
@@ -107,10 +107,24 @@
 "c": 1
 },
 {
+"t": "Rescatan un rehén estadounidense tras ataque insurgente a proyecto minero en Pakistán",
+"s": "LatinUS",
+"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGdXV1h1RXBTYUxHcV95NDBSMC04dzNTQjBVc3RjUXFlbmpDWmUtb1JEVll6bTZyQnV2R3BVVnExcXBVYmZOblBDdVhOcGN6bEUzV3M5X0RtMEFnTkNXaXZvM09NMWNSeXBfcDc4Z21wV2lHcmFRWklqVHFQRE5rTmdFWUdyYTRJVEFMQ3ZXUEFhcU1Uckhnbm5DazdCSURocXNCNnBTblJOdTRZeUJPNGRSTW00eFYyaWFRaUJwNTJneXdYM0RCeTctcHc?oc=5",
+"d": "2026-12-06T13:44:33Z",
+"o": 6
+},
+{
 "t": "Nuevo ataque a proyecto minero en Pakistán deja cinco muert0s y unos 24 rehenes",
 "s": "La Prensa de Coahuila",
 "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZXZXMkxHZmlYSWp0eUZJbmdyS0NnaUVMWGFuZng4b0drdElyN2RJM3luZV9HQVZvTUVOMW1aS1B0N0p4SWlZNHZhdG9CUHpsc01VX3I2NGtKMUFHWk1fN1pVTmVUQ1ltWnByZzE2a2N4Ujd1bHVrU3dWUnZnZmN6UWFVbWV2bXhBd19EZzQ0VE5MNmtvcElKMzVLQlVYV3A1cXdBYVR6aHZVeDBMWGlCY0I4ZHJUa2FERFVRSHM3QW40a2c?oc=5",
 "d": "2026-12-05T21:16:29Z",
+"o": 6
+},
+{
+"t": "Ataque a proyecto minero en Pakistán deja al menos cinco muertos y más de 20 rehenes",
+"s": "Agencia de Periodismo Investigativo",
+"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOU9xdEZJS0J1cGRjZm1yaEdUOWNLQ2c1QkI4MVlsUWotRjB2WDR0Zlp0ZFJ4eVB0REZxdVZUUEV1T2FIUDRsUG1zbzF6elVFaEh2TWcyUjQwTUoxcVZvMGJaMXpqam9TeGNUNHBkdjlFQmFqd0NfMFVaQ2NrYUg4RzE0WkhZV3VYLUFEUmh5ZEZXUFBMZ0ZrNGxxSUxNTHhaYlg0M19EVWRKd1VBNl9GV254eGxUMHNDWVQxZVRn?oc=5",
+"d": "2026-12-05T13:43:55Z",
 "o": 6
 },
 {
@@ -126,13 +140,6 @@
 "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMVdicC1teTZuNTJkSjlaQXhaRlFpdFZ2ejhFbEY1Z1N6bUZlSDdSb2c1dUJaR3JNV0o0eTVucm9EWmJJVDN3d2t4cVZzQ1o1WWhhd01FQXdXWmF0Rkc0TnA2aWduc01lZWZjdFptbTZnY2VubFMyY3psY3ZFN2ZCNWFBU2pTak5VWFVoUGVlMW9pYmNMSWhnOXlKMVU0LTFhdGFXUQ?oc=5",
 "d": "2026-12-04T20:17:06Z",
 "o": 4
-},
-{
-"t": "Tribunal Constitucional ratifica sentencia que ordenó detener exploración minera en la Cordillera Septentrional",
-"s": "Acento",
-"u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUkJpMFI4QUNZUzU5aE5ENDFCTUpzWjgxVWpfbWQwcENLM05SUUIwMXRIYW81WG5WTjB6cXUwa0s2WFJLd1JKY0ZpeHpVbXV6SVNWdm1pdFpsNUxDUzJ3bGJhYURGdEtreXpIUzJGUk4xX1NOU29YblZiVXBCMWpFQlBBRUUydGhZMUNQazFPa1cwMzZaM2pMOTBSM1FjMjhFNVhrZHdnX3M1dHluQ3FCUFJBeldZeVE3Ylo4c3FLOHYxbUxTZng4a2hvbUZYcGRjdmdpTlZFWTc4NUduMFZjbW5ubjJUUkhMcU9V0gHrAUFVX3lxTFBSQmkwUjhBQ1lTNTloTkQ0MUJNSnNaODFVal9tZDBwQ0szTlJRQjAxdEhhbzVYblZOMHpxdTBrSzZYUkt3UkpjRml4elVtdXpJU1Z2bWl0Wmw1TENTMndsYmFhREZ0S2t5ekhTMkZSTjFfU05Tb1huVmJVcEIxakVCUEFFRTJ0aFkxQ1BrMU9rVzAzNlozakw5MFIzUWMyOEU1WGtkd2dfczV0eW5DcUJQUkF6V1l5UTdiWjhzcUs4djFtTFNmeDhraG9tRlhwZGN2Z2lOVkVZNzg1R24wVmNtbm5uMlRSSExxT1U?oc=5",
-"d": "2026-12-04T08:00:00Z",
-"o": 3
 }
 ]
 },
@@ -212,13 +219,6 @@
 "o": 4
 },
 {
-"t": "Motociclista sufre accidente cuando intentaba ingresar al Parque Industrial FINSA",
-"s": "RCG Media",
-"u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjY4VnJaM2d4bDVSdXNreU13REtXRXl3NTFZcURsLUF0OVlTM0tFTnpuTWhPOGpwclk5QlhEQVpQdFBsczVFZkJBc1Zidlc0NFhVZ2ZmbENsdkZlclhtSUYwVDdSWkI2cExfTzVPRl9admRhOGs1anUtQUw1ajRtdHZkM04wZ3lNaURicldaRWV1VG9QcXBtd2Z3S251UE96ZVdXag?oc=5",
-"d": "2026-12-17T14:06:01Z",
-"o": 4
-},
-{
 "t": "Empresas suizas en México cierran con nuevas inversiones: SwissCham",
 "s": "La Crónica de Hoy",
 "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSzZVRkMxaG4xREhiNmZ4SW92NnZ5TDRJbkdPb1ByNzRtaElzbElQRGlNVk5CYXh4Ynp6aHJQTF9iaDl1TWZLeEt5dXNOdFRfWnRtdjNMTk9vYjNLZUJ4akdhcW92WGtoNXlTT2NBSTEzN0RpUGFIcEdkaDJaMG9DZ1hvWTNIbDUySkRIRDY4LTFSbnVaa3dNZHhhSXJ6VGpLTDRjdmIxZTVGbG4xaGxpcnJqS20?oc=5",
@@ -252,13 +252,6 @@
 "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWDM2VHQwWmQzeUQzdzBfckhmV0JNTVZGLU1ORWhmbUFINk90OHpqTEV1TVlLSHpoRFRwVDd3cERiXzJqcVBXdm53Q1lXYnFQZ0I1RmpPQ2xEa21hOHdHZUVLYTlPYTUtTGZib1dTdmhKQzJQVjdQVjRWNzJlTkRlXzVsem15alk4Ujdvc0hpSHAwZ1JoY0NyQlZzenA?oc=5",
 "d": "2026-12-15T22:46:18Z",
 "o": 6
-},
-{
-"t": "EVCO Plastics invierte 6 millones de dólares en nueva planta de ensamble y manufactura por contrato en Guadalupe, Nuevo León",
-"s": "Tu Interfaz de Negocios",
-"u": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOT0RPQkdpNXRjTlgzaFNGVjVSVDQzdWJSQVZrcVl5UVp1OG96Z3lXajR2SGdiWW9KRWlMWWdMM0pWUXBmS1N2U2REV1NrVU85cmxoX2dCRDFKQU1yYUdwSDlRVzBTVkxJdElYa0FmT0l4dE4yUDFJS21sdlk3V3VtNldkYVJvT0NFUkwtQVdlRGVtZ0J6SGxYamR6NEVWNmRkcFFhUWlaWkwyMUV5YmtnM2JsYWROZ1RlR29nbGlGcFoyeng5VG9NWDlWM1FJTXdZUEdTdlMxdzdPLXF0RWJwbkRwcTRMcy1mTTZ2dGJNUGhRdm4tOUFF?oc=5",
-"d": "2026-12-15T22:23:53Z",
-"o": 10
 },
 {
 "t": "EVCO Plastics invierte 6 millones de dólares en nueva planta en Nuevo León",
@@ -333,6 +326,13 @@
 "o": 4
 },
 {
+"t": "Fugas y baches agravan la crisis del Parque Industrial Bruno Pagliai en Veracruz - Diario de Xalapa",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUFRXNDdhbVM5UXdpU2FLT1VhTkk3bmFINXM0NkpVaUVWMzByZ2lpXzJBWm5pY1JwZkYwcU1tRUpieERoVUU1N1JXckowdnN1NW56WXVJTFA4eDVVMTJrU3dYNzRERUJ6TGNkZnkwWmZlUVJXT0NYYXZJMW1iUkEwMlNiWlI5eG14am9Sa2pILWo2bEhhcVpoTVAtUU9USDNJUzMwSHJuMjhYUTZNdHkwdXNjNWNJSHczTHJuMTNMSnZFU0V0cU1DOA?oc=5",
+"d": "2026-12-11T08:00:00Z",
+"o": 4
+},
+{
 "t": "Incendio consume tres bodegas de parque industrial en Edomex",
 "s": "gamavisión",
 "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU05JTzVDM3JkZTVRem1pMENYTGw4WmNFRjBiZGlDUkhlX00zSGxZLTA0SzZFZWkxeUpfbEkyTE9KODJJS1VDckpiTnpkT2RUT2JVVkYzZTRQMTdOVlBxdVRQbTNYRC1sRklxeTA0WXczX29abWFFZGJidnI2Sk90TjYta2NGaWNyRDFJNmpfMzFQVElWMWc0?oc=5",
@@ -352,6 +352,13 @@
 "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNk9OS2xHcHREN1dmVXhLUmh3N2FsUmkzUW40azJIUVBKY1Z5ZU80SDF2OXIyUzFuWVpKUUZqZXZxSmRWRmN5UmNaOTRzMnVxSzhWV3V0UmRhVXhiZTlaZFk4ME9OUllWMEtVR19tekd6ZGxGZ21CX3g4R3NDS1dMYThWa0hvTFhDRmhoRFpGa2ZCYndVdHRrX2dhM0VLcWpOeGtnTjFTSEYwZDdhUW1VT3k5aWZESDFUaWFuWGRQZUdPN3M5eXh4dTIwaThLNm5B?oc=5",
 "d": "2026-12-10T08:00:00Z",
 "o": 8
+},
+{
+"t": "Incendio en bodegas del parque industrial de San Bartolomé Coatepec, Huixquilucan fue controlado",
+"s": "Infobae",
+"u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUVFDVUZwbzJuQm9UVmpVQjhFRW5CanFJeDdWMXR1YjFkdloyaC1rQmlZaE9DZ3dGWUtsRHBFak14V3ppVTZtRU5KZTljSExFMHBfTDBwZnpzTmItWG5uSEN5MkRLdzctb2RPSmtLendSODZFbXE5OG5EZTFhcjBnbDM3UWJfUTBGU25JNHZXeV9NR1cwYWF2WTUzQTJUdGFRTzhNLVhveHhQbWxNbFp2amVjdWZGNGtIcDh3YktMZjN6ODhiUk5EcVFFOGM0ZzlGUUhTMdIB7wFBVV95cUxNTkNTZk1kQzRzYmJaRHhzZnVnOWVBTjNDUV9oWUkwR1l5SE1rR1U4dnJwM1dGTlFBRWttbjhxU3RESDdnWENqTEU1RUN6TTdHZnJKbE5IWkMtVFZ1RkxGVUh1Umw1aHhQTGRIOFByMllyZlZ6eWVLdVREeFVYS0VXem95eWxMVkZ6SFctN1QzVy03SGg0X24xbTJzZzBxeDBqWlBsOVc1M1NabGowNlJZa1ZHVUUzdldwZUtBZGl3R2E3aHNNZjIyYXR3MkNBVk9rZUVJQkF1RkFFSlo0emdpNTdTMkN0QnZ5R1BLU2dFNA?oc=5",
+"d": "2026-12-10T08:00:00Z",
+"o": 4
 }
 ]
 },
@@ -360,25 +367,11 @@
 "nombre": "Acero",
 "items": [
 {
-"t": "Anuncia Grupo México inversión de 370 MDD",
-"s": "La Prensa de Coahuila",
-"u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZlJ4MjhMTHo5UnVzWldDNWxTdlh5UmZ5RmdKQklpelBSeEtDWkJoQUdwMmFoUnVoSEJVcVhNa0tHXzVOY0Z0djdmVWxpU3doU3ZxNTgwVmJucWhZd29hMkVrd0xINlRGS1F4azlKd2FLem5aa0lpYUdtM0xSOEp4NmQ5UnNLMUFkeUcwS1pMQXU?oc=5",
-"d": "2026-12-24T05:36:00Z",
-"o": 3
-},
-{
 "t": "Las 10 inversiones empresariales más grandes de México en 2026",
 "s": "MexicoIndustry",
 "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZkNRenRMTWZjeWtLWGhiRGoxSXlJUVdGQWozeTZDaUo0eEgzQmJTODFPMzRHZk1jbFF0dlpGeUlRa3ltYUFDcGVPLWFpNG0yMURmSk5sanVKY201M1gyTzdFRW9xY1p5TlJscTZDbVhSc0dLR1pnVkpkaENSYWdjNlJsMWxKcER1ajAxRzRmZ0tJaDhSNWo5UlYyT1d3UQ?oc=5",
 "d": "2026-12-22T14:30:00Z",
 "o": 3
-},
-{
-"t": "México más allá del nearshoring: empresas nacionales protagonizan 42 proyectos de inversión en 2026",
-"s": "MexicoIndustry",
-"u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPM1N0a0wtc0FlSEFVUWk5V3lkTDdIZ1RoX2lkbE1ycUFZakFqR3YweXo1ZFY0NlhCMTd5NV9fdEc2aGQ0aXc1Y0x6NDNaUDI3UExPcFN1ak1lR0F2NDNjdTYxT0UwdHhkbTVRVUNaZVY5Mm1NN3ZLU3dPSnBSRFgtUlhrZEhwSGZZUU1DbFByQUNodEpIQ3dhcW83cF9wbElFbE5QSVpONi0xTTJjaVJWa05IT2Y0YXE4VE5NbV9vd2VrVl8zRGVMeHVWcTc4UQ?oc=5",
-"d": "2026-12-21T14:30:00Z",
-"o": 4
 },
 {
 "t": "Ven viable plan de Afirme y Cargill para reactivar AHMSA",
@@ -596,6 +589,14 @@
 "o": 4
 },
 {
+"t": "Olinia podría fabricarse en Aguascalientes: VinFast proyecta 1,000 empleos directos en su nueva planta",
+"s": "LJA.MX",
+"u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbUFkd3c4WmlaclRqZF8zSzFMTm9yYUViVGNMYnlXd05wTlVnRGhyNFA3UnJoa2c4UGRoUjlod3dXTHFkY2JCN3ppNllSWmNSWFVHamd4am42V1E2ZWFzbUhoMm1nbU5QWEdCbkJWRjNHblVCYnZGVFBhUGNpN2hoVC1yaDRFdEtQQVpobWFrVlRWTUROR0hkOVItRFlXUW9rNm1Gc3U1VEZFU290MW5SbkxsMFVNSEk4SXpoekF2S1RUbWNLUm5j?oc=5",
+"d": "2026-12-21T20:31:47Z",
+"o": 5,
+"c": 1
+},
+{
 "t": "De Asiaway a BMW: San Luis Potosí fortalece su industria con casi 10 mil mdd en inversiones",
 "s": "Potosinoticias.com",
 "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWm9Ya05KaHJ2QXBYckpfaGtySnhmdGlNQjFDWUplbXZOUE10ZzkzNjNZTXB4anhab1J1UF9QVXExNG9kWGdaQTlERjJER1BKYjhjOHI4LUgwZDRuVzllR0txemRQSnRLYUFZRnZSQTRkRFdtWXR2NnNzcnJoT3J6aTg1VkVFam1SQ0J0SWNtcUV2b0lJYW5rTFd6ZHBGcG5wQmJlcjhKQmdtaUI0NGR5VmRGZjBXM2oxV2dPZDFmckpSOEh0NVVhUg?oc=5",
@@ -617,13 +618,6 @@
 "d": "2026-12-21T11:55:00Z",
 "o": 4,
 "c": 1
-},
-{
-"t": "Empresa coreana anunciará inversión en Matehuala en SLP: ¿Qué ventajas ofrece la región?",
-"s": "Líder Empresarial",
-"u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNczJuLVhyMC11cGllZUZtX3pRTXNTTEJSWUJDS3ZSalpidlVnU3BmTHcyY1ZFTC1uQTBjbGwtLVpkMmY5WFZ4N1kxX0tiYlZxNElQelpGSXhieXlwamFjM2ZjMXBZZ2tBckgtRzNmMUZhOXAxOFlDUjV6Y2hMNXB0dTM3Q1JIYzdUelhFYk5SQlY2S09VSmszWkRKS3pnQlVnN1NKN2QxckR2bl92SDd0UHFTdWc3ZXBudGVN0gHAAUFVX3lxTFBkSGx3QUMyYVNXTVRpVExTT092cGpSNmNxNi10WlQ0UUF6ZzFCczVWT2FQMU5OM2YyN196ME55MnZsZlh2N2VydjJLMjBWQ1FnN1BtcEdKWTYtWlQ1TGdaT2dCZTE2THhxYzNlLW1TNmRvcXp4YnYydWgtdlN0NUhSa01xSGNvbWpTVk50TUhJLURvem40RTZza2VCSHYyYWdaMDR1ZjhXcDVIQkNMR1NHNTNveDZIckwtek13MXZSbQ?oc=5",
-"d": "2026-12-16T17:20:46Z",
-"o": 3
 },
 {
 "t": "Empresa surcoreana HS Hyosung invertirá 60 millones de dólares en San Luis Potosí",
