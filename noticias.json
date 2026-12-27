@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-27T13:11:43Z",
+"actualizado": "2026-12-27T22:14:12Z",
 "temas": [
 {
 "id": "minas",
@@ -41,6 +41,13 @@
 "o": 9
 },
 {
+"t": "Tren Lima-Chosica inicia operaciones este martes 29 de diciembre: Así serán sus primeros recorridos",
+"s": "Infobae",
+"u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVzVsRXA1czRFRFlTRWowVzdqM3FmaGQtZDI2SVBTa29NUUZDalI2bW1PSHV6UDlWbVBOZmFtWkNJeEotQkt2TWVNV3c5YnFwNUk1Zk5lTFFGUjVSMHNfay1qNHk4d29VcTRxZVNUZVhaV01qcWNNcGU5Y1djYTdfcl9hd1JMb19nWkdOR3RQR2t6ZXZWV1drbk01NHU5eXlmUHlBRlpnZUZOMEJfY0VRQmJzX1BJd29DUm5kZ3VHcDVJNTQ1NWxTb1ViSkhSbmxicTV4M0FR0gHwAUFVX3lxTE92X19VVTdGZTNuWTVLNWFtMlFfUmN4dUpHUVpPbHdyRUFseGlNamlQVkpZUFNtM2Jyai1FTFdGRFZtMDNxOVBQSjBNVnZBMkRhWmZONlpCX0NjZDViakFfVDhWM2RSZjdtNEc2ZmU3MWhXSVZYdy1BU2R4aVhuOHBSUk44eG9fcHVVQUhKc0hnMndXZ2lDVjlyQ25zY3dxaG9sQ0hfUVlYLUFEWjUxQXZLMmJkTDczOHZ4ejFnLTVrOFE3MEpKMXkxa1ZaSnRUMndQNzRiWERhM05pN0lMTUJMQ1FBcGRWNTFBbkY0STZaSQ?oc=5",
+"d": "2026-12-22T20:03:00Z",
+"o": 3
+},
+{
 "t": "Concluye Kingsmen Resources estudios con drones en proyecto minero Las Coloradas a 30 km de Parral",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNHQ4Tjh3SzQxUEc3ZzJnMkFVcEwxclRDV0g2ZkltaHlKelhyV1ZRVzdTT1JwdGhzRjRaRkdNZldZVzQ4cVdCZ01kc2VteFhUWTRmcFdGUUtEVFFEN0pqZEJDbGYxSzNfMFBRUWZEQ2pIX2ZFUnVZajIzQzhjMEtIR0JuMGdZaWVJQUFnSV9xR3ZnN1A5Ykt4RVVMN0JPaUVMLUZtM0FhTVVyNmxBRllTZ2xsU081d294c2h5WjRGclRmVHg5dllUNC1IZ2duUzFXczIzV2pFb3RVMGFTOG1Z?oc=5",
@@ -63,13 +70,6 @@
 "c": 1
 },
 {
-"t": "McEwen Mining invierte US$45 millones en construcción de mina El Gallo en Sinaloa",
-"s": "Minería en Línea",
-"u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRnVtZzI0SGdYdDFIYy1fMTBXMUNqWEhvOS03Qi1OakJ5eFF4anBYbnVMM0JGSk1uQWthOVV4S2ltNVBnVFZ0M3ZrOE5mLTN5M2p5a2FSUG90bFdPek4wN0NFdWVnN24yQnhrMWsydUJoNWhlTEpPd081UXpoRzU4OWRLa25nS3hnaXRzWWh0Vy04QUxnM0FIUm1td2JNUGNFcEtJOWFZWThnb1JXVnFad3BQajA4bms?oc=5",
-"d": "2026-12-15T02:26:36Z",
-"o": 7
-},
-{
 "t": "Día histórico para Zacatecas, Inicia operaciones el Sistema Integrado de Transporte Platabús",
 "s": "Gobierno del Estado de Zacatecas",
 "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQekllVFJMbEU4bUhndUs3dWJZcjRPVmJBaEdYMV96Y2ttblJqSG9JdEJhaXdoZGZBVHNmMTBZRnUwcEw0cnVqRU5Bbzh3VlFmOXlHcnh5WU5UZUpPYk1SWmZqVm1kTlh5eTZOT3RyQm9BZlFvUjFwa0M1N3FDRVFJRk9yVzhyOWkybzZqOTREc3pWTkRhQVM3QTUzQmVNUEdDSk1DYmhPUzJUMnpxd3FhRU8xWjlNZ1hRNmNrZ1BB?oc=5",
@@ -82,6 +82,13 @@
 "s": "La Opinión",
 "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM3JQbEtXeEhmMV9Fbzc0bnlka21VcU8zdURBTkFadVdLeDhENGtOeG1uT2FYWmw5ZFNQQjJZTHBybXc0Y1ZPM2RQdmdMR3kycVlKSlE3X210amE1ajRuQlM2VThqMElZSmxoNVB2a1hqY3FKcnVNWjJnUW13bWxHUW9ha242Z0RmQ0ExeEpja2ZBT2Y0VFJLNWlwSjhtYnlyM2lwcWl5VktQWmJ2VVRCdlFkV2lqTVNRUzRqTG9PaTVMQkVqN1R5LQ?oc=5",
 "d": "2026-12-11T08:00:00Z",
+"o": 6
+},
+{
+"t": "MOL encargará nuevo granelero Capesize para apoyar transporte de hierro desde proyecto minero en Guinea",
+"s": "PortalPortuario",
+"u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMlR2YU1rMllWUEpwNE5JeWpYaHV6QkRNZVZ1NTRablN4SEhnZDNwM2JYZmFHY2dvbFRuVnRZRklUZjRwNTFUVjYya3FfZHhSVk11RC1aVG1BdVRsSWdqSW9rdkpfc2VGVXlZY2t0UWl1VTl3OVhlWm9RT3N6c1lfVi1KSS1zRDdKOF9DVjJrU3I4YWNLN003Q0xXVndQcWE0RTFVeERXa1RzdmZQZ09NVUR4YUgyTnVHVGJENUZKajZKN3Jxd0RWaDhPRQ?oc=5",
+"d": "2026-12-08T08:00:00Z",
 "o": 6
 },
 {
@@ -120,18 +127,19 @@
 "o": 7
 },
 {
-"t": "Consolida Gobierno de Hidalgo el Parque Industrial Tepeapulco Para Abrir Espacios Para La Atracción de Nuevas Empresas",
-"s": "Diario Noti7",
-"u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9NSEJ6Y1Z2T1k2YTA4S19Na2YzaVo4aWh0dUUwRmg1VzhUNzFTVXNVcVRfN01EQmotZEd4X0F5dWZTdHRhVU1NR3l1QXc2RUxCaGc?oc=5",
-"d": "2026-12-23T21:04:32Z",
-"o": 4
-},
-{
 "t": "Queda en el limbo la guardería del Parque Industrial Santa María",
 "s": "El Diario de Coahuila",
 "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUU5Xc0ZYRHplc1hOdzZyVGxnb2RCdHFyS1VzNVM1M1hDY2dDekNDMVRrMWZvSXpDbmd5QnVaRTVvR1I4LWJTVlN6cDhRNmFYM1UyV01HUEZLd09QZ3VlMi1CRUF2M2RXZGpxaU9JekRsQl9meWh1b29VNkJWRWhoZHVnNVZpWFE5T1NLMFhyZGdSWlhBMU1MTGoxZDdJV3V6aHJtaTFQNUlqMUpxdTA0?oc=5",
 "d": "2026-12-21T21:33:59Z",
 "o": 4
+},
+{
+"t": "Olinia podría fabricarse en Aguascalientes: VinFast proyecta 1,000 empleos directos en su nueva planta",
+"s": "LJA.MX",
+"u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbUFkd3c4WmlaclRqZF8zSzFMTm9yYUViVGNMYnlXd05wTlVnRGhyNFA3UnJoa2c4UGRoUjlod3dXTHFkY2JCN3ppNllSWmNSWFVHamd4am42V1E2ZWFzbUhoMm1nbU5QWEdCbkJWRjNHblVCYnZGVFBhUGNpN2hoVC1yaDRFdEtQQVpobWFrVlRWTUROR0hkOVItRFlXUW9rNm1Gc3U1VEZFU290MW5SbkxsMFVNSEk4SXpoekF2S1RUbWNLUm5j?oc=5",
+"d": "2026-12-21T20:31:47Z",
+"o": 5,
+"c": 1
 },
 {
 "t": "Toluca suma 500 empleos proyectados con la nueva planta de Hubbell",
@@ -149,7 +157,7 @@
 },
 {
 "t": "Doctor Simi va por EU: invierte mil mdp en nueva planta para triplicar medicamentos",
-"s": "24-horas",
+"s": "24-horas.mx",
 "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSlFyYkxBZnoxNEpFNXRIdzhqX1M0MlFxYXM4UXM2amJIY3ZrMFNGY3NvTWVwSldSSXpjUGgzc3VhNFluWDB6Z1FPUHNMRGZ0YWpOeXlVckk2ZThvaFF1QUJoRzZYWWVFZkdPeUczRDJ3Szd5MFA2dl81S1RHYW1TQ2oyemJ4SFpleWdoVDdkMmwwS0c1MXROVjdDQWpUWUhJNC1Oc1hmS1Vub3RpbjdtTlVn?oc=5",
 "d": "2026-12-18T11:05:00Z",
 "o": 7
@@ -162,10 +170,10 @@
 "o": 4
 },
 {
-"t": "Laboratorios Best invertirá 1,000 millones de pesos en nueva planta para surtir a Farmacias del Dr. Simi y exportar en EU",
-"s": "El Economista",
-"u": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNZXdzOHI4ZGUza0MzMjhzRXhjOWZaOF8zWFJxVklkMV9LaEU1cUIwTWpfNEo4SkVrRENqdkdUMjRDNS1tQWQtRFhLZ3RuTFZIRkdYenpxMzQ5WGJkTHNBMXhwTUV6MDlmbXk0dW9JeTV6XzJnU0xfdHBXQlNaTmRzc05ITVNaMFQ2WjhfTmlUZXV3S0I1V0pXQjZnMWQ5eWdpWjRuQUhaVlZhaDdnLXpWRVU0cDg4RENVSlBLV3BlVUI5dFEzYTVRclBOSS1VZ25zM0xjWmZrM0ZCTmxFdFQ2SGxYWVREcmRPUFlJN3NHTkppUdIB9wFBVV95cUxOTFc5ZnFOdGlNV1E5bFQtdEo5OUNzMjBwSnBvWV9BY1hYbHdEZzFYWXNNZXdDal9zNFI4MUk3YmMxZVlhdnhlLXFnZ0xVRktTSFRXc1FFSGRJdG9zcDA3NzVFNDE5SC1KYzdtUHBGeGtYM0pOOVhtdmszSnVnUHpjNTY2UzVndkR0ZDJxNWVEMTZaY0ZMSXFiNXVXMWtnZmVORk5rN0prTDQyamxZNUJJZ2ZNUEhSQ01jMVFMbmhpRDZ5dU5NNjN4WkVneDhDMk9hTkc4WTQxa0ctUzBWN2s2N0RTdFhjelVzQ3lXTlJ1bnVDVVpIa0tN?oc=5",
-"d": "2026-12-18T00:17:54Z",
+"t": "Nueva planta tratadora en el sur de Hermosillo podría ampliar el aprovechamiento de aguas residuales",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQV3R1TGMtM2o3aXlsZ3pxVFF5bXdnQ09OX20xVWZfRVNmNXczM09xT0xveHRPUllFWTFBQnZOQ3JQS3pCenJRVVFYV01SNmlMTXJtT0djeHF5QW9qbGdPRURnMXBOMlkweXFYZFpwSUdKOVh4dFRtNVlxTGlmYTVOYVFTOWwyb3Y0dzBWVGlqSHRvOG9sNVJCVElUeHM4b183TmJaQkNNd3B6WXloT21tNDlEZ2J6Q3NYelZnakZSMEV5RzdnYUFaeWdTUy0tcE11bzg5TTBCVUI3Q0c5VDBFdWJKYmVOUkk?oc=5",
+"d": "2026-12-18T00:59:44Z",
 "o": 7
 },
 {
@@ -176,9 +184,9 @@
 "o": 4
 },
 {
-"t": "Nueva planta tratadora en el sur de Hermosillo podría ampliar el aprovechamiento de aguas residuales",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQV3R1TGMtM2o3aXlsZ3pxVFF5bXdnQ09OX20xVWZfRVNmNXczM09xT0xveHRPUllFWTFBQnZOQ3JQS3pCenJRVVFYV01SNmlMTXJtT0djeHF5QW9qbGdPRURnMXBOMlkweXFYZFpwSUdKOVh4dFRtNVlxTGlmYTVOYVFTOWwyb3Y0dzBWVGlqSHRvOG9sNVJCVElUeHM4b183TmJaQkNNd3B6WXloT21tNDlEZ2J6Q3NYelZnakZSMEV5RzdnYUFaeWdTUy0tcE11bzg5TTBCVUI3Q0c5VDBFdWJKYmVOUkk?oc=5",
+"t": "Laboratorios Best invertirá 1,000 millones de pesos en nueva planta para surtir a Farmacias del Dr. Simi y exportar en EU",
+"s": "El Economista",
+"u": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNZXdzOHI4ZGUza0MzMjhzRXhjOWZaOF8zWFJxVklkMV9LaEU1cUIwTWpfNEo4SkVrRENqdkdUMjRDNS1tQWQtRFhLZ3RuTFZIRkdYenpxMzQ5WGJkTHNBMXhwTUV6MDlmbXk0dW9JeTV6XzJnU0xfdHBXQlNaTmRzc05ITVNaMFQ2WjhfTmlUZXV3S0I1V0pXQjZnMWQ5eWdpWjRuQUhaVlZhaDdnLXpWRVU0cDg4RENVSlBLV3BlVUI5dFEzYTVRclBOSS1VZ25zM0xjWmZrM0ZCTmxFdFQ2SGxYWVREcmRPUFlJN3NHTkppUdIB9wFBVV95cUxOTFc5ZnFOdGlNV1E5bFQtdEo5OUNzMjBwSnBvWV9BY1hYbHdEZzFYWXNNZXdDal9zNFI4MUk3YmMxZVlhdnhlLXFnZ0xVRktTSFRXc1FFSGRJdG9zcDA3NzVFNDE5SC1KYzdtUHBGeGtYM0pOOVhtdmszSnVnUHpjNTY2UzVndkR0ZDJxNWVEMTZaY0ZMSXFiNXVXMWtnZmVORk5rN0prTDQyamxZNUJJZ2ZNUEhSQ01jMVFMbmhpRDZ5dU5NNjN4WkVneDhDMk9hTkc4WTQxa0ctUzBWN2s2N0RTdFhjelVzQ3lXTlJ1bnVDVVpIa0tN?oc=5",
 "d": "2026-12-17T08:00:00Z",
 "o": 7
 },
@@ -243,14 +251,7 @@
 "t": "Mujer lesionada en choque frontal en el Nuevo Parque Industrial",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUEtVVTBPRFl2bS04a3RHdkxmR2Q4RHU5Uk1oVkREaE42LUNmeGtHaTVBVmIzTXZSdl96SU8wVFVDNjF4T3RpTHZ3eDkxQmlhT1pxaTlla1YzVXp2azNCNkR4TGxpSW1MdlBEeURqWmhaam9mVEVGNlRlalZYY0tZdy1YT29nUXdFLTJra1dzSENuSk1jcXRPMGxOcXM0bGdpR1phOW1Mbkc1U2hSV1AxLVRYbkpPdnJjRTBoQmlsaw?oc=5",
-"d": "2026-12-13T08:00:00Z",
-"o": 4
-},
-{
-"t": "Seguridad Pública recupera unidades robadas en parque industrial de Hidalgo",
-"s": "Criterio Hidalgo",
-"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeVlvTDNLSkdUb3NaSkdTTGpBckt2TXJNTjJYY0FOME5PYXVRZWhucTFxc3B5T2wyNFRVaWt4MVdWbGVDTV9HckxXWEFnUWI0MWJOeXNyTEstQkl4eHlXRmVKUkNLNnkwRzlXQmZ4RVpxMGJoMUxjZl96R0t2bkpJUjhRRUNDYVY1TWpORDBLTkk5cU1GR3ZpSGxvcUFWSjVFYXdhVEU1X3B2bnlUZTB4bDViSFFiZnRXWVZQSQ?oc=5",
-"d": "2026-12-11T21:57:32Z",
+"d": "2026-12-13T17:16:10Z",
 "o": 4
 },
 {
@@ -279,6 +280,13 @@
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUFRXNDdhbVM5UXdpU2FLT1VhTkk3bmFINXM0NkpVaUVWMzByZ2lpXzJBWm5pY1JwZkYwcU1tRUpieERoVUU1N1JXckowdnN1NW56WXVJTFA4eDVVMTJrU3dYNzRERUJ6TGNkZnkwWmZlUVJXT0NYYXZJMW1iUkEwMlNiWlI5eG14am9Sa2pILWo2bEhhcVpoTVAtUU9USDNJUzMwSHJuMjhYUTZNdHkwdXNjNWNJSHczTHJuMTNMSnZFU0V0cU1DOA?oc=5",
 "d": "2026-12-11T08:00:00Z",
+"o": 4
+},
+{
+"t": "Seguridad Pública recupera unidades robadas en parque industrial de Hidalgo",
+"s": "Criterio Hidalgo",
+"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeVlvTDNLSkdUb3NaSkdTTGpBckt2TXJNTjJYY0FOME5PYXVRZWhucTFxc3B5T2wyNFRVaWt4MVdWbGVDTV9HckxXWEFnUWI0MWJOeXNyTEstQkl4eHlXRmVKUkNLNnkwRzlXQmZ4RVpxMGJoMUxjZl96R0t2bkpJUjhRRUNDYVY1TWpORDBLTkk5cU1GR3ZpSGxvcUFWSjVFYXdhVEU1X3B2bnlUZTB4bDViSFFiZnRXWVZQSQ?oc=5",
+"d": "2026-12-11T06:05:34Z",
 "o": 4
 },
 {
@@ -347,7 +355,7 @@
 "t": "Invertirá DeAcero 1,200 mdd",
 "s": "Periodismo digital",
 "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9sbG1odVhEd1VXVXg5QWF5eVNndGdfYnlqcXdEUkxLYkVaTEh1MEV6TjZxaVZMdVp2QnpXRVFaLXBEMnFBWWZQUWNnMFlpR0Ywbi1rWUNZbXY4a3l2SnhhSWR3cVM1MTZ3TGc?oc=5",
-"d": "2026-12-10T08:00:00Z",
+"d": "2026-12-10T23:55:47Z",
 "o": 4
 },
 {
@@ -363,6 +371,13 @@
 "id": "licitaciones",
 "nombre": "Licitaciones",
 "items": [
+{
+"t": "Arranca construcción de planta desalinizadora de Frontera en enero de 2027",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdkE5b1M5LXhLamk1MURWcmhoOFBYamdVSmY2MHBCaTRnckUybFVMSW84NVBSZGlvNVUwbXZ3YlRUSVRLWlUyTnNrel9kQjJRTThxR1VicFFBYzBkMENTbktwajZ2U0VaZXVnSnpRQTZsaV8wWXhNTmFYZHpaMHQ4SUZ6dE5lNEw5akVLSGluUTRXb0ZNcHUxRXJ2WnJPUHFTOUFlekM2anJRdTRoZUJUOHAtZW4xUHNpTTI4OTY5ZEpYNHR3bGc?oc=5",
+"d": "2026-12-27T13:11:59Z",
+"o": 3
+},
 {
 "t": "CFE pone en riesgos generación de energía limpia: solo asigna 12 de 67 contratos mixtos",
 "s": "Infobae",
@@ -466,6 +481,14 @@
 "id": "bajio",
 "nombre": "Bajío",
 "items": [
+{
+"t": "VinFast acuerda la compra de planta automotriz en Aguascalientes por 370 millones de dólares mediante crédito sindicado",
+"s": "Dossier Político",
+"u": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQTkRocmVma0drYm5qYmlXUGNJRUJGS1o4QmZFRndVMWctUUZHTWdEOHhXVmJUYVlXUDlzU0dxdnROVmlXUk1CZWFmYUV0UENNN3BJWnR6WXdudGRZbEFrNGI3ODdBQ21xMk5ibVJHbFlScVJFZGpiZU80YVI2OG45eXlsazMyYTJEVW5USDQtUTRFT2ZRSHdxN1dQRmgyODROeDV6U19RVi1VM3pFdWFhcXB1eUR4d0ZESWJWeVBKVlV0cnpWUWhiOWNjZnAyLUtSYnMtY3Y4N2NBUWxZZmkyTF9zMmdWcF9Jb3htZ0hJM2w?oc=5",
+"d": "2026-12-27T13:36:19Z",
+"o": 3,
+"c": 1
+},
 {
 "t": "Accidente cerca del Parque Industrial Opción en San José de Iturbide deja un muerto y 3 heridos",
 "s": "Periódico Correo",
