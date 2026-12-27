@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-27T05:41:08Z",
+"actualizado": "2026-12-27T13:11:43Z",
 "temas": [
 {
 "id": "minas",
@@ -27,6 +27,13 @@
 "o": 9
 },
 {
+"t": "Avanza nuevo proyecto minero para zona centro-sur",
+"s": "Voz en Red",
+"u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9LV0hGQ19BanhLRzAwRzlwRXZCTmZMX2cydDZCbURwQ3Q2cTEwT09HbUtxTTgwOFVPNU40S05VRXp6QVdWUVFuOTJRMldNS0VfSjlXb09CQkVVMFNf?oc=5",
+"d": "2026-12-24T17:03:34Z",
+"o": 6
+},
+{
 "t": "“Urge reactivar la economía de Parral”: plantea alcalde respaldar el proyecto minero Las Coloradas",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMENVV3NjQWtjN0sxVEpwR08wNXNDTkh2RVplQW9Cc3lyYk1UbkpTclBHa1p3MGpWRElxZEEtZ3BjTFVrLU1oay1ZQTQzLTlXdFBRMU05U2RWY3pLWVJkUFc4TVdybERSVEpaMHRuclpieXVPd19CMWRNcm9UV1FSNWF5VTlsaG9yOWI1bzNWeE5PZXBzaWhIcFBQYjdUM3o3TUxCYy0yaVNwc19DbnhrcnQxbWRBbWZjcmhBOTVNOGtaYUV1cUZZSnJ3UGk5d0VuVHBQMHRBYnZnd1k?oc=5",
@@ -37,7 +44,7 @@
 "t": "Concluye Kingsmen Resources estudios con drones en proyecto minero Las Coloradas a 30 km de Parral",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNHQ4Tjh3SzQxUEc3ZzJnMkFVcEwxclRDV0g2ZkltaHlKelhyV1ZRVzdTT1JwdGhzRjRaRkdNZldZVzQ4cVdCZ01kc2VteFhUWTRmcFdGUUtEVFFEN0pqZEJDbGYxSzNfMFBRUWZEQ2pIX2ZFUnVZajIzQzhjMEtIR0JuMGdZaWVJQUFnSV9xR3ZnN1A5Ykt4RVVMN0JPaUVMLUZtM0FhTVVyNmxBRllTZ2xsU081d294c2h5WjRGclRmVHg5dllUNC1IZ2duUzFXczIzV2pFb3RVMGFTOG1Z?oc=5",
-"d": "2026-12-19T04:18:30Z",
+"d": "2026-12-18T08:00:00Z",
 "o": 6
 },
 {
@@ -84,13 +91,6 @@
 "d": "2026-12-07T05:00:00Z",
 "o": 4,
 "c": 1
-},
-{
-"t": "Rescatan un rehén estadounidense tras ataque insurgente a proyecto minero en Pakistán",
-"s": "LatinUS",
-"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGdXV1h1RXBTYUxHcV95NDBSMC04dzNTQjBVc3RjUXFlbmpDWmUtb1JEVll6bTZyQnV2R3BVVnExcXBVYmZOblBDdVhOcGN6bEUzV3M5X0RtMEFnTkNXaXZvM09NMWNSeXBfcDc4Z21wV2lHcmFRWklqVHFQRE5rTmdFWUdyYTRJVEFMQ3ZXUEFhcU1Uckhnbm5DazdCSURocXNCNnBTblJOdTRZeUJPNGRSTW00eFYyaWFRaUJwNTJneXdYM0RCeTctcHc?oc=5",
-"d": "2026-12-06T08:00:00Z",
-"o": 6
 }
 ]
 },
@@ -155,11 +155,11 @@
 "o": 7
 },
 {
-"t": "Nueva planta tratadora en el sur de Hermosillo podría ampliar el aprovechamiento de aguas residuales",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQV3R1TGMtM2o3aXlsZ3pxVFF5bXdnQ09OX20xVWZfRVNmNXczM09xT0xveHRPUllFWTFBQnZOQ3JQS3pCenJRVVFYV01SNmlMTXJtT0djeHF5QW9qbGdPRURnMXBOMlkweXFYZFpwSUdKOVh4dFRtNVlxTGlmYTVOYVFTOWwyb3Y0dzBWVGlqSHRvOG9sNVJCVElUeHM4b183TmJaQkNNd3B6WXloT21tNDlEZ2J6Q3NYelZnakZSMEV5RzdnYUFaeWdTUy0tcE11bzg5TTBCVUI3Q0c5VDBFdWJKYmVOUkk?oc=5",
-"d": "2026-12-18T00:59:44Z",
-"o": 7
+"t": "¿Qué se necesita para instalar una empresa en un parque industrial? Infraestructura, trámites y costos a considerar",
+"s": "Debate",
+"u": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPY08yOThWT0E0YkhLeUZyc0dRc21temdsZ2REaDI3emJyVGlPR0JWcmVUWExzTThRQ0d3TTlOSXVzNmJxWjJJNHJVZ3JMUGRfaUEwVkRNSlR0NnFTNzM1eTlPMWlGZGtIX0NwOGlNaW40M3ZmWldoWm1OYm8tdzNOZHVzZjRvNWJ5cEQ2UWtjcUkxZXFoM3JxU2NuX3RhQ2RPbFQtXy01Nk1yOEZTNFpIZXpfY25xcUlnWm5XWi1BcVFnTVlKdS0wUnJXcFB0Y2RxaXNLdnBxN3lTa21IWnZUWk9UdHFFaW5TS3llYTdJa000b3lIYVJOVQ?oc=5",
+"d": "2026-12-18T08:00:00Z",
+"o": 4
 },
 {
 "t": "Laboratorios Best invertirá 1,000 millones de pesos en nueva planta para surtir a Farmacias del Dr. Simi y exportar en EU",
@@ -171,9 +171,16 @@
 {
 "t": "Va lenta nueva planta de Foxconn para Nvidia",
 "s": "Reforma",
-"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQYi15TEV6d0hMdVBZeEhWUWpTZUhkcy16d3R2RXdpQWdLek9GLUN6U0szSVBfVjhjeTNLMHpPc2tYT3JwazFJbzRicUJWamlsaFJmSWMyQlFMWVhaTUJSNnVZTEFGMy1RUV9XczhQUHVua0h6VllIV19aTk1KbVlYdXJfdi1KakJ3VXU2Z0s0anIwUElZSXhKRVVsUnE3Q3dJYTNlVVVGVERxLVA1dzhJNjFiU21ZbGJ1ZzhvRXN3MmdXckFfb0lDRGs1dl9PYTA3WnRGcE5mWDZDbVpHR212cg?oc=5",
-"d": "2026-12-17T15:04:30Z",
+"u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdXhtX3Q1NFktRTBWQVBhZHAtb1VxRm56WDYtRmVDR1BRTzVEQTFSdklMQTI0dGl1WFRvNkMzVWVSMEdPbHUzTURKWFQtM3Q0bUxJVTctNXZ2X2hYTlJhNXdoVTlUY3pKbTJQbnktc2FudE16Z1BVbWNienhWRXhsUnpOcHg?oc=5",
+"d": "2026-12-17T14:57:04Z",
 "o": 4
+},
+{
+"t": "Nueva planta tratadora en el sur de Hermosillo podría ampliar el aprovechamiento de aguas residuales",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQV3R1TGMtM2o3aXlsZ3pxVFF5bXdnQ09OX20xVWZfRVNmNXczM09xT0xveHRPUllFWTFBQnZOQ3JQS3pCenJRVVFYV01SNmlMTXJtT0djeHF5QW9qbGdPRURnMXBOMlkweXFYZFpwSUdKOVh4dFRtNVlxTGlmYTVOYVFTOWwyb3Y0dzBWVGlqSHRvOG9sNVJCVElUeHM4b183TmJaQkNNd3B6WXloT21tNDlEZ2J6Q3NYelZnakZSMEV5RzdnYUFaeWdTUy0tcE11bzg5TTBCVUI3Q0c5VDBFdWJKYmVOUkk?oc=5",
+"d": "2026-12-17T08:00:00Z",
+"o": 7
 },
 {
 "t": "Empresas suizas en México cierran con nuevas inversiones: SwissCham",
@@ -282,13 +289,6 @@
 "o": 3
 },
 {
-"t": "Incendio consume tres bodegas de parque industrial en Edomex",
-"s": "gamavisión",
-"u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU05JTzVDM3JkZTVRem1pMENYTGw4WmNFRjBiZGlDUkhlX00zSGxZLTA0SzZFZWkxeUpfbEkyTE9KODJJS1VDckpiTnpkT2RUT2JVVkYzZTRQMTdOVlBxdVRQbTNYRC1sRklxeTA0WXczX29abWFFZGJidnI2Sk90TjYta2NGaWNyRDFJNmpfMzFQVElWMWc0?oc=5",
-"d": "2026-12-10T15:39:01Z",
-"o": 4
-},
-{
 "t": "Se incendian bodegas de parque industrial en Huixquilucan",
 "s": "Quadratín Edomex",
 "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPS01SXzlwVU05Wm50YWViaGlNSzZuZTlOZWRVWkN2dzFNVDNqTkpBd09oNEVZX04wckhCTWRBSUxkRHYyT0hLYWJzQ2hkRFc2TV9HNVdRTTU3UlhtOU1PYnA5c2xDYVhxcF9yY25hQU4tMmpibEVJa01Ecmxzd0J2X2RhalBVM21hV1ZEaXYwTXN5Y0It?oc=5",
@@ -368,13 +368,6 @@
 "s": "Infobae",
 "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTU9BazNNY0w4WkNSeVkzV2NsRE5GaGpqTzY2UDFHRWVaWV93WmpucnhjYlNiVEFfMTJucGkxU1FubDV1dF9PVzluQmJGaXJUeHpJZ0tGM3FaenM5c3d4dm1tZmJoQjc1ejZqUElEQjRWNXFUY0xsREJ5c19JTUNQQk9HZFlVTjFwNzFQRjZYeHZNbWlzeUtzbF9RTUEzWUZiM3Y4ZDNLZjlGNkl2OU1YQ0laMG16RDFPY2RYTXZCcFoweDA1SldZWdIB4wFBVV95cUxQUHl4UkcwWXlSQUoxRV9NOEdGM0hJU19FNDYzd0VpOHp2X2h6aXVIa1NwRmQ2Mnp2SDUzUXJsZEhsUmMtLTkyUTFRZmVpbzBqenFHcjQ3QTJkV2NvdlNFTmlYX3hrM0JkSmZRV2lWR2kzZ1dnelQ1eW54cXZiYmQ5WktBdVJYTDkySlM1a2JYLUprUDgwVlBJUzZVeUVHMDdtWXp0RmUzMXpqRm91cGZmTTdlZE1iRDNaMW1xbkt1TDNkM3hsYVZ0VTIydXR0UXQ1TkU5cWU4Tk5zdEc4TzFndWw0WQ?oc=5",
 "d": "2026-12-23T21:14:00Z",
-"o": 3
-},
-{
-"t": "Pemex: los 10 contratos mixtos para explotar campos maduros y sumar 450,000 barriles diarios",
-"s": "EL CEO",
-"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONTA2amd3c25USHNSdDR4REVxMDlOa0pVZTM5U1ctenc0eVhhX2U3SzZ4UEJ3T1ZKa2RFZHBBMTNGUVpudFJoZmdDakg0dnFkaWhBQzBIcnRWWTdlRlRsenhlU1lvOVR2Ynl4a1hYaGJGdnloVklXT1lFa0JZckpzMlRRSGtMXzJIZUQtalJXQTFJcEQwTl9MUDJlX3lMY3E5MjdELWtfSS1naG9ab2thT2J2UHp5al9nZEE?oc=5",
-"d": "2026-12-22T20:06:56Z",
 "o": 3
 },
 {
@@ -466,13 +459,6 @@
 "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxORU9QU1Q5WTlyS3FuTW82S3BKLWQtRzJ5UDB5SjRRdTM4THJ2YkphRDg2ekVxakt3dDlIX3FTZlNONlZVVnQ1b3lKcUthbHdKVlJ2ck9qTDdSRlM0VzZiOHpOeHN5eVpSb2pDdXJwb2NKRXN3bjNpOU1vWm1YVi1ZS2pVamNicGZWTjhUN3lpOXRUeTlqU2lYdjdWeVNic2F2N1FiVWxheTFlYkdHdTJPY2hfYkxKOENOcmhFWjZRYlBHVzQ?oc=5",
 "d": "2026-12-07T20:04:14Z",
 "o": 3
-},
-{
-"t": "Nuevo León apuesta por la inversión industrial y la obra pública para generar empleos",
-"s": "Radio Fórmula",
-"u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQR0NnZDFHN0dtNE9SYmZnV212MDRkUEtrQzhxTFBzd1IxSW16M3BQa2hYR3pMLXAtcDNOamNJamNYQnVVZWoza0pQUnlvWG9QTHBJZVJFWUxwNkN5alRoSGg2X0lVaHA4eEp4MHpfUFB1Wmg5cXdSOEcyd1pvVUVxODJVemduMEk0S1pwRmNZUGFCZWRKcFlhNFA3WWdTYU1saGxudTJiS2EzcWNyajZUMU80ZGtzZDJyT3I0X2JhN0NaMnd3dmxPOWg3ejUzY0NQUEktSmhOQ25PS2JVRjU40gHkAUFVX3lxTE9DV2JKZHAtRTZOR0VxU24wYmpWeWlWNXdwZGpOa3A2ZGhYNTJTNFB4VmFfS0thcTQzU0hNcnJKWnozVlBYd1NsVzNQQ1JxRlgzUXZFUXpZZUU0WW1DcXVlT29DLTdkMTM0WDB6WmdWaGxyVUVmUTNkMkk0YUQ0dHVTYWZ3enhIaDc4bHEzVUQ3ZnlGS2JTWklBb0c0Mm9maW5jSk9XQ1RwbkdOSFlJSUoxRmt2cVhWMDIweG1XVDhRdE10WlZ6ak9HaVVTWEhjS3VZeGRsUk1Gei1LNmhPQjhQVnByQg?oc=5",
-"d": "2026-12-06T08:00:00Z",
-"o": 4
 }
 ]
 },
@@ -526,34 +512,11 @@
 "c": 1
 },
 {
-"t": "Ricardo Gallardo anuncia nueva inversión coreana con proyección industrial para el Altiplano potosino",
-"s": "El Economista",
-"u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQWhFakpybjdTVXBTdVIxMDNIbEhFUzdsb1B4dTRjY1Jobk5MRHFyWVZDSF9qYXFRZDdhQVlzeTRqY2R5a3l5dDdkTDVhbE54b0VhMDBsRDF2R2lpd2RpRF9iTjBqWTM5VWRmZVI4WFlHSXFueGphaGtYQXUxNkNLeTdMbkoyYU5VZDZZd0x6V2RTS1ZDRFBRdWNYY0Vkc0wyWDVpZExxdS1SZndrTkU1UXZISnBZNHhRVmdJaDJ4MjYxSjlJVXd4d2xnWGs3czgtMlc0V3ZWU0d4dnRMT0xwLVdITXdwd9IB6wFBVV95cUxNVUdqWmVTVndNRkE1UG5LZ2cwUTVJNENRQWdnLVJPSTA1LXQydWFVbnp4VHhqN2tTRWtLUjlibDBoQVFDZWpGOXF0b3A4bW50cGdYZkJ3YjBMYTBoaEZ1UWlXdW5vajBBa1FMWEkxRzMyMWVRUzNYb3NFWlAzbnZJTXlRVFJydFpZR2ExcXlfT3R2VkFVa3dMRFJSelhrMDZ6blVvXzZzVDVIUG9QT291RkJiYlNqNGw3elgxcV93SElpWUNlVG82TkxvS19OX1QxazQ5aVE5R0dGaXBzZ05Gcm9pVVBZUFZmM1hV?oc=5",
-"d": "2026-12-15T16:43:15Z",
-"o": 3
-},
-{
 "t": "Ricardo Gallardo anunció nueva inversión surcoreana para instalar planta industrial en Matehuala",
 "s": "sdpnoticias",
 "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOY19tNE1IR0VoU1NjXzNMV3FnckxCTVgzR2UxLUhuRGs3bTRSOHlOelM2OVp3QlBwVlhSM0pzbkhzeC1OWVp0YXZmZ0k4dnItZy16Y2VDNElScVNrb1dJTnd5cFMtMjVQbGhOcmZvUzJoT0Y5cEZZTmswLUV3MHBMVi1vX20zNmUxQnZYTWNNRFB3YS1xQ29BTnZHR0NidzQwb0lRX3pTQ0lZWWwtcWJIajZSS2NvT1lDWmpYUzNqUUx4UDhINThmQmp4TzYyUQ?oc=5",
 "d": "2026-12-15T08:00:00Z",
 "o": 3
-},
-{
-"t": "Red Ambiental invierte 85 millones de pesos en planta de incineración de residuos peligrosos en Celaya; generará más de 80 empleos",
-"s": "Tu Interfaz de Negocios",
-"u": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPYUFaV2JFUjg0c1d1Y2VJUjZfNFlrZGZPN241VVpGU2p0TkJaaWJFUUdER1BNQTBPQmZSU0tMTUVnUFc0NGR6RVFRb01iNDZLNFNlSFJ1WXByQU9nTl9ycDVZR1E0SGY1MEc3dGpyVzVkMklPaW5WREwwelVQRnlYV2J1dm96dm5tUGpFRUh6M0EwZGh4c2RZdGtRR3k5d2VIQ01zbVJ5ZW9yeVhIYUdlZ0Y2YUozUnU0NF93dHNtUF9Ud29Kalc3UmZrM1FhVmc3d0EyQ3BVTHhQTFdLbWp3U1hMaXMza2gwVWVqZGd4MXRWVHU2MmMzMFZfeEYwUQ?oc=5",
-"d": "2026-12-14T19:06:07Z",
-"o": 4,
-"c": 1
-},
-{
-"t": "Guanajuato suma nueva planta de manufactura con inversión de 10 millones de dólares",
-"s": "MexicoIndustry",
-"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQWGRtaWpyVEtISkVFR1Q1UEgtcGRPUmhXYzVGbUt0ZE1UVGtXakJkVWZHdGN2cTJrYmRJUzdCbjZQODd0T0x3WFIySWpNTlBKQ2F0akJFbkppTnFyZ0xqdVV5S1U0WGdDWW1KZ2JqMnJ1aVJJbHpwc2RVOTNyZmtjZ0FSd0FNaEZvUVlmUklKa2Z4eDloYUFkaW1mTi1scFNnRjFCUF82LXdOVkR2U014S1YzRG9odktuaWc?oc=5",
-"d": "2026-12-14T15:30:00Z",
-"o": 7,
-"c": 1
 },
 {
 "t": "Nissin Foods inaugura su segunda planta en México en el estado de Guanajuato",
