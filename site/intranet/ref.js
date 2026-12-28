@@ -67,7 +67,7 @@ function buscaP(q,lim){q=String(q||'').trim().toLowerCase();if(!q)return[];var w
  return ex.concat(r.filter(function(x){return ex.indexOf(x)<0})).slice(0,lim||40)}
 function esDirR(){return A.esDir()}
 function esCotizador(){var m=A.me()||{};return m.rol==='cotizador'}
-var ATIENDE=['Jessy','Karla Xime','Isaura','Jessy Garibay'];
+var ATIENDE=['Yessy','Karla Xime','Isaura','Jessy Garibay'];
 
 // ================= render =================
 async function render(api){
