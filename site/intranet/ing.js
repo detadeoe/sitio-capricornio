@@ -754,12 +754,12 @@ function verTrab(id,byId){
   (own?'<button class="btn ghost sm" id="wC">'+(t.compartida?'Dejar de compartir':'Compartir con ingeniería')+'</button>':'')+'</div>'+
   '<div class="acts" style="justify-content:flex-start"><button class="btn sm" id="wIso">📁 Expediente ISO (F-PLA-007)</button></div>'+
   '<div class="acts" style="justify-content:flex-start"><button class="btn ghost sm" id="wReq">📦 Pedir material a Refacciones</button></div>'+
-  '<div id="wAsg"></div><div id="wPla"></div><div id="wRef"></div><div id="wCos"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
+  '<div id="wAsg"></div><div id="wFot"></div><div id="wPla"></div><div id="wRef"></div><div id="wCos"></div><div class="thread" id="wH"></div><div class="acts"><button class="btn ghost" id="wX">Cerrar</button></div>');
  o.querySelector('.mdl').style.maxWidth='1000px';
  var q=function(i){return o.querySelector('#'+i)};q('wX').onclick=function(){o.remove()};hilo('trabajo',t.id,q('wH'));
  if(window.REQ){REQ.ini(A,hreq());q('wReq').onclick=function(){REQ.nueva(null,function(){alert('Requisición enviada. Véala en Ingeniería › Refacciones › Requisiciones.')},{trabajo_id:t.id})};
   (async function(){var c=null;if(t.cotizacion_id){var rc=await sb.from('intra_cotizaciones').select('*').eq('id',t.cotizacion_id);c=rc.data&&rc.data[0]}REQ.costeo(q('wCos'),c?{cot:c,trab:t,puedeVerMontos:mio(c)}:{trab:t})})()}else q('wReq').style.display='none';
- var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);refaDeOT(t,q('wRef'));planosDeOT(t,q('wPla'),own);
+ var reab=function(){asignacionesHTML(t,q('wAsg'),own,reab);hilo('trabajo',t.id,q('wH'))};asignacionesHTML(t,q('wAsg'),own,reab);refaDeOT(t,q('wRef'));planosDeOT(t,q('wPla'),own);fotosDeOT(t,q('wFot'));
  function upd(ch,txt,clase){return async function(){var r=await sb.from('intra_trabajos').update(ch).eq('id',t.id);if(r.error)return err(r.error);if(txt)await nota('trabajo',t.id,clase||'sistema',txt);o.remove();trabajos()}}
  if(q('wA'))q('wA').onclick=function(){abrirArchivo(t.oc_archivo)};
  if(q('wIso'))q('wIso').onclick=function(){if(window.ISO)ISO.expediente(A,t)};
@@ -854,6 +854,28 @@ async function versionesPlano(p,onCambio){pcss();var r=await sb.from('intra_plan
   if(b){var y=L.filter(function(z){return z.id==b.dataset.b})[0];if(!confirm('¿Borrar la versión v'+y.version+' del plano '+y.numero+'? Esto no se puede deshacer.'))return;
    var d=await sb.from('intra_planos').delete().eq('id',y.id);if(d.error)return err(d.error);await sb.storage.from('intranet').remove([y.archivo]);A.log('plano_borrado',y.numero+' v'+y.version);o.remove();if(onCambio)onCambio()}};
  var bn=o.querySelector('#vN');if(bn)bn.onclick=function(){o.remove();subirPlanos({num:p.numero,cli:p.cliente_id,tit:p.titulo,ot:p.trabajo_id},onCambio)};
+}
+// Fotos de la OT: cualquiera de Ingeniería que vea la OT puede subir fotos (se reducen a 1600 px antes de subir)
+function redFoto(f){return new Promise(function(res){if(!/^image\//.test(f.type))return res(f);var img=new Image(),u=URL.createObjectURL(f);img.onload=function(){var k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b||f)},'image/jpeg',.82)};img.onerror=function(){URL.revokeObjectURL(u);res(f)};img.src=u})}
+async function fotosDeOT(t,box){if(!box)return;var me=A.me().user_id;
+ var r=await sb.from('intra_docs').select('*').eq('trabajo_id',t.id).eq('tipo','foto').order('creado',{ascending:false});var L=r.data||[];
+ var urls={};if(L.length){var s2=await sb.storage.from('intranet').createSignedUrls(L.map(function(d){return d.archivo}),3600);(s2.data||[]).forEach(function(x){if(x.signedUrl)urls[x.path]=x.signedUrl})}
+ box.innerHTML='<div style="margin-top:14px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>📷 Fotos de la OT</b><span class="dim">'+L.length+' foto'+(L.length===1?'':'s')+'</span>'+
+  '<label class="btn sm" style="cursor:pointer">+ Agregar fotos<input type="file" id="fotIn" accept="image/*" multiple style="display:none"></label><span class="dim" id="fotMsg"></span></div>'+
+  (L.length?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px">'+L.map(function(d){var u=urls[d.archivo];
+   return '<div style="position:relative"><a href="#" data-fv="'+d.id+'" title="'+esc(d.nombre||'')+'"><div style="aspect-ratio:1;border-radius:10px;background:#0b1220 center/cover no-repeat'+(u?' url(\''+u+'\')':'')+';border:1px solid var(--ln,#334)"></div></a>'+
+    '<div class="dim" style="font-size:.72rem;margin-top:2px">'+esc(quien(d.subido_por||d.owner))+' · '+esc(new Date(d.creado).toLocaleDateString('es-MX'))+'</div>'+
+    ((d.owner===me||A.esDir())?'<button class="btn ghost sm" data-fb="'+d.id+'" style="position:absolute;top:4px;right:4px;padding:2px 7px">✕</button>':'')+'</div>'}).join('')+'</div>':'<div class="dim" style="margin-top:6px">Todavía no hay fotos. Desde el teléfono puede tomarlas directo con la cámara.</div>')+'</div>';
+ box.querySelectorAll('[data-fv]').forEach(function(a){a.onclick=function(e){e.preventDefault();var d=L.filter(function(x){return x.id==a.dataset.fv})[0];if(urls[d.archivo])window.open(urls[d.archivo],'_blank','noopener');else abrirArchivo(d.archivo)}});
+ box.querySelectorAll('[data-fb]').forEach(function(b){b.onclick=async function(){if(!confirm('¿Quitar esta foto?'))return;var d=L.filter(function(x){return x.id==b.dataset.fb})[0];
+  var x=await sb.from('intra_docs').delete().eq('id',d.id);if(x.error)return err(x.error);await sb.storage.from('intranet').remove([d.archivo]);fotosDeOT(t,box)}});
+ box.querySelector('#fotIn').onchange=async function(){var fs=[].slice.call(this.files||[]);if(!fs.length)return;var m=box.querySelector('#fotMsg'),ok=0;
+  for(var i=0;i<fs.length;i++){m.textContent='Subiendo '+(i+1)+' de '+fs.length+'…';var f=fs[i],b=await redFoto(f);
+   var nm=limpio((f.name||'foto').replace(/\.[^.]+$/,''))+'.jpg';var path='ingenieria/'+me+'/fotos/OT'+limpio(t.ot)+'/'+Date.now()+'__'+nm;
+   var u=await sb.storage.from('intranet').upload(path,b,{contentType:'image/jpeg'});if(u.error){alert((f.name||'foto')+': '+u.error.message);continue}
+   var d=await sb.from('intra_docs').insert({owner:me,trabajo_id:t.id,cliente_id:t.cliente_id||null,tipo:'foto',nombre:f.name||nm,archivo:path,subido_por:me});
+   if(d.error){await sb.storage.from('intranet').remove([path]);alert(d.error.message);continue}ok++}
+  m.textContent=ok?'✓ '+ok+' foto'+(ok===1?'':'s')+' agregada'+(ok===1?'':'s'):'';fotosDeOT(t,box)};
 }
 async function planosDeOT(t,box,own){pcss();var r=await sb.from('intra_planos').select('*').eq('trabajo_id',t.id).order('numero').order('version',{ascending:false});var L=(r.data||[]).filter(function(p){return p.vigente||true});
  var vis={};L=L.filter(function(p){var k=String(p.cliente_id)+'|'+p.numero.toUpperCase();if(vis[k])return false;vis[k]=1;return true});
