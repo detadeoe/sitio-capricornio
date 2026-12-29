@@ -415,11 +415,9 @@ async function ver(id,lado,onCambio){await miembros();await misOts();
   var x=await sb.rpc('ref_req_conteo',{pid:pid,valor:v});if(x.error)return err(x.error);p.conteo=v||null;pinta()});
  if(q('vqCot'))q('vqCot').onclick=async function(){lee();
   if(!P.some(function(p){return p.agregada}))return alert('Primero escriba el número de cotización de CONTPAQi y presione "Traer de CONTPAQi".');
-  if(P.some(function(p){return p.disponible!=='no'&&(p.precio==null)}))return alert('Ponga el precio unitario sin IVA de cada partida (o márquela como “No hay”).');
-  if(P.some(function(p){return p.disponible==='alternativa'&&!p.alternativa}))return alert('Escriba cuál es la alternativa en las partidas marcadas como “Alternativa”.');
   if(!q('vqAt').value)return alert('Elija quién atiende.');
   var btn=this;btn.disabled=true;
-  var x=await sb.rpc('ref_req_cotizar',{rid:r.id,numero:q('vqNo').value,respuesta:q('vqRs').value,atiende:q('vqAt').value,partidas:P.map(function(p){return{id:p.id||null,cantidad:p.cantidad,unidad:p.unidad||'PZA',descripcion:p.descripcion,precio:p.precio,disponible:p.disponible||'si',alternativa:p.alternativa,respuesta:p.respuesta,codigo:p.codigo,en_stock:p.en_stock==null?'':String(p.en_stock)}})});
+  var x=await sb.rpc('ref_req_cotizar',{rid:r.id,numero:q('vqNo').value,respuesta:q('vqRs').value,atiende:q('vqAt').value,partidas:[]});
   if(x.error){btn.disabled=false;return err(x.error)}o.remove();onCambio&&onCambio()};
  function responde(acc,pide){return async function(){var c='';if(pide){c=prompt(acc==='cambios'?'¿Qué cambios necesita? (Refacciones lo verá)':'¿Por qué se rechaza?');if(c==null)return;if(!c.trim())return alert('Escriba el motivo.')}
   else if(acc==='autorizada'&&!confirm('¿Autorizar la requisición '+r.folio+' por '+mx(totales(P,r.descuento).tot)+' con IVA? El material se agrega a los costos reales de la OT.'))return;
