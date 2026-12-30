@@ -461,7 +461,30 @@ async function tablero(){
    '<div class="ch"><h4>Sin movimiento: hay existencia y no se vende hace 6 meses</h4><p class="dim">'+num(X.sin_mov_total)+' pieza(s) en total'+(pe?'; ordenadas por dinero detenido':'')+'.</p><div class="tbl" style="border:0;max-height:420px"><table><thead><tr><th>Pieza</th><th class="num">Hay</th><th>Última venta</th>'+(pe?'<th class="num">Dinero detenido</th>':'')+'</tr></thead><tbody>'+
     ((X.sin_movimiento||[]).map(function(t){return'<tr><td><b>'+esc(t.codigo)+'</b> '+esc(t.descripcion)+'</td><td class="num">'+num(t.existencia)+'</td><td>'+(t.ultima_venta?ff(t.ultima_venta):'nunca')+'</td>'+(pe?'<td class="num">'+(t.valor!=null?money(t.valor):'—')+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="dim">Nada.</td></tr>')+'</tbody></table></div></div>'+
   '</div>';
+ var mo=document.createElement('div');mo.id='tbMO';$('tbB').insertBefore(mo,$('tbB').children[1]||null);mostradorOleo(rg,dir);
  if(dir){var gx=document.createElement('div');gx.id='tbG';$('tbB').insertBefore(gx,$('tbB').children[1]||null);gastosCard(rg);var px=document.createElement('div');px.id='tbPR';$('tbB').insertBefore(px,gx.nextSibling);precioReal(rg)}
+}
+
+// ================= Mostrador y Oleo por separado =================
+async function mostradorOleo(rg,dir){
+ var e=$('tbMO');if(!e)return;var r=await sb.rpc('ref_ventas_grupos',{desde:rg[0],hasta:rg[1]});if(!$('tbMO'))return;
+ if(r.error||!r.data){e.innerHTML='';return}var X=r.data,G={};(X.grupos||[]).forEach(function(g){G[g.g]=g});
+ var D=[['publico','Mostrador · público en general','#3b82f6'],['clientes','Mostrador · clientes con nombre','#22c55e'],['oleo','Oleohidráulica','#f97316']];
+ var tot=0;D.forEach(function(d){tot+=Number((G[d[0]]||{}).neto||0)});
+ var card=function(d){var g=G[d[0]]||{ventas:0,neto:0,piezas:0},n=Number(g.neto||0)*1.16;
+  return'<div class="kpi" style="border-left:4px solid '+d[2]+'"><p>'+d[1]+'</p><h3>'+money(n)+'</h3><small>con IVA · '+num(g.ventas)+' venta'+(g.ventas==1?'':'s')+' · '+num(g.piezas)+' pzas'+(g.ventas?' · ticket '+money0(n/g.ventas):'')+(tot>0?' · '+Math.round(Number(g.neto)/tot*100)+' %':'')+'</small></div>'};
+ var ms=(Number((G.publico||{}).neto||0)+Number((G.clientes||{}).neto||0))*1.16;
+ var h='<div class="ch" style="margin-bottom:14px"><h4>Mostrador y Oleo por separado <span class="dim" style="font-weight:400">· todo con IVA</span></h4>'+
+  '<div class="kpis">'+card(D[0])+card(D[1])+'<div class="kpi" style="border-left:4px solid #94a3b8"><p>Total mostrador</p><h3>'+money(ms)+'</h3><small>público + clientes</small></div>'+card(D[2])+'</div>';
+ var dias={};(X.por_dia||[]).forEach(function(x){(dias[x.fecha]=dias[x.fecha]||{})[x.g]=Number(x.neto)*1.16});var F=Object.keys(dias).sort();
+ if(F.length>1){var mx=0;F.forEach(function(f){var t=0;D.forEach(function(d){t+=dias[f][d[0]]||0});if(t>mx)mx=t});
+  var W=Math.max(320,F.length*26),Hh=170,bw=Math.max(8,Math.floor(W/F.length)-6),sv='<svg viewBox="0 0 '+W+' '+(Hh+24)+'" style="width:100%;min-width:'+Math.min(W,900)+'px;height:auto">';
+  F.forEach(function(f,i){var x=i*(W/F.length)+3,y=Hh;D.forEach(function(d){var v=dias[f][d[0]]||0;if(!v)return;var hh=Math.max(1,v/mx*(Hh-10));y-=hh;sv+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+hh+'" rx="2" fill="'+d[2]+'"><title>'+f.slice(8,10)+'/'+f.slice(5,7)+' · '+d[1]+': '+money(v)+'</title></rect>'});
+   if(F.length<=40||i%2===0)sv+='<text x="'+(x+bw/2)+'" y="'+(Hh+15)+'" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">'+f.slice(8,10)+'</text>'});
+  sv+='</svg>';h+='<div style="overflow:auto;margin-top:8px">'+sv+'</div><div class="dim" style="font-size:.8rem;display:flex;gap:14px;flex-wrap:wrap">'+D.map(function(d){return'<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+d[2]+';margin-right:4px"></i>'+d[1]+'</span>'}).join('')+'</div>'}
+ if(X.ult_oleo){var dd=Math.round((new Date(new Date().toDateString())-new Date(X.ult_oleo+'T00:00:00'))/864e5);if(dd>=2)h+='<div class="rf-al" style="margin-top:8px">⏰ La última venta registrada a Oleo es del '+ff(X.ult_oleo)+' ('+dd+' días). Si ya se le entregaron piezas, regístrenlas el mismo día.</div>'}
+ if(!dir)h+='<p class="dim" style="margin-top:6px">Se muestra el día seleccionado.</p>';
+ e.innerHTML=h+'</div>';
 }
 
 // ================= Dinero real sin descuentos (Dirección) =================
