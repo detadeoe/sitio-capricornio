@@ -72,7 +72,7 @@ var ATIENDE=['Yessy','Karla Xime','Isaura','Jessy Garibay'];
 // ================= render =================
 async function render(api){
  A=api;sb=api.sb;$=api.$;esc=api.esc;
- var tabs=esDirR()?[['ini','Inicio'],['det','Ventas a detalle'],['vivo','Ventas en vivo'],['precios','Aumentos de costo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['aut','Autorización cotización Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
+ var tabs=esDirR()?[['ini','Inicio'],['det','Ventas a detalle'],['oxc','Cobranza Oleo'],['vivo','Ventas en vivo'],['precios','Aumentos de costo'],['ctrl','Control'],['cli','Clientes'],['compras','Compras'],['cot','Cotizaciones a Oleo'],['aut','Autorización cotización Oleo'],['req','Requisiciones de Ingeniería'],['inv','Inventario']]
   :[['tab','Tablero'],['vivo','Ventas del día'],['precios','Aumentos de costo'],['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['aut','Autorización cotización Oleo'],['ped','Pedidos a proveedores'],['inv','Inventario'],['prov','Proveedores']];
  if(esCotizador())tabs=[['req','Requisiciones de Ingeniería'],['cot','Cotizaciones a Oleo'],['aut','Autorización cotización Oleo']];
  if(!tabs.some(function(t){return t[0]===TAB}))TAB=tabs[0][0];
@@ -81,7 +81,7 @@ async function render(api){
  $('rtabs').onclick=function(e){var t=e.target.closest('.tab');if(t){TAB=t.dataset.t;render(A)}};
  await base();
  if(window.REFA_ABRIR){var dd=window.REFA_ABRIR;window.REFA_ABRIR=null;if(esDirR())setTimeout(function(){verDoc(dd)},300)}
- ({precios:cambiosPrecio,ini:inicioDir,det:tablero,res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,aut:autorizaOleo,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos,req:function(){if(window.REQ)return REQ.paraRef($('rbody'),A);$('rbody').innerHTML='<div class="empty">No disponible.</div>'}}[TAB]||cotizaciones)();
+ ({precios:cambiosPrecio,oxc:cobranzaOleo,ini:inicioDir,det:tablero,res:tablero,ctrl:control,cli:clientes,compras:compras,inv:esDirR()?invDir:inventario,tab:tablero,vivo:vivo,inicio:inicio,alertas:alertas,ana:analisis,compra:compraMes,cot:cotizaciones,aut:autorizaOleo,ped:pedidos,inv:inventario,mov:movimientos,prov:proveedores,rangos:rangos,req:function(){if(window.REQ)return REQ.paraRef($('rbody'),A);$('rbody').innerHTML='<div class="empty">No disponible.</div>'}}[TAB]||cotizaciones)();
  if(!esCotizador())sb.rpc('ref_precio_avisos_lista').then(function(x){var n=(x.data||[]).filter(function(a){return a.estado==='pendiente'&&(a.tipo==='nueva'?!(a.lista>0):a.sugerido>a.lista+0.005)}).length;var t=document.querySelector('#rtabs [data-t="precios"]');if(t&&n)t.innerHTML='Aumentos de costo <span class="st ab">'+n+'</span>'});
  if(window.REQ)REQ.pendRef(A).then(function(n){var t=document.querySelector('#rtabs [data-t="req"]');if(t&&n)t.innerHTML='Requisiciones de Ingeniería <span class="st ab">'+n+'</span>'}).catch(function(){});
 }
@@ -518,9 +518,9 @@ async function inicioDir(){
  perBind(PP,'inN',inicioDir);$('inRep').onclick=function(){generarReporte(rg)};$('inRes').onclick=resumenDir;
  estadoSync().then(function(h){if($('inS'))$('inS').innerHTML=h});
  var dn=(pd(rg[1])-pd(rg[0]))/864e5+1,a0=pd(rg[0]);a0.setDate(a0.getDate()-dn);var a1=pd(rg[0]);a1.setDate(a1.getDate()-1);
- var Q=await Promise.all([sb.rpc('ref_ventas_grupos',{desde:rg[0],hasta:rg[1]}),sb.rpc('ref_ventas_grupos',{desde:f2(a0),hasta:f2(a1)}),sb.rpc('ref_tablero',{desde:rg[0],hasta:rg[1]}),sb.rpc('ref_inicio'),sb.rpc('ref_clientes',{desde:rg[0],hasta:rg[1]}),sb.rpc('ref_precio_avisos_lista'),window.REQ?REQ.pendRef(A).catch(function(){return 0}):0]);
+ var Q=await Promise.all([sb.rpc('ref_ventas_grupos',{desde:rg[0],hasta:rg[1]}),sb.rpc('ref_ventas_grupos',{desde:f2(a0),hasta:f2(a1)}),sb.rpc('ref_tablero',{desde:rg[0],hasta:rg[1]}),sb.rpc('ref_inicio'),sb.rpc('ref_clientes',{desde:rg[0],hasta:rg[1]}),sb.rpc('ref_precio_avisos_lista'),window.REQ?REQ.pendRef(A).catch(function(){return 0}):0,sb.rpc('ref_oleo_cxc')]);
  if(TAB!==myT||!$('inB'))return;
- var V=Q[0].data||{},VA=Q[1].data||{},T=Q[2].data||{},I=Q[3].data||{},C=Q[4].data||{},PA=(Q[5].data||[]).filter(function(a){return a.estado==='pendiente'&&(a.tipo==='nueva'?!(a.lista>0):a.sugerido>a.lista+0.005)}).length,RQ=Number(Q[6])||0;
+ var V=Q[0].data||{},VA=Q[1].data||{},T=Q[2].data||{},I=Q[3].data||{},C=Q[4].data||{},PA=(Q[5].data||[]).filter(function(a){return a.estado==='pendiente'&&(a.tipo==='nueva'?!(a.lista>0):a.sugerido>a.lista+0.005)}).length,RQ=Number(Q[6])||0,CX=((Q[7]||{}).data||{}).res||{};
  var G={},GA={};(V.grupos||[]).forEach(function(g){G[g.g]=g});(VA.grupos||[]).forEach(function(g){GA[g.g]=g});
  var neto=GRP.reduce(function(s,g){return s+Number((G[g[0]]||{}).neto||0)},0),netoA=GRP.reduce(function(s,g){return s+Number((GA[g[0]]||{}).neto||0)},0),nv=GRP.reduce(function(s,g){return s+Number((G[g[0]]||{}).ventas||0)},0);
  var R=T.resumen||{},bas=Number(R.neto_con_costo||0),ut=bas>0&&R.costo>0?bas-Number(R.costo):null;
@@ -528,6 +528,8 @@ async function inicioDir(){
  // ---- lo que necesita atención
  var AT=[
   ['bc','r',(I.bajo_costo||{}).n,'Precio de mostrador abajo del costo','Se pierde dinero en cada venta. Toque para ver cuáles y cuánto.'],
+  ['cxc','r',CX.n_venc,'Facturas de Oleo vencidas','Oleo debe '+mI(CX.vencido)+' con IVA con más de 30 días de crédito. Toque para ver la cobranza y subir comprobantes.'],
+  ['cxp','a',CX.n_pronto,'Facturas de Oleo que vencen en 7 días',mI(CX.pronto)+' con IVA.'],
   ['req','a',RQ,'Requisiciones de Ingeniería por contestar','Paulin y los ingenieros esperan cotización.'],
   ['pre','a',PA,'Aumentos de costo por revisar','Compras que subieron de precio y el mostrador no se ha ajustado.'],
   ['cot','a',I.cot_pend,'Cotizaciones a Oleo esperando su autorización','Precios muy arriba que necesitan su visto bueno.'],
@@ -569,7 +571,7 @@ async function inicioDir(){
   if(a){var t=a.dataset.a;
    if(t==='bc'){var L=(I.bajo_costo||{}).lista||[];modalTabla('Pierde dinero','Precio de mostrador abajo del costo',num(L.length)+' piezas. El costo es la última compra registrada en CONTPAQi, con IVA. Ordenadas por lo que se pierde en cada pieza.',
      [['clave','Clave','',function(r){return r.clave||'(sin clave)'}],['nombre','Pieza'],['mostrador','Mostrador con IVA','n',function(r){return money0(r.mostrador)}],['costo','Costo con IVA','n',function(r){return money0(r.costo)}],['pierde','Pierde por pieza','n',function(r){return'<span class="rf-neg">'+money0(r.pierde)+'</span>'},1]],L,null,'Mostrador_abajo_del_costo')}
-   else if(t==='req')irTab('req');else if(t==='pre')irTab('precios');else if(t==='cot')irTab('cot');else if(t==='min')irTab('inv');
+   else if(t==='cxc'){OXC.f='vencida';OXC.v='fac';irTab('oxc')}else if(t==='cxp'){OXC.f='pronto';OXC.v='fac';irTab('oxc')}else if(t==='req')irTab('req');else if(t==='pre')irTab('precios');else if(t==='cot')irTab('cot');else if(t==='min')irTab('inv');
    else if(t==='ole'){var h=new Date(),d0=new Date(h);d0.setDate(d0.getDate()-30);ventasModal([f2(d0),hoyStr()],'oleo','Ventas a Oleo · últimos 30 días')}
    else if(t==='bor'){modalTabla('CONTPAQi','Piezas borradas que se siguen vendiendo','Están marcadas como borradas en CONTPAQi pero se vendieron en los últimos 90 días. Pídale a Refacciones que las reactive.',[['clave','Clave'],['nombre','Pieza'],['ult','Última venta','',function(r){return ff(r.ult)}]],(I.borradas||{}).lista||[],null,'Piezas_borradas_vendidas')}
    else if(t==='av'){var AV=(I.avisos||{}).lista||[];modalTabla('Avisos','Avisos de Refacciones sin leer','Los '+AV.length+' más recientes. Toque uno para abrir el documento.',[['f','Cuándo','',function(r){return fh(r.f)}],['t','Aviso','',function(r){return'<b>'+esc(String(r.t).replace(/^.*?·\s*/,''))+'</b><br><span class="dim">'+esc(r.c||'')+'</span>'},1]],AV,function(r){var m=/doc\/(\d+)/.exec(r.u||'');if(m)verDoc(+m[1])})}
@@ -639,6 +641,97 @@ async function resumenDir(){
   '<p class="nota">Ordenados por cuánto cambió el precio en pesos. '+num(PR.n)+' cambios en total desde el '+ff(String(PR.desde||'').slice(0,10))+'. Generado por el portal de Capricornio el '+new Date().toLocaleString('es-MX')+'.</p>'+
  '</div></body></html>';
  w.document.open();w.document.write(html);w.document.close();
+}
+
+// ================= Cobranza de Oleohidráulica (30 días de crédito) y corte por día =================
+var OXC={v:'fac',f:'pend',sel:{}};
+var OXE={pagada:['Pagada','#22C55E'],comprobante:['Comprobante · falta registrar en CONTPAQi','#3B82F6'],vencida:['Vencida','#EF4444'],pronto:['Vence pronto','#EAB308'],corriente:['Al corriente','#64748B']};
+async function cobranzaOleo(){
+ var myT=TAB;$('rbody').innerHTML='<div class="empty">Cargando cobranza…</div>';
+ var r=await sb.rpc('ref_oleo_cxc');if(TAB!==myT)return;if(r.error||!r.data){$('rbody').innerHTML='<div class="empty">'+esc((r.error||{}).message||'Solo Dirección')+'</div>';return}
+ var X=r.data,R=X.res||{},F=X.facturas||[],SF=X.sin_facturar||{};
+ var h='<div class="in-k">'+
+  '<button class="in-kp ck" data-f="pend"><p>Oleo debe</p><h3>'+mI(R.saldo)+'</h3><small>con IVA · '+num(R.n)+' facturas con saldo en CONTPAQi</small>'+(R.mas_vieja?'<span class="in-cmp">la más vieja es del '+ff(R.mas_vieja)+'</span>':'')+'</button>'+
+  '<button class="in-kp ck" data-f="vencida"><p>Vencido (más de 30 días)</p><h3 style="color:#F87171">'+mI(R.vencido)+'</h3><small>'+num(R.n_venc)+' facturas sin comprobante</small></button>'+
+  '<button class="in-kp ck" data-f="pronto"><p>Vence en 7 días</p><h3 style="color:#EAB308">'+mI(R.pronto)+'</h3><small>'+num(R.n_pronto)+' facturas</small></button>'+
+  '<button class="in-kp ck" data-f="comprobante"><p>Con comprobante, sin registrar</p><h3>'+mI(R.por_registrar)+'</h3><small>'+num(R.n_reg)+' facturas · falta capturar el pago en CONTPAQi</small></button>'+
+ '</div>'+
+ (SF.n?'<div class="reco" style="margin-bottom:12px">📄 Hay <b>'+num(SF.n)+' remisiones a Oleo sin facturar</b> ('+mI(SF.total)+' con IVA, últimos 4 meses). El crédito de 30 días empieza cuando se factura.</div>':'')+
+ '<div class="rf-modos" id="oxT" style="margin-bottom:12px;flex-wrap:wrap">'+[['fac','Facturas por cobrar'],['corte','Corte por día'],['pag','Comprobantes de pago']].map(function(t){return'<button class="btn sm'+(OXC.v===t[0]?'':' ghost')+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div id="oxB"></div>';
+ $('rbody').innerHTML=h;
+ $('rbody').querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){OXC.v='fac';OXC.f=b.dataset.f;cobranzaOleo()}});
+ $('oxT').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;OXC.v=b.dataset.v;cobranzaOleo()};
+ if(OXC.v==='fac')oxcFacturas(F);else if(OXC.v==='corte')oxcCorte();else oxcPagos(X.pagos||[]);
+}
+function oxcEst(e){var x=OXE[e]||[e,'#64748B'];return'<span style="padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;background:'+x[1]+'22;color:'+x[1]+';border:1px solid '+x[1]+'55;white-space:nowrap">'+x[0]+'</span>'}
+function oxcFacturas(F){
+ var fl=[['pend','Con saldo'],['vencida','Vencidas'],['pronto','Vencen pronto'],['corriente','Al corriente'],['comprobante','Con comprobante'],['pagada','Pagadas (últimos 45 días)'],['todas','Todas']];
+ var L=F.filter(function(f){return OXC.f==='todas'?true:OXC.f==='pend'?Number(f.saldo)>0.5:f.estado===OXC.f}).sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.id-b.id});
+ var tot=L.reduce(function(s,f){return s+Number(f.saldo)},0);
+ $('oxB').innerHTML='<div class="fbar" style="margin-bottom:10px"><select class="inp" id="oxF">'+fl.map(function(x){return'<option value="'+x[0]+'"'+(OXC.f===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select><input class="inp" id="oxQ" placeholder="Buscar factura o remisión"><span class="dim" id="oxS"></span><span style="flex:1"></span><button class="btn" id="oxUp">📎 Subir comprobante de pago</button><button class="btn ghost" id="oxX">Excel</button></div>'+
+  '<p class="dim" style="margin:-2px 0 10px">Seleccione las facturas que cubre el pago y toque "Subir comprobante". Saldo y pagado vienen de CONTPAQi. Vence = fecha de la factura + 30 días. '+num(L.length)+' facturas · saldo <b>'+money0(tot)+'</b> con IVA.</p>'+
+  '<div class="tbl"><table><thead><tr><th><input type="checkbox" id="oxAll"></th><th>Factura</th><th>Remisión</th><th>Fecha</th><th>Vence</th><th class="num">Total</th><th class="num">Pagado</th><th class="num">Saldo</th><th>Estado</th><th>Comprobante</th></tr></thead><tbody id="oxTB"></tbody></table></div>';
+ function pinta(q){q=String(q||'').toLowerCase();var M=q?L.filter(function(f){return(f.folio+' '+(f.remision||'')).toLowerCase().indexOf(q)>=0}):L;
+  $('oxTB').innerHTML=M.map(function(f){var d=Number(f.dias_vencida),pend=Number(f.saldo)>0.5;
+   return'<tr><td>'+(pend?'<input type="checkbox" class="oxC" data-id="'+f.id+'"'+(OXC.sel[f.id]?' checked':'')+'>':'')+'</td><td><a class="ck" data-doc="'+f.id+'"><b>'+esc(f.folio)+'</b></a></td><td>'+esc(f.remision||'')+'</td><td>'+ff(f.fecha)+'</td><td>'+ff(f.vence)+(pend?'<br><small class="'+(d>0?'rf-neg':'dim')+'">'+(d>0?'hace '+num(d)+' días':d===0?'vence hoy':'faltan '+num(-d)+' días')+'</small>':'')+'</td>'+
+    '<td class="num">'+money0(f.total)+'</td><td class="num">'+money0(f.pagado)+'</td><td class="num"><b>'+money0(f.saldo)+'</b></td><td>'+oxcEst(f.estado)+'</td><td>'+(f.comps||[]).map(function(c){return'<a class="ck" data-arch="'+esc(c.archivo||'')+'">📎 '+ff(c.fecha)+' · '+money0(c.monto)+'</a>'}).join('<br>')+'</td></tr>'}).join('')||'<tr><td colspan="10" class="dim">Nada con este filtro.</td></tr>';
+  var n=Object.keys(OXC.sel).length,s=F.filter(function(f){return OXC.sel[f.id]}).reduce(function(a,f){return a+Math.max(0,Number(f.saldo)-Number(f.comprobado))},0);$('oxS').textContent=n?n+' seleccionada(s) · '+money0(s):''}
+ pinta('');
+ $('oxF').onchange=function(){OXC.f=this.value;oxcFacturas(F)};$('oxQ').oninput=function(){pinta(this.value)};
+ $('oxAll').onchange=function(){var on=this.checked;document.querySelectorAll('.oxC').forEach(function(c){if(on)OXC.sel[c.dataset.id]=1;else delete OXC.sel[c.dataset.id]});pinta($('oxQ').value)};
+ $('oxTB').onchange=function(e){var c=e.target.closest('.oxC');if(!c)return;if(c.checked)OXC.sel[c.dataset.id]=1;else delete OXC.sel[c.dataset.id];pinta($('oxQ').value)};
+ $('oxTB').onclick=function(e){var d=e.target.closest('[data-doc]'),a=e.target.closest('[data-arch]');if(d)verDoc(+d.dataset.doc);if(a&&a.dataset.arch)oxcVer(a.dataset.arch)};
+ $('oxUp').onclick=function(){var S=F.filter(function(f){return OXC.sel[f.id]});if(!S.length){aviso('Primero seleccione las facturas que cubre el pago','err');return}oxcSubir(S)};
+ $('oxX').onclick=function(){xlsDe('Cobranza_Oleo_'+hoyStr(),[['folio','Factura'],['remision','Remisión'],['fecha','Fecha'],['vence','Vence'],['dias_vencida','Días vencida'],['total','Total con IVA'],['pagado','Pagado'],['saldo','Saldo'],['estado','Estado']],L)};
+}
+async function oxcVer(p){var u=await sb.storage.from('intranet').createSignedUrl(p,600);if(u.data&&u.data.signedUrl)window.open(u.data.signedUrl,'_blank');else aviso('No se pudo abrir el archivo','err')}
+function oxcSubir(S){
+ var tot=S.reduce(function(a,f){return a+Math.max(0,Number(f.saldo)-Number(f.comprobado))},0);
+ var o=modal('<span class="tag">Cobranza Oleo</span><h3>Subir comprobante de pago</h3><p class="dim" style="margin:-4px 0 12px">Un comprobante puede cubrir varias facturas. Revise cuánto se aplica a cada una; la suma debe cuadrar con el monto del pago.</p>'+
+  '<div class="two"><label>Fecha del pago<input class="inp" type="date" id="opF" value="'+hoyStr()+'"></label><label>Monto del pago (con IVA)<input class="inp" type="number" step="0.01" id="opM" value="'+tot.toFixed(2)+'"></label></div>'+
+  '<label>Referencia o número de transferencia<input class="inp" id="opR" placeholder="Opcional"></label>'+
+  '<label>Comprobante (PDF o foto)<input class="inp" type="file" id="opA" accept="application/pdf,image/*"></label>'+
+  '<label>Nota<input class="inp" id="opN" placeholder="Opcional"></label>'+
+  '<div class="tbl" style="max-height:34vh;margin-top:8px"><table><thead><tr><th>Factura</th><th class="num">Saldo</th><th class="num">Se aplica</th></tr></thead><tbody>'+S.map(function(f){var p=Math.max(0,Number(f.saldo)-Number(f.comprobado));return'<tr><td><b>'+esc(f.folio)+'</b> <span class="dim">'+ff(f.fecha)+'</span></td><td class="num">'+money0(f.saldo)+'</td><td class="num"><input class="inp opX" data-id="'+f.id+'" type="number" step="0.01" value="'+p.toFixed(2)+'" style="max-width:130px;text-align:right"></td></tr>'}).join('')+'</tbody></table></div>'+
+  '<p class="dim" id="opS" style="margin-top:8px"></p><div class="acts"><button class="btn ghost" id="opC">Cancelar</button><span style="flex:1"></span><button class="btn" id="opG">Guardar comprobante</button></div>',true);
+ function suma(){var s=0;o.querySelectorAll('.opX').forEach(function(i){s+=Number(i.value)||0});var m=Number(o.querySelector('#opM').value)||0;o.querySelector('#opS').innerHTML='Aplicado a facturas: <b>'+money0(s)+'</b> · Monto del pago: <b>'+money0(m)+'</b>'+(Math.abs(s-m)>0.5?' · <span class="rf-neg">no cuadra</span>':' · ✓ cuadra');return[s,m]}
+ suma();o.addEventListener('input',suma);o.querySelector('#opC').onclick=function(){o.remove()};
+ o.querySelector('#opG').onclick=async function(){var sm=suma(),b=this;if(Math.abs(sm[0]-sm[1])>0.5){aviso('Lo aplicado no cuadra con el monto del pago','err');return}
+  var fl=o.querySelector('#opA').files[0];if(!fl){aviso('Adjunte el comprobante','err');return}b.disabled=true;b.textContent='Guardando…';
+  var path='refacciones/oleo_pagos/'+Date.now()+'__'+String(fl.name).replace(/[^a-zA-Z0-9._-]/g,'_');var up=await sb.storage.from('intranet').upload(path,fl,{contentType:fl.type||undefined});
+  if(up.error){aviso(up.error.message,'err');b.disabled=false;b.textContent='Guardar comprobante';return}
+  var fx=[];o.querySelectorAll('.opX').forEach(function(i){var v=Number(i.value)||0;if(v>0)fx.push({id:+i.dataset.id,monto:v})});
+  var r=await sb.rpc('ref_oleo_pago_guardar',{fecha:o.querySelector('#opF').value,monto:sm[1],referencia:o.querySelector('#opR').value,archivo:path,nota:o.querySelector('#opN').value,facturas:fx});
+  if(r.error){aviso(r.error.message,'err');b.disabled=false;b.textContent='Guardar comprobante';return}
+  aviso('Comprobante guardado','ok');o.remove();OXC.sel={};cobranzaOleo()};
+}
+function oxcPagos(P){
+ $('oxB').innerHTML='<p class="dim">Comprobantes subidos. Un pago queda "Pagada" en definitiva cuando además se registra en CONTPAQi (el saldo de la factura baja a $0).</p><div class="tbl"><table><thead><tr><th>Fecha del pago</th><th class="num">Monto</th><th>Referencia</th><th>Facturas</th><th>Archivo</th><th></th></tr></thead><tbody>'+
+  (P.map(function(p){return'<tr><td>'+ff(p.fecha)+'<br><small class="dim">subido '+fh(p.creado)+'</small></td><td class="num"><b>'+money0(p.monto)+'</b></td><td>'+esc(p.ref||'')+(p.nota?'<br><small class="dim">'+esc(p.nota)+'</small>':'')+'</td><td>'+(p.facturas||[]).map(function(f){return esc(f.folio)+' · '+money0(f.monto)}).join('<br>')+'</td><td>'+(p.archivo?'<a class="ck" data-arch="'+esc(p.archivo)+'">📎 Ver</a>':'')+'</td><td><button class="btn sm ghost" data-del="'+p.id+'">Quitar</button></td></tr>'}).join('')||'<tr><td colspan="6" class="dim">Todavía no hay comprobantes.</td></tr>')+'</tbody></table></div>';
+ $('oxB').onclick=async function(e){var a=e.target.closest('[data-arch]'),d=e.target.closest('[data-del]');if(a)oxcVer(a.dataset.arch);
+  if(d){if(!confirm('¿Quitar este comprobante? Las facturas vuelven a quedar sin comprobante.'))return;var r=await sb.rpc('ref_oleo_pago_borrar',{pid:+d.dataset.del});if(r.error)aviso(r.error.message,'err');else cobranzaOleo()}};
+}
+var OXCM=null;
+async function oxcCorte(){
+ var h=new Date();OXCM=OXCM||[h.getFullYear(),h.getMonth()];var y=OXCM[0],m=OXCM[1],d0=f2(new Date(y,m,1)),d1=f2(new Date(y,m+1,0));if(d1>hoyStr())d1=hoyStr();
+ var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ $('oxB').innerHTML='<div class="fbar" style="margin-bottom:10px"><button class="btn sm ghost" id="ocA">◀</button><b style="min-width:150px;text-align:center">'+MES[m]+' '+y+'</b><button class="btn sm ghost" id="ocS">▶</button><span style="flex:1"></span><button class="btn ghost sm" id="ocX">Excel</button></div><div id="ocB"><div class="empty">Calculando…</div></div>';
+ $('ocA').onclick=function(){OXCM=[m?y:y-1,m?m-1:11];oxcCorte()};$('ocS').onclick=function(){var n=[m===11?y+1:y,m===11?0:m+1];if(f2(new Date(n[0],n[1],1))<=hoyStr()){OXCM=n;oxcCorte()}};
+ var r=await sb.rpc('ref_oleo_corte',{desde:d0,hasta:d1});var D=(r.data||[]);if(!$('ocB'))return;
+ var T=D.reduce(function(a,x){a[0]+=Number(x.rem_t);a[1]+=Number(x.fac_t);a[2]+=Number(x.pag_t);a[3]+=x.rem_n;a[4]+=x.fac_n;return a},[0,0,0,0,0]);
+ var DS=['dom','lun','mar','mié','jue','vie','sáb'];
+ $('ocB').innerHTML='<div class="in-k">'+'<div class="in-kp"><p>Se le entregó (remisiones)</p><h3>'+mI(T[0])+'</h3><small>con IVA · '+num(T[3])+' remisiones</small></div><div class="in-kp"><p>Se le facturó</p><h3>'+mI(T[1])+'</h3><small>con IVA · '+num(T[4])+' facturas</small></div><div class="in-kp"><p>Pagos con comprobante</p><h3>'+mI(T[2])+'</h3><small>subidos al portal</small></div></div>'+
+  '<div class="tbl"><table><thead><tr><th>Día</th><th class="num">Remisiones</th><th class="num">Entregado</th><th class="num">Facturas</th><th class="num">Facturado</th><th class="num">Pagos</th></tr></thead><tbody>'+
+  D.map(function(x){var vacio=!x.rem_n&&!x.fac_n&&!x.pag_n;return'<tr class="'+(vacio?'':'ck')+'" data-d="'+x.dia+'"'+(vacio?' style="opacity:.45"':'')+'><td style="white-space:nowrap"><b>'+DS[new Date(x.dia+'T12:00:00').getDay()]+' '+x.dia.slice(8,10)+'/'+x.dia.slice(5,7)+'</b></td><td class="num">'+(x.rem_n||'')+'</td><td class="num">'+(x.rem_n?money0(x.rem_t):'')+'</td><td class="num">'+(x.fac_n||'')+'</td><td class="num">'+(x.fac_n?money0(x.fac_t):'')+'</td><td class="num">'+(x.pag_n?money0(x.pag_t):'')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+  '<p class="dim" style="margin-top:8px">Toque un día para ver sus remisiones, facturas y pagos. Días en gris: sin movimiento con Oleo.</p>';
+ $('ocB').onclick=function(e){var tr=e.target.closest('tr.ck[data-d]');if(!tr)return;var x=D.filter(function(z){return z.dia===tr.dataset.d})[0];if(!x)return;
+  var o=modal('<span class="tag">Corte Oleo</span><h3>'+DS[new Date(x.dia+'T12:00:00').getDay()]+' '+ff(x.dia)+'</h3>'+
+   '<h4 style="margin:10px 0 6px">Remisiones ('+x.rem_n+') · '+money0(x.rem_t)+'</h4><div class="tbl"><table><tbody>'+((x.rem||[]).map(function(d){return'<tr class="ck" data-doc="'+d.id+'"><td><b>'+esc(d.folio)+'</b></td><td>'+(d.fac?'Facturada en '+esc(d.fac):'<span class="rf-neg">Sin facturar</span>')+'</td><td class="num">'+money0(d.total)+'</td></tr>'}).join('')||'<tr><td class="dim">Ninguna.</td></tr>')+'</tbody></table></div>'+
+   '<h4 style="margin:14px 0 6px">Facturas ('+x.fac_n+') · '+money0(x.fac_t)+'</h4><div class="tbl"><table><tbody>'+((x.fac||[]).map(function(d){return'<tr class="ck" data-doc="'+d.id+'"><td><b>'+esc(d.folio)+'</b></td><td>'+(Number(d.saldo)>0.5?'debe '+money0(d.saldo):'<span style="color:#4ADE80">pagada</span>')+'</td><td class="num">'+money0(d.total)+'</td></tr>'}).join('')||'<tr><td class="dim">Ninguna.</td></tr>')+'</tbody></table></div>'+
+   '<h4 style="margin:14px 0 6px">Pagos con comprobante · '+money0(x.pag_t)+'</h4><div class="tbl"><table><tbody>'+((x.pag||[]).map(function(d){return'<tr><td>'+esc(d.ref||'Sin referencia')+'</td><td class="num">'+money0(d.monto)+'</td></tr>'}).join('')||'<tr><td class="dim">Ninguno.</td></tr>')+'</tbody></table></div>'+
+   '<div class="acts" style="margin-top:12px"><span style="flex:1"></span><button class="btn" id="ocC">Cerrar</button></div>',true);
+  o.querySelector('#ocC').onclick=function(){o.remove()};o.addEventListener('click',function(ev){var dd=ev.target.closest('[data-doc]');if(dd)verDoc(+dd.dataset.doc)})};
+ $('ocX').onclick=function(){xlsDe('Corte_Oleo_'+y+'-'+(m+1),[['dia','Día'],['rem_n','Remisiones'],['rem_t','Entregado con IVA'],['fac_n','Facturas'],['fac_t','Facturado con IVA'],['pag_t','Pagos con comprobante']],D.slice().reverse())};
 }
 
 // ================= Mostrador y Oleo por separado =================
