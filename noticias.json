@@ -1,10 +1,17 @@
 {
-"actualizado": "2026-12-29T19:55:36Z",
+"actualizado": "2026-12-30T06:19:04Z",
 "temas": [
 {
 "id": "minas",
 "nombre": "Minería",
 "items": [
+{
+"t": "Contraloría detecta perjuicio de S/ 30.5 millones a Autodema por terrenos vinculados a proyecto minero",
+"s": "Diario Correo",
+"u": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPcGhOcklNbS1rOHZLZkoxNFd1VUtrSFl3V2VvRUFwYUwycWRLSm40cF93S2xiNVY5bl9JT2dvS1lkVmdBeVJoU1g0dWtaREloSkdnZ0xIaUt1aEtiQWZUMTYzWEVuMEM1VklpUmhoZDh0dzhJUk9fQ0d2WHhSUFRJR01rZjlINm5FRkdOS0JLTGQ4dWdOQ1ROYmZfdTVpWlFucnYwQnRJNnpDOFJPcnl4Z1M3OTFVQVRSUnVrWTQ3U2laN3hJR0NXOURza3ktaktIb2FnbFZNWjlYV3pXX1BHQ1dsRTTSAfgBQVVfeXFMT093NTRFaTEtbEdlTWc5a1BYajZrZkNFbTRteUlVa3dubGh3WVA4RmhheG1jaUlkYjRSVU1SbW90ZmRNcUp0MC12UzNKZXdLaWhwbFNTOHlDTDQ1R2JSdjBzdC1RbEk4cXZGRnpjZU5QdG10YzlydzFlNGVaMlNaeFl6TWZ0Y1FhYWtOSTRJcmRNRW1LZG5ncmx5UUpkZmNBcVREcHVRNGZad29qVmc4UGZ4TTE1U1B1LWJfU3ZZTFhESm9zWm1hVHlRMmdBdXlNUEZzN3huUmZhbk4tWW55NEo4cE9YTUU0RlU0MDNFeXlqYXhueHVFa0o?oc=5",
+"d": "2026-12-29T21:25:00Z",
+"o": 9
+},
 {
 "t": "La Vía Recreactiva recibió nuevos visitantes este domingo, para estrenar bicicletas y patines que recibieron en Navidad",
 "s": "El Sol de México",
@@ -39,13 +46,6 @@
 "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVzVsRXA1czRFRFlTRWowVzdqM3FmaGQtZDI2SVBTa29NUUZDalI2bW1PSHV6UDlWbVBOZmFtWkNJeEotQkt2TWVNV3c5YnFwNUk1Zk5lTFFGUjVSMHNfay1qNHk4d29VcTRxZVNUZVhaV01qcWNNcGU5Y1djYTdfcl9hd1JMb19nWkdOR3RQR2t6ZXZWV1drbk01NHU5eXlmUHlBRlpnZUZOMEJfY0VRQmJzX1BJd29DUm5kZ3VHcDVJNTQ1NWxTb1ViSkhSbmxicTV4M0FR0gHwAUFVX3lxTE92X19VVTdGZTNuWTVLNWFtMlFfUmN4dUpHUVpPbHdyRUFseGlNamlQVkpZUFNtM2Jyai1FTFdGRFZtMDNxOVBQSjBNVnZBMkRhWmZONlpCX0NjZDViakFfVDhWM2RSZjdtNEc2ZmU3MWhXSVZYdy1BU2R4aVhuOHBSUk44eG9fcHVVQUhKc0hnMndXZ2lDVjlyQ25zY3dxaG9sQ0hfUVlYLUFEWjUxQXZLMmJkTDczOHZ4ejFnLTVrOFE3MEpKMXkxa1ZaSnRUMndQNzRiWERhM05pN0lMTUJMQ1FBcGRWNTFBbkY0STZaSQ?oc=5",
 "d": "2026-12-22T20:03:00Z",
 "o": 3
-},
-{
-"t": "La estrategia secreta de Dominga: millonario financiamiento para organizaciones que marchan a favor del proyecto minero",
-"s": "Mongabay",
-"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONlJYYnNQbjh4WmMyanFzV3E0VzBxeFQ0VTBJSEQ2VHplNjNvdXA1Ql9vWFNSOXVIYk9mSzhsbmJzMkI1YXJpdlhCellDTmRoLWN1UmNfSm5wYlhuYzZ5RXFXLTRTUjJHVHlxdVRnUmxBYzN5M0JuTEo4MDdlbjA1bjgyM1ZHektHdW5HTmFMN0NWWDBMbGVlNU9KNEZkQnBqNzVMdHdwOWVSSjVaLVZoUWNSSzQ1QV9DZHBtTFVXeUNnVXJ6VFFRUHlB?oc=5",
-"d": "2026-12-22T19:26:45Z",
-"o": 6
 },
 {
 "t": "Concluye Kingsmen Resources estudios con drones en proyecto minero Las Coloradas a 30 km de Parral",
@@ -108,14 +108,21 @@
 "t": "Registró Parque Industrial Toluca 2000, importantes avances en temas de inversión - El Sol de Toluca",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdGNQQlNGWEgzem9Jc0g5X1lwbng4VlYyaG1MN0tUQUlZOGJtbHJ4NEhzc29rTjdlem5pSnpFWmZUSnN6aVRCQXlPcWwyRjg3d2hFX2dxOHRPMjFCUDNBYVZONElFSTU0VlA4Sl9ZT05RYXRnTF9iNE0zN1RHMFRpLWFkekd5MjBWZHRmb1l5bkx1dEcwNWRSdHppYzFucjFrOE1XS3V0LTBnck5YWFRHVWdzZzR2U2dWeFJMYlB1a3Z1Zi1aTDFB?oc=5",
-"d": "2026-12-29T17:04:11Z",
+"d": "2026-12-29T21:02:17Z",
 "o": 7
 },
 {
-"t": "Kerry inaugura una nueva planta de producción de sabor de clase mundial en México",
+"t": "Nueva planta desalinizadora de Cabo San Lucas estará lista en marzo de 2028",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOdmVCR3hGclZNUTlsVmQtZW9Ma3JHbFZXaHB1TjVrZC1SVmNqZFJTVEdOOXRqWHhrdEM2UkNRUl9lX2YyY0M0N1J5Z3h4RXZJZ2h3U0x6eUFwV0gzN25oN3RYN2dQVndLTlZNd1ozUUNnenJGd2g5aVFzQ3pIS1hMbmIwNE55amJmZ2hWbFBXOURzT1Vzb2lIYWZzVzM0RlFYNFlZU1g4aGJCdTJkU1hWYVRwQ1FaSC1KZWxhN0hGWUFrcnZEa2c?oc=5",
+"d": "2026-12-29T20:31:35Z",
+"o": 4
+},
+{
+"t": "Helados La Italiana inaugura nueva planta de producción",
 "s": "Food News Latam",
-"u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQS1ZSMTdDWEVjeG10N2xka3ZrQ19TRnE3b3NzSTd2VGNFYlR3WEZQM3MwcEZXMXNfeFdCdTQzV3V4a2Q0LWdpaExsYWRYZ1BxTWxvSHZ5amVBbUpra2l1UEVOUXlSbXZiMDdfRk1kVUJRVDYyT3hzTFZVZE16YllacC1WdFh3ei1FUEd2X0pVWkM1c0RvNXlZOE9sSWkxaTNnak00XzhUSXRDcGQ1?oc=5",
-"d": "2026-12-29T14:57:13Z",
+"u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPY1h3bWFpNUdiMTE1UmNyYnFFa01aWFRQcDZ4eUlZUy1PX2wydElTM1RYbjJ5VXluWld3R2pnR2dtNnFuVzkwWDFNUjhaUUhNZC15T0ZRREVjYXBwSFdobVRZU3ZFa1c1WkJQTmJpWmFkbTk4NHFoU0VDZG0xMk8teFNtVWJ2SUpVQnc?oc=5",
+"d": "2026-12-29T14:53:49Z",
 "o": 7
 },
 {
@@ -175,13 +182,6 @@
 "o": 4
 },
 {
-"t": "Farmacias Similares ya tiene más de 10,000 sucursales y ahora construirá una fábrica para producir tres veces más medicamentos",
-"s": "Xataka México",
-"u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNLWJLZGtkcWxtdXJFYm9MM2Y1OHhGT2ZUUFUxMXNxTDl5ZEJTMUhYVFhaTklvRWtxMnNtWXYzdTZjQXlUOU4xSExRY2tjTmEySXVMaGhJQkNNXzhKSnJIRzZydnVOZmk2WEo0RDFLNFdnT1dQOHBVaExkRWdBV29VWXROYXBYWmpxdl9FWGY1bWx4TEx6YUxMVmtIbm9uS3ZyZkN0Z0F1ckp3eUVwdUZNckNNd1h5ZjhoR3M4LTJzeEFSSFZCQ1VPWFJ3cFg4d3VGQ0haZmF0RXVrVXZzS2d5aGlnTFJsYnfSAewBQVVfeXFMTzk4eVkxS3o0WmdYX0R2SDF0bHRmWS1LTUtjN3VrckN4UU40SmM1NTItZTZRSTd1a2lqOU9LQ3ZjcndLQmhzUlU5c0xtREdvN2prWUpuM2FUejZITUlEaUs3U05hUHB3c0N4Z1hpMGIzQm8zYnB5TW9QM3EtZjBTM2FuNEpaQXNKX1cxYm9MUTZCZEd6RGlSRm05X1NWenhwMl9TbEVudWZvUHVKWUJoNHJHMGJCdkNQaGNwaXBacnQtWGlwWWktclg4dHVqblhiOXdlaUMxUkd0WGVzb19CQ3dNX2V1ZXFVT0dBVHo?oc=5",
-"d": "2026-12-19T08:00:00Z",
-"o": 3
-},
-{
 "t": "Toluca suma 500 empleos proyectados con la nueva planta de Hubbell",
 "s": "LM Noticias",
 "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLUFLU1YtMW12b0ZzYktuMHBGNi0tNE0yZVhHbi13bTUtZHZnMlpGNVpYTmgxUklCNzRscWp6WnI4MzhraUkwdEZXN2V4VXhwNC1nRHJheVNfMnczN3lhYkdBV2ZBVGFNOUpGeWlPdmtKVnpxUFRndXJaOG5mZVktLXlQaGowWVdORHN2MmZxUzBiTUlOTmF2RU1DNkY3djRHUGMyTDVTVGh5QmtvaVcyZUhXRE0?oc=5",
@@ -210,13 +210,6 @@
 "o": 4
 },
 {
-"t": "Nueva planta eléctrica de San Luis Río Colorado iniciará pruebas en enero de 2027 - Tribuna de San Luis",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSGE4WXBxREpRdVppanVMV2U5UUJobndyOXhYRUNIZ0prWWlVRERUZGJYU1ZtV2NPT0Z0SjdxbHo3XzlKYkdPMnNGRk9DS3ZOSl9BMEFfM2taS2pQTW84b3NTdWJHdzVZUV95bXZaZHFlR2Rfc3IzT3JXdDdsNWtlU1o5TVlqQTBPeVp0c1BJMlY1Qy1uSkVoRjRlMDlUcl8tTjdsemFPa2JnU0wtMndSM29CZHRoS2s3YUp5T0hXbUtWZDhMdHpMaWhvYWw?oc=5",
-"d": "2026-12-18T01:22:12Z",
-"o": 4
-},
-{
 "t": "Va lenta nueva planta de Foxconn para Nvidia",
 "s": "Reforma",
 "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOdXhtX3Q1NFktRTBWQVBhZHAtb1VxRm56WDYtRmVDR1BRTzVEQTFSdklMQTI0dGl1WFRvNkMzVWVSMEdPbHUzTURKWFQtM3Q0bUxJVTctNXZ2X2hYTlJhNXdoVTlUY3pKbTJQbnktc2FudE16Z1BVbWNienhWRXhsUnpOcHg?oc=5",
@@ -225,8 +218,8 @@
 },
 {
 "t": "Laboratorios Best invertirá 1,000 millones de pesos en nueva planta para surtir a Farmacias del Dr. Simi y exportar en EU",
-"s": "Yahoo",
-"u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPemxNSW9lQlZqSEJheFc1NVE5T2UxcF9yN2JZZ3o1a1V5V1pIT3Y3NzRSTzBIX2lHSnNuZjZvUS1MQjIwZXFzcWdOMlBSeWZVN1JyVjhXMHl4dC02UWNERmtaQlgzMUdWZGdIZnlsTDJUQ0V3LW9BLUdPR0t1RloyWEliSWdXd3pOTmdpZWU0MA?oc=5",
+"s": "El Economista",
+"u": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNZXdzOHI4ZGUza0MzMjhzRXhjOWZaOF8zWFJxVklkMV9LaEU1cUIwTWpfNEo4SkVrRENqdkdUMjRDNS1tQWQtRFhLZ3RuTFZIRkdYenpxMzQ5WGJkTHNBMXhwTUV6MDlmbXk0dW9JeTV6XzJnU0xfdHBXQlNaTmRzc05ITVNaMFQ2WjhfTmlUZXV3S0I1V0pXQjZnMWQ5eWdpWjRuQUhaVlZhaDdnLXpWRVU0cDg4RENVSlBLV3BlVUI5dFEzYTVRclBOSS1VZ25zM0xjWmZrM0ZCTmxFdFQ2SGxYWVREcmRPUFlJN3NHTkppUdIB9wFBVV95cUxOTFc5ZnFOdGlNV1E5bFQtdEo5OUNzMjBwSnBvWV9BY1hYbHdEZzFYWXNNZXdDal9zNFI4MUk3YmMxZVlhdnhlLXFnZ0xVRktTSFRXc1FFSGRJdG9zcDA3NzVFNDE5SC1KYzdtUHBGeGtYM0pOOVhtdmszSnVnUHpjNTY2UzVndkR0ZDJxNWVEMTZaY0ZMSXFiNXVXMWtnZmVORk5rN0prTDQyamxZNUJJZ2ZNUEhSQ01jMVFMbmhpRDZ5dU5NNjN4WkVneDhDMk9hTkc4WTQxa0ctUzBWN2s2N0RTdFhjelVzQ3lXTlJ1bnVDVVpIa0tN?oc=5",
 "d": "2026-12-17T08:00:00Z",
 "o": 7
 },
@@ -288,6 +281,14 @@
 "o": 4
 },
 {
+"t": "Guanajuato suma nueva planta de manufactura con inversión de 10 millones de dólares",
+"s": "MexicoIndustry",
+"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQWGRtaWpyVEtISkVFR1Q1UEgtcGRPUmhXYzVGbUt0ZE1UVGtXakJkVWZHdGN2cTJrYmRJUzdCbjZQODd0T0x3WFIySWpNTlBKQ2F0akJFbkppTnFyZ0xqdVV5S1U0WGdDWW1KZ2JqMnJ1aVJJbHpwc2RVOTNyZmtjZ0FSd0FNaEZvUVlmUklKa2Z4eDloYUFkaW1mTi1scFNnRjFCUF82LXdOVkR2U014S1YzRG9odktuaWc?oc=5",
+"d": "2026-12-14T15:30:00Z",
+"o": 7,
+"c": 1
+},
+{
 "t": "Mujer lesionada en choque frontal en el Nuevo Parque Industrial",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUEtVVTBPRFl2bS04a3RHdkxmR2Q4RHU5Uk1oVkREaE42LUNmeGtHaTVBVmIzTXZSdl96SU8wVFVDNjF4T3RpTHZ3eDkxQmlhT1pxaTlla1YzVXp2azNCNkR4TGxpSW1MdlBEeURqWmhaam9mVEVGNlRlalZYY0tZdy1YT29nUXdFLTJra1dzSENuSk1jcXRPMGxOcXM0bGdpR1phOW1Mbkc1U2hSV1AxLVRYbkpPdnJjRTBoQmlsaw?oc=5",
@@ -302,18 +303,18 @@
 "o": 4
 },
 {
-"t": "La nueva planta de Volvo refrenda la confianza de las empresas globales en México: ANPACT",
-"s": "Vanguardia Industrial",
-"u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTE4tNG51M0xpbDYzcU5OWnJZeUs1R20zd2U0VV9FZmF3R2xaUEJmekoxTHhnMGVfWDU1bWF2bjhtU3JnbWxmdERrUzh5Z3BEaVJxeEFFVXk4czl1aU9Xd2dOdXRCOE9ocFIwX2xiR3ZtY2FRbmpIZDdVWERQZlN6VWt1Vm5VeTdsRGpkbHM5TGtLTEI4YkRxT0ZZQzNjWDBZcFlhWDlhUkFFYnZxaGlkb1hoMmRSZFdYQnBpb0dRak0?oc=5",
-"d": "2026-12-11T08:00:00Z",
-"o": 4
-},
-{
 "t": "BBVA impulsa inversión industrial de MRP en corredor Cuautitlán-Tepotzotlán-Tultitlán",
 "s": "T21",
 "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNU0lCMElkeEQ0TEJkV212d0xtWnZyRENlTER0MEZiNWQ3d01NOEhOdEREWFJJbHNmMThVN0dvVVVVbUxfNEFYb1A5eW1vVUVGamlEd3hicFFaY2s5ZUxxeWMtdl9GOTlMQy13RDNnMU43TUktX0R2UDhOM25DRmx2SS1iX05HcXV3QldtXzN5ZVJVeExvOWhMSDlNc1dVcHpLWjVSUWFyYjc?oc=5",
 "d": "2026-12-11T08:00:00Z",
 "o": 3
+},
+{
+"t": "La nueva planta de Volvo refrenda la confianza de las empresas globales en México: ANPACT",
+"s": "Vanguardia Industrial",
+"u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTE4tNG51M0xpbDYzcU5OWnJZeUs1R20zd2U0VV9FZmF3R2xaUEJmekoxTHhnMGVfWDU1bWF2bjhtU3JnbWxmdERrUzh5Z3BEaVJxeEFFVXk4czl1aU9Xd2dOdXRCOE9ocFIwX2xiR3ZtY2FRbmpIZDdVWERQZlN6VWt1Vm5VeTdsRGpkbHM5TGtLTEI4YkRxT0ZZQzNjWDBZcFlhWDlhUkFFYnZxaGlkb1hoMmRSZFdYQnBpb0dRak0?oc=5",
+"d": "2026-12-11T08:00:00Z",
+"o": 4
 }
 ]
 },
@@ -321,13 +322,6 @@
 "id": "acero",
 "nombre": "Acero",
 "items": [
-{
-"t": "Las 10 inversiones empresariales más grandes de México en 2026",
-"s": "MexicoIndustry",
-"u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZkNRenRMTWZjeWtLWGhiRGoxSXlJUVdGQWozeTZDaUo0eEgzQmJTODFPMzRHZk1jbFF0dlpGeUlRa3ltYUFDcGVPLWFpNG0yMURmSk5sanVKY201M1gyTzdFRW9xY1p5TlJscTZDbVhSc0dLR1pnVkpkaENSYWdjNlJsMWxKcER1ajAxRzRmZ0tJaDhSNWo5UlYyT1d3UQ?oc=5",
-"d": "2026-12-22T14:30:00Z",
-"o": 3
-},
 {
 "t": "Avanza consorcio para adquirir AHMSA, pero aún no hay compromisos de inversión",
 "s": "El Sol de México",
@@ -398,18 +392,18 @@
 "o": 6
 },
 {
+"t": "CFE pone en riesgos generación de energía limpia: solo asigna 12 de 67 contratos mixtos",
+"s": "Infobae",
+"u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTU9BazNNY0w4WkNSeVkzV2NsRE5GaGpqTzY2UDFHRWVaWV93WmpucnhjYlNiVEFfMTJucGkxU1FubDV1dF9PVzluQmJGaXJUeHpJZ0tGM3FaenM5c3d4dm1tZmJoQjc1ejZqUElEQjRWNXFUY0xsREJ5c19JTUNQQk9HZFlVTjFwNzFQRjZYeHZNbWlzeUtzbF9RTUEzWUZiM3Y4ZDNLZjlGNkl2OU1YQ0laMG16RDFPY2RYTXZCcFoweDA1SldZWdIB4wFBVV95cUxQUHl4UkcwWXlSQUoxRV9NOEdGM0hJU19FNDYzd0VpOHp2X2h6aXVIa1NwRmQ2Mnp2SDUzUXJsZEhsUmMtLTkyUTFRZmVpbzBqenFHcjQ3QTJkV2NvdlNFTmlYX3hrM0JkSmZRV2lWR2kzZ1dnelQ1eW54cXZiYmQ5WktBdVJYTDkySlM1a2JYLUprUDgwVlBJUzZVeUVHMDdtWXp0RmUzMXpqRm91cGZmTTdlZE1iRDNaMW1xbkt1TDNkM3hsYVZ0VTIydXR0UXQ1TkU5cWU4Tk5zdEc4TzFndWw0WQ?oc=5",
+"d": "2026-12-23T21:14:00Z",
+"o": 3
+},
+{
 "t": "Puente bulevar Aeropuerto León: prevén iniciar en enero de 2027 con inversión de 413 MDP",
 "s": "Periódico AM",
 "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPWm1OTkNPUk9xYzJHVi1XMG1oc1EzMHFHc1RlUXRQLU95OTh0aTZ1a3NDaFFJRTZBakF3U0tCU1YxdTZjcXJDaUktMTlzRkRyOUdhMnBLVWduaW5GakkteFUyemFtS0JMV3B3QUpCZUZqaWRKUDJFMWVOTEV2ZWkzSEdqSFVwNGxYVElmVjJ4NFNQbzVuMnUxd1lxVG15QXpZeHF2dEhUY2xTXzN6NWN0UGdibmh3YW1wbHV6bElhaWRMMWMzbkJHSHFrV280SGN5aDJnZQ?oc=5",
 "d": "2026-12-18T08:00:00Z",
 "o": 3
-},
-{
-"t": "México abre licitación para proyecto termoeléctrico de 500MW",
-"s": "BNamericas",
-"u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTWxBc05LcDNaVUFUaElvRXdyYVI4QmIxMWNQWnRQMnpzbEoyWGdDUGdKaFc4Mll0Ni1fTWl6cEtPMXNGRTNuaVV3d0x3WEloQmlEZmNqbExmZF9RVUJXSy1WLW5uanNROU5EMVZCTDM4d0k0aXdwcmNrRWs4RXBxeHpBdTdCTUVfTmN4LUNfNUVTcEdXV2t5RGF3ZGVOZFIz?oc=5",
-"d": "2026-12-16T13:47:10Z",
-"o": 4
 },
 {
 "t": "Pemex detuvo sus licitaciones para nuevos proyectos debido a ajustado presupuesto, explica Banxico",
@@ -438,6 +432,13 @@
 "id": "jugadores",
 "nombre": "Empresas del sector",
 "items": [
+{
+"t": "Sin permiso municipal, avanzan trabajos para construir 300 viviendas del Infonavit en Fresnillo",
+"s": "B15 Digital",
+"u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRW5Lc1FhNGpkN0xIdG5CSUN0S3pocGJVM2pDX3ZwcU4xM3dWc2djRjZZRWFEZTVOTGw2aGl4bERFb1dpYXI4eEJoOXV3TldtLVJHWTZYc0lGeHdlSkx5MGllTHc1VUZQdXJaV1JpYzRlRmI0dU1fbG5MU2hPTVNTNy1MZXlaMTJZZDVsZWM0VWFNM1JkeTJwZEpqcWY4WHNWRXl0dE1pdkpaZ1dvSmNhMFlveGh6dXk3YWFaMXVuY1hvTm5YUXozaG1LYVppUQ?oc=5",
+"d": "2026-12-29T19:56:39Z",
+"o": 5
+},
 {
 "t": "Avanza construcción de bachillerato Margarita Maza y Centro Comunitario México Imparable en Fresnillo",
 "s": "B15 Digital",
@@ -472,13 +473,6 @@
 "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeGZVaXNxTlVsZTB6NlJKYV8yQ240TmFOU0ptSUNCdmVGbnEwaWhGQWZTblRWU3llUVZrVHQyX0dtdDl1Nmp2STNyQlh6QjdCRk1PU25hQ21uSWhydTR1ZjNaMzRFdWplMXotRWFiX0FOY01HSUtLbC1ycThicng4Tm11Y3k4RDQ?oc=5",
 "d": "2026-12-22T07:49:14Z",
 "o": 3
-},
-{
-"t": "Grupo México Transportes acelera su expansión ferroviaria con una inversión de 370 mdd",
-"s": "Industry & Energy Magazine",
-"u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNal9jTjN6M25MWjNZdFl1R0Zrb19UbGo2OWNkYWdtR3VGZWZ2cFotWlhvV182dXVJWVVNVHo4ZWRKT0l3WVNqZG8zOVdNU1FWeVZVZHB0cGNKMGpQbW1aSHpHSUNXWUJ2emJuWmV0VVJhbE5ESXIxM2hESU5IYnhzSHh5LXJqTHdMVzVKRG9saEwzbTZrQVZEQXpqMFZqR2ZaRjFya0RLZlMwWkpqZmZybjItZ2xYZUxuTEFqMDVB?oc=5",
-"d": "2026-12-21T19:15:34Z",
-"o": 6
 },
 {
 "t": "Belgrano Cargas: qué reclamaron las cerealeras y Grupo México antes de quedar fuera de la licitación",
@@ -580,6 +574,14 @@
 "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOY19tNE1IR0VoU1NjXzNMV3FnckxCTVgzR2UxLUhuRGs3bTRSOHlOelM2OVp3QlBwVlhSM0pzbkhzeC1OWVp0YXZmZ0k4dnItZy16Y2VDNElScVNrb1dJTnd5cFMtMjVQbGhOcmZvUzJoT0Y5cEZZTmswLUV3MHBMVi1vX20zNmUxQnZYTWNNRFB3YS1xQ29BTnZHR0NidzQwb0lRX3pTQ0lZWWwtcWJIajZSS2NvT1lDWmpYUzNqUUx4UDhINThmQmp4TzYyUQ?oc=5",
 "d": "2026-12-15T08:00:00Z",
 "o": 3
+},
+{
+"t": "Guanajuato suma nueva planta de manufactura con inversión de 10 millones de dólares",
+"s": "MexicoIndustry",
+"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQWGRtaWpyVEtISkVFR1Q1UEgtcGRPUmhXYzVGbUt0ZE1UVGtXakJkVWZHdGN2cTJrYmRJUzdCbjZQODd0T0x3WFIySWpNTlBKQ2F0akJFbkppTnFyZ0xqdVV5S1U0WGdDWW1KZ2JqMnJ1aVJJbHpwc2RVOTNyZmtjZ0FSd0FNaEZvUVlmUklKa2Z4eDloYUFkaW1mTi1scFNnRjFCUF82LXdOVkR2U014S1YzRG9odktuaWc?oc=5",
+"d": "2026-12-14T15:30:00Z",
+"o": 7,
+"c": 1
 },
 {
 "t": "Nissin Foods inaugura su segunda planta en México en el estado de Guanajuato",
