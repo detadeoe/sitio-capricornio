@@ -1,16 +1,16 @@
 {
-"actualizado": "2027-01-02T06:05:47Z",
+"actualizado": "2027-01-02T13:39:08Z",
 "temas": [
 {
 "id": "minas",
 "nombre": "Minería",
 "items": [
 {
-"t": "Noviembre: Pilgrim’s inicia operaciones y Durango presenta plataforma de inversiones y empleos",
-"s": "Notigram",
-"u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNWkFFNmZCNHVnQjdRVld4VUpNS0RWYU1wenZzN29ySlZRaWViUnd6OGhxYUgxc1hWVVo0RzNvajJ0SzJxd0NUYUZybGdXTjc2UDZxLXhzR3NTMXZsRFkzSkZabzNBTlBEY2ZHbjZhdkctSVFxYTEtTUg4TnIwYnpWd0pXWlRBVmJrOFMwZWh6cWd3MUpneTZYMHEwQ1ZMNDNhbkJVYXFPWFBEUnNlYVdQVnB1emNSMHA0NWNVbTc2MmN6V0psM3lpbFVZREFvVm54TEYzTU9rTl9HUG5qUEhyYXBSWTFRdw?oc=5",
-"d": "2026-12-31T20:06:27Z",
-"o": 7
+"t": "JET inicia operaciones en Padre Hurtado con 120 vehículos eléctricos compartidos",
+"s": "El Diario Santiago",
+"u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOb01mUjVXOXJmcC1IVWpLc2NITFY3blB2UlNsdkdxd21GNkNfazNqZFhUR2QyMnhyejJWWUdEYlY3Wlc2ZWFQbW9PM000NVZBaHhRekE0VDNQZVFjei1NR056aWdIV3VzR1ZmSENLbzZud0tZV1BaQ1RUUVFMaEhqY1JFQmxoRU00T1R0M3dHT3RrZw?oc=5",
+"d": "2026-12-31T17:32:29Z",
+"o": 3
 },
 {
 "t": "Naviera Universal Africa Lines inicia operaciones desde el puerto de Guanta",
@@ -48,6 +48,13 @@
 "o": 9
 },
 {
+"t": "Tren Lima-Chosica inicia operaciones este martes 29 de diciembre: Así serán sus primeros recorridos",
+"s": "Infobae",
+"u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVzVsRXA1czRFRFlTRWowVzdqM3FmaGQtZDI2SVBTa29NUUZDalI2bW1PSHV6UDlWbVBOZmFtWkNJeEotQkt2TWVNV3c5YnFwNUk1Zk5lTFFGUjVSMHNfay1qNHk4d29VcTRxZVNUZVhaV01qcWNNcGU5Y1djYTdfcl9hd1JMb19nWkdOR3RQR2t6ZXZWV1drbk01NHU5eXlmUHlBRlpnZUZOMEJfY0VRQmJzX1BJd29DUm5kZ3VHcDVJNTQ1NWxTb1ViSkhSbmxicTV4M0FR0gHwAUFVX3lxTE92X19VVTdGZTNuWTVLNWFtMlFfUmN4dUpHUVpPbHdyRUFseGlNamlQVkpZUFNtM2Jyai1FTFdGRFZtMDNxOVBQSjBNVnZBMkRhWmZONlpCX0NjZDViakFfVDhWM2RSZjdtNEc2ZmU3MWhXSVZYdy1BU2R4aVhuOHBSUk44eG9fcHVVQUhKc0hnMndXZ2lDVjlyQ25zY3dxaG9sQ0hfUVlYLUFEWjUxQXZLMmJkTDczOHZ4ejFnLTVrOFE3MEpKMXkxa1ZaSnRUMndQNzRiWERhM05pN0lMTUJMQ1FBcGRWNTFBbkY0STZaSQ?oc=5",
+"d": "2026-12-22T08:00:00Z",
+"o": 3
+},
+{
 "t": "Concluye Kingsmen Resources estudios con drones en proyecto minero Las Coloradas a 30 km de Parral",
 "s": "El Sol de México",
 "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNHQ4Tjh3SzQxUEc3ZzJnMkFVcEwxclRDV0g2ZkltaHlKelhyV1ZRVzdTT1JwdGhzRjRaRkdNZldZVzQ4cVdCZ01kc2VteFhUWTRmcFdGUUtEVFFEN0pqZEJDbGYxSzNfMFBRUWZEQ2pIX2ZFUnVZajIzQzhjMEtIR0JuMGdZaWVJQUFnSV9xR3ZnN1A5Ykt4RVVMN0JPaUVMLUZtM0FhTVVyNmxBRllTZ2xsU081d294c2h5WjRGclRmVHg5dllUNC1IZ2duUzFXczIzV2pFb3RVMGFTOG1Z?oc=5",
@@ -76,13 +83,6 @@
 "d": "2026-12-14T22:18:53Z",
 "o": 3,
 "c": 1
-},
-{
-"t": "Javier Arroyo y proyecto minero en Penco: «Es la gente la que puede defender su territorio, que no gane la desesperación»",
-"s": "Observatorio Latinoamericano de Conflictos Ambientales (OLCA)",
-"u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE54TGR6OUo0aHNuYnJTcUFob1JRclJCRlhtcHdnQ0t5YkdnNDFuenY5bWhSdmg5MEtwanZaR0l1VW5Wa3RyVU9xM0N0eEJCNkFqcFJNOUF3?oc=5",
-"d": "2026-12-12T08:00:00Z",
-"o": 6
 }
 ]
 },
@@ -91,13 +91,6 @@
 "nombre": "Inversiones industriales",
 "items": [
 {
-"t": "Rescatan a trabajador atrapado en una máquina en parque industrial",
-"s": "Meganoticias.mx",
-"u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcDhqOXVLU2FZcm9BRU81dXpuUlFINmV6SS1MZUU4bWtnX2FzdEpDaENnUWUwdzA3WG0zc0hKN2h5Q0czdEhWRFpfVDQ0Rk5OTjBGdVVTMjRLNTBXVjFvSHR1bkRmNHNwQk1Wam9DU1h5VS16T1FEeEo0YVBuX0Q4Q0JfajQ5WHhvSzgyRkRnSjBYSjI2OGUzc1Y1UkJOczFRZ1dTTjQ4eE10bWxIWWVPZ3B6SlNLYmUxVUtTMGJUVTJTdw?oc=5",
-"d": "2026-12-31T20:45:00Z",
-"o": 4
-},
-{
 "t": "Millonaria inversión no ha logrado activar el Parque Industrial de Alta Tecnología en Cajeme",
 "s": "La Tribuna (México)",
 "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQN01qTHRCZHFjQkN5M0Q4LXI1QUhpV2NaYWJfV2tGbWdwM282ejl2Z2hUMWc1bDhCS0p1VkVsbVhqUlhYVmJLMlZCSmJZV1pQaEc0MG0ybWpnNTNwRzRnZnRQQTV4VGJ3MThaTXMyNjVqRGFVdGNYaU1pM2Nid3ZTN1dndnVEd29uNWFXYlFUWFRrSF9ka2VqY1d3VmtmRFd6NTlJT2VEeV9sb1VJbnc0N196VXJoSFNoaWpYa0lwbDlTUzZfMnBPeGxDWXBPeWpKaEttVVl3Rk0yeVRxMjhNdnNSVkVlalBk?oc=5",
@@ -105,19 +98,19 @@
 "o": 7
 },
 {
-"t": "Queda atrapado en maquinaria y es rescatado en Parque Industrial Querétaro",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeFVEUjg1RjlpeWNuMkdISmozOWVPRmxZdDIyQUFFRl81UTZpd3kwcXpJcHdFSGREeFdVXzBWRjZETkRLa2JZUjQ3d1R5LUNGZHFnRGo5X0NCYnBOQnhjV01oNG9rd1lMclBlVlR6d0RJeXFfZnY1cGo1S3d2Wk10clV4WHdSRWU0VmdoSkFsNGVmWlYxQzdIejVsMjJGNGxGbVduSlp1UzVpbk43bDJYSXZKVmJpcHkybVZEdmQ5c05PaV9Ka19xbnh3?oc=5",
-"d": "2026-12-31T00:11:17Z",
-"o": 5,
-"c": 1
-},
-{
 "t": "Vecinos buscan reparación de cruce vial entre el Parque Industrial Pacífico y Barcelona Residencial",
 "s": "El Mexicano",
 "u": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTWNGYnd3eTYyQktRNWxjOGdGeXdkeDNCMkh1ZjVCNjhuNzJkcFd4enJ6NW5ZVnYtNzBHcUxnVFB0SkVWdmRXc25YQ0NZcTJVZU5vczRuOFd0Y00yMWhIcFJrQnVKRmI1Tnp5SHRjcmEzamJYY0xEMlBvLW40R3dRbS0tWU9qSzFkREo2MERCSS1BdGhvWDhxZzNWVkdFdG4xNkdSRWpqSlZ5OVEwakFWaGRWTmJmYWh3R283aVluNUE1SWRfcjVDYy1EOTcteVhMYjJaZDB2WXJpNEZZRnVkaHZxSQ?oc=5",
 "d": "2026-12-30T22:44:14Z",
 "o": 4
+},
+{
+"t": "Queda atrapado en maquinaria y es rescatado en Parque Industrial Querétaro",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeFVEUjg1RjlpeWNuMkdISmozOWVPRmxZdDIyQUFFRl81UTZpd3kwcXpJcHdFSGREeFdVXzBWRjZETkRLa2JZUjQ3d1R5LUNGZHFnRGo5X0NCYnBOQnhjV01oNG9rd1lMclBlVlR6d0RJeXFfZnY1cGo1S3d2Wk10clV4WHdSRWU0VmdoSkFsNGVmWlYxQzdIejVsMjJGNGxGbVduSlp1UzVpbk43bDJYSXZKVmJpcHkybVZEdmQ5c05PaV9Ka19xbnh3?oc=5",
+"d": "2026-12-30T19:46:15Z",
+"o": 5,
+"c": 1
 },
 {
 "t": "Trabajador sufre grave accidente en planta del Parque Industrial Querétaro; quedó atrapado en máquina",
@@ -133,13 +126,6 @@
 "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLUFLU1YtMW12b0ZzYktuMHBGNi0tNE0yZVhHbi13bTUtZHZnMlpGNVpYTmgxUklCNzRscWp6WnI4MzhraUkwdEZXN2V4VXhwNC1nRHJheVNfMnczN3lhYkdBV2ZBVGFNOUpGeWlPdmtKVnpxUFRndXJaOG5mZVktLXlQaGowWVdORHN2MmZxUzBiTUlOTmF2RU1DNkY3djRHUGMyTDVTVGh5QmtvaVcyZUhXRE0?oc=5",
 "d": "2026-12-30T15:00:21Z",
 "o": 5
-},
-{
-"t": "Nueva planta desalinizadora de Cabo San Lucas estará lista en marzo de 2028",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOdmVCR3hGclZNUTlsVmQtZW9Ma3JHbFZXaHB1TjVrZC1SVmNqZFJTVEdOOXRqWHhrdEM2UkNRUl9lX2YyY0M0N1J5Z3h4RXZJZ2h3U0x6eUFwV0gzN25oN3RYN2dQVndLTlZNd1ozUUNnenJGd2g5aVFzQ3pIS1hMbmIwNE55amJmZ2hWbFBXOURzT1Vzb2lIYWZzVzM0RlFYNFlZU1g4aGJCdTJkU1hWYVRwQ1FaSC1KZWxhN0hGWUFrcnZEa2c?oc=5",
-"d": "2026-12-29T20:31:35Z",
-"o": 4
 },
 {
 "t": "Registró Parque Industrial Toluca 2000, importantes avances en temas de inversión - El Sol de Toluca",
@@ -177,6 +163,13 @@
 "o": 4
 },
 {
+"t": "La nueva planta de ECI generará 1,200 empleos directos en el primer trimestre de 2027",
+"s": "Vanguardia Industrial",
+"u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOQTVLMUR3R2czVlJuNUQtemg5RmtWZ2lSTWZrdXp4R2NwS0R0bWlILUlZbmd2TDNwVUJxT2thQzNFbld0VmN0VS1qallsMUtZR1FvamhQSzRIdG5ydExtWlVDMk1FMUZUZ1M4a1dvN3NfX1ktTmFKNERaS0hldWpOY0FUbDZWUWhzcUtiOWVZZFpraHBoOWVlQ3lvOVVIeTYtVVJWTEdwVHR4WEhOM1F6NVFrbHhaTTNtMXVJ?oc=5",
+"d": "2026-12-25T16:27:27Z",
+"o": 5
+},
+{
 "t": "Consolida Gobierno de Hidalgo el Parque Industrial Tepeapulco Para Abrir Espacios Para La Atracción de Nuevas Empresas",
 "s": "Diario Noti7",
 "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9NSEJ6Y1Z2T1k2YTA4S19Na2YzaVo4aWh0dUUwRmg1VzhUNzFTVXNVcVRfN01EQmotZEd4X0F5dWZTdHRhVU1NR3l1QXc2RUxCaGc?oc=5",
@@ -184,11 +177,11 @@
 "o": 4
 },
 {
-"t": "Farmacias Similares ya tiene más de 10,000 sucursales y ahora construirá una fábrica para producir tres veces más medicamentos",
-"s": "Xataka México",
-"u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNLWJLZGtkcWxtdXJFYm9MM2Y1OHhGT2ZUUFUxMXNxTDl5ZEJTMUhYVFhaTklvRWtxMnNtWXYzdTZjQXlUOU4xSExRY2tjTmEySXVMaGhJQkNNXzhKSnJIRzZydnVOZmk2WEo0RDFLNFdnT1dQOHBVaExkRWdBV29VWXROYXBYWmpxdl9FWGY1bWx4TEx6YUxMVmtIbm9uS3ZyZkN0Z0F1ckp3eUVwdUZNckNNd1h5ZjhoR3M4LTJzeEFSSFZCQ1VPWFJ3cFg4d3VGQ0haZmF0RXVrVXZzS2d5aGlnTFJsYnfSAewBQVVfeXFMTzk4eVkxS3o0WmdYX0R2SDF0bHRmWS1LTUtjN3VrckN4UU40SmM1NTItZTZRSTd1a2lqOU9LQ3ZjcndLQmhzUlU5c0xtREdvN2prWUpuM2FUejZITUlEaUs3U05hUHB3c0N4Z1hpMGIzQm8zYnB5TW9QM3EtZjBTM2FuNEpaQXNKX1cxYm9MUTZCZEd6RGlSRm05X1NWenhwMl9TbEVudWZvUHVKWUJoNHJHMGJCdkNQaGNwaXBacnQtWGlwWWktclg4dHVqblhiOXdlaUMxUkd0WGVzb19CQ3dNX2V1ZXFVT0dBVHo?oc=5",
-"d": "2026-12-19T08:00:00Z",
-"o": 3
+"t": "Laboratorios Best invertirá 1,000 mdp en nueva planta farmacéutica en el Estado de México",
+"s": "MexicoIndustry",
+"u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYUQwVGx5eXI1a1JuaTYtZ3NXUHpLQ3o5Wi1SZXdkQnQyeU9HaGc4LXkwNHhka0dFaUVBQzdWWWhSYWNDSWY4aTMzcXZWVHlCZ2V6Z0FQX1Z5TGlfZVFMSENzVU02dTZ4ZjE2bHo0MTJkXzNZUThUcGQ4OGRYUmlyMEFWOXFtc1ZxUlBORzdIOXlPTVpZSjFRU2ppSUZrRnp2Y3h0TU5QYW9NNERzZm94REhpSEllR2dLaU9qLWdBT280dw?oc=5",
+"d": "2026-12-18T08:00:00Z",
+"o": 7
 },
 {
 "t": "Laboratorios Best invertirá 1,000 millones de pesos en nueva planta farmacéutica en Chalco; triplicará su capacidad de producción",
@@ -303,6 +296,14 @@
 "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQWjZXY0JTNUs4UUczY1VJQ2szZXhHbTE0TmRtLWo4UDZlMzdjS0M3M2pZWHVwUWF5MDE3cXBXd2dfcWtuNXp2VE9Jc3VKSkNNVjc4NTAzQ3BVMGxaQk5VZ2N3VmdObjFndDVZUGpkLUZfeHlsSnlZLXNaODlTTmV4bUFZNGQtZkx4Z3hXbmV1Wlp1YnhrMGtiTmkzbVY0Q1YzS1BRVG5tZ0p2cWNpTnVIaF95Sk5UUVRoWEtFNXpsSzVrY2xtYmd1dnFyR0FVNGZTQ3Fn0gHYAUFVX3lxTFBKNjY5UWk0WXNGdzBfVmNSQzRrN1JEeDR4VUVCeVFvOHJpMFdYR1BtMnRyZW9pbjVIX2kydGc2MkFJMFpCbzBJbFV1OXBxN3hIYnFjXy1SdTFjN0ptOE5vbERINUFNbGM2eHFuTEpxdWxuUFVOR0Y2RnVxeEtCWW5oVWttbk5MR2xmNENlc2lVeE1kQWlJb0RiLS1wNWtTdjFCVXZYdWloUVN3akdHOTRkTDVtS25xRHpBdGZBVGsybWtsYzlkQ2ZqbVM2dlpvR3l1VENPSW0yVg?oc=5",
 "d": "2026-12-15T20:16:00Z",
 "o": 4
+},
+{
+"t": "Celaya estrena planta de residuos peligrosos; invierten 85 millones y genera más de 80 empleos",
+"s": "La Silla Rota",
+"u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVWptY0lKYXROTENTVHJ4elhsMWowMTVLelIzUS1sa2pCbjN5ZTdHWDVWUVhFaU9NckdUSFowLXc1ZGFFMWhQYlh3MDB6c3dyZUNkX0dXZE5odkxLM3BPVWdpaEh2cTY0dEdsWmd0VkNDLTc1bEQ1Vi01emRPNUxkY28yc0pvYTluNHRiYkNmM3RnNi1DQVBjR3JHNXpRSjJBR2RqanpDaEtzVi1XUktrYklXOGtpN25uVVE1MlcwLTc2TDBDRDlFUTZUVmFEZFdH?oc=5",
+"d": "2026-12-15T18:28:58Z",
+"o": 4,
+"c": 1
 }
 ]
 },
@@ -421,6 +422,13 @@
 "o": 4
 },
 {
+"t": "Analizan ampliar flotilla del Platabús",
+"s": "NTR Zacatecas",
+"u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5PSnRPZ2pLYTdkcWtrZTdVd0pwQ1JZcEVzekRQaTVUV1d3eXEzZjdrRkNWOVp2ZzVtMU1sM0RSVkJQRUt5aVFEUlhtOUlXTmpsQ3d3em53SnJHRzNpY1E3RkIwOVdJdnBBNFBZQURuRkgySkU1MkItbFVBQzk?oc=5",
+"d": "2026-12-30T12:55:41Z",
+"o": 3
+},
+{
 "t": "Sin permiso municipal, avanzan trabajos para construir 300 viviendas del Infonavit en Fresnillo",
 "s": "B15 Digital",
 "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRW5Lc1FhNGpkN0xIdG5CSUN0S3pocGJVM2pDX3ZwcU4xM3dWc2djRjZZRWFEZTVOTGw2aGl4bERFb1dpYXI4eEJoOXV3TldtLVJHWTZYc0lGeHdlSkx5MGllTHc1VUZQdXJaV1JpYzRlRmI0dU1fbG5MU2hPTVNTNy1MZXlaMTJZZDVsZWM0VWFNM1JkeTJwZEpqcWY4WHNWRXl0dE1pdkpaZ1dvSmNhMFlveGh6dXk3YWFaMXVuY1hvTm5YUXozaG1LYVppUQ?oc=5",
@@ -510,13 +518,6 @@
 "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPN1pIeTV1LWlTMWFOdV9SYVQwOGZqRkdkREdiTnBZRU8zM1kyeTVWT3kyWXR2bXNUZm9Qb3lXaTBEVHBVZ3dXdzZnVkZMdXZmUGxTSGx2WXhib3UzR25sR3NlbGFPZFJBR2JRSVg1N01xMDhLZmlOUjRFQ1dncWswV2ZDRFlKb1V3dl9ta3ZJWnN5OUFxQmJ5N3N1b3lJdw?oc=5",
 "d": "2026-12-13T08:00:00Z",
 "o": 3
-},
-{
-"t": "Los líderes de Tecpetrol, Techint, Tenaris y Ternium coincidieron en que Vaca Muerta y la minería aseguran inversión por muchos años",
-"s": "Shale24",
-"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQeDRmd1RuTFcydUFPYWRYcldLZzl1MDV2VzNtN2ZhM1RoZGFHc3FmcUN1VmN0TTJ1dDNlU21YQVJzQUdfSU4tcGhWM3loVkxKcVRGWTBMYlotdmZXSExqdWNSV2RjWlhHbTJvNXNRSVVJbVRxQnZINEpvQkVWd2RJQzZlMDU5X1dReWlfNm1MQ1hVYk9fUmRwV0dkbmhDNWgyVTJGWmxiaU1Hel83VTc4a3ZZTHpWQlNXLU1ZclU2R1RMSmgyNWlKZzJndHd6LWtXUUhKdEdoQjNEZnd0UFhXQtIB5gFBVV95cUxPQkRUMXBoeVUzdjI1bW5iN1VpRURwTHRBRU9KbXJYcmkzQ05hQms4bC05WXVtOWZqM3VrSjltYzdDNko2SnN6Tl9ZcUV3TkpnazN3LWp2YXFZOGppcnJ3cG1jSjZTT0psb01ISENHQmlUZWdyWmVDWHEydlFMSC10YlVyWUs5RTRtSTZ6R3lOeWhwTm1ReWtBWUJvaDhsU1VOQVh6TjBiRDU3Q25SRW1WQy1UcGNHMTN1M3lfWW4tZUpFSjZJSEFIYjF6LW5ULU1lanRKYU96OVFGXzJBZTVhbTJRdDU3QQ?oc=5",
-"d": "2026-12-12T08:00:00Z",
-"o": 3
 }
 ]
 },
@@ -537,14 +538,6 @@
 "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZXZGZ2lKX2N3VjJUb0ZqVGVnSFRzXzFTandzbEdJLTR0VHA2Sl9WemhHakd6bzB6ZzU2MzFNT2ZPcUxwUXlJb3F5QzZpbE5PZzVUZS01N09UWWQ1SnZPZUdnZlpPLTNCSV9HSVljczYwMzBVOTFzR3JNSjRqdWdsU1J3OUxwNUNicXJobFFkYXc1S05zbTJ6Q3hCTE1NLV9WRHJaRnBYcEFIWGFZeVFkVENCWFgtRjRFNlBPRFZSaEZYcW8?oc=5",
 "d": "2026-12-31T16:46:15Z",
 "o": 3,
-"c": 1
-},
-{
-"t": "Queda atrapado en maquinaria y es rescatado en Parque Industrial Querétaro",
-"s": "El Sol de México",
-"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeFVEUjg1RjlpeWNuMkdISmozOWVPRmxZdDIyQUFFRl81UTZpd3kwcXpJcHdFSGREeFdVXzBWRjZETkRLa2JZUjQ3d1R5LUNGZHFnRGo5X0NCYnBOQnhjV01oNG9rd1lMclBlVlR6d0RJeXFfZnY1cGo1S3d2Wk10clV4WHdSRWU0VmdoSkFsNGVmWlYxQzdIejVsMjJGNGxGbVduSlp1UzVpbk43bDJYSXZKVmJpcHkybVZEdmQ5c05PaV9Ka19xbnh3?oc=5",
-"d": "2026-12-31T00:11:17Z",
-"o": 5,
 "c": 1
 },
 {
@@ -569,6 +562,14 @@
 "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUlV1Y0NPR2hIc21tdjZCUVVaQW03TUVXSUo1X1J3SFJzTWtISllRZnlJcnhLVk1ZT3BNVnRJcEUxQVEza053ckJGeHc2QXllMXJ5T1FkaXpTTXdBNVdsY1k1eHRjZjNwSGNqUXlkNTNhUkRwaDBtQWNoVWplYThmTTFqSkl3ZjVZa1VIWUMxR3NDN1RPU3JQUng4ZjhsTmItSTJiNzdXM0V4TG9kQWgybmJGZHhPUWM?oc=5",
 "d": "2026-12-30T22:22:24Z",
 "o": 4
+},
+{
+"t": "Queda atrapado en maquinaria y es rescatado en Parque Industrial Querétaro",
+"s": "El Sol de México",
+"u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeFVEUjg1RjlpeWNuMkdISmozOWVPRmxZdDIyQUFFRl81UTZpd3kwcXpJcHdFSGREeFdVXzBWRjZETkRLa2JZUjQ3d1R5LUNGZHFnRGo5X0NCYnBOQnhjV01oNG9rd1lMclBlVlR6d0RJeXFfZnY1cGo1S3d2Wk10clV4WHdSRWU0VmdoSkFsNGVmWlYxQzdIejVsMjJGNGxGbVduSlp1UzVpbk43bDJYSXZKVmJpcHkybVZEdmQ5c05PaV9Ka19xbnh3?oc=5",
+"d": "2026-12-30T19:46:15Z",
+"o": 5,
+"c": 1
 },
 {
 "t": "Trabajador sufre grave accidente en planta del Parque Industrial Querétaro; quedó atrapado en máquina",
@@ -598,8 +599,15 @@
 "t": "Accidente cerca del Parque Industrial Opción en San José de Iturbide deja un muerto y 3 heridos",
 "s": "Periódico Correo",
 "u": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNbl8tdmVsaVlRUDNEMGVKbDJNVHhlVE5CRXpSTW56UHJaQkNLV2lmTDdwc0R1ZjFFektSQVNxVkdacmptUmNLNUpub0c4bEdKbWprX0U5RXNlUkpVM3Z4SEljQnpKalV4bkVnbU9yY2NJaW1mNkVKcjAtQmtSNmtqeDdkUmU5ejRERkhhMzhZRFZiMVotMzdrNnJNY2EwYUZsTW9JZ0VKckxIdlItb3NzNDZIanF2cEUzcGd1bFp5bklqeDB4ZG1KT1Y3WllzeVZUdVc0WmI2QlY3Ynl5bUxiaWR6N0o0TkFfYmc5ZVRZT1R4Z9IB9wFBVV95cUxQSmdaM0ZTVzAwV2tGaGxlOXI4V1NBbGJZQnJidFpIbXBTdy1Oa3B6czdnb1ZKSVVXbTdzOTdHblBBM0V2c25KNlYxM0tnekF0RXU0OEI5aTBwRWxvbGNKdUt2UzkzYjB0UDZ6Tk13MndSSldRN1Q4R1Q1TTlUalFWNFliQl9LOU9iT1Zlbkl0WGs0YjRyVjhWalJlZzlFZjRfNDhTeTNFZkVETlR0UUFZU0xwSU9FaG11SU43U2tjNTdvamJjUkJaVGkyZUp3SzRaWW1iRzVVcWFRalFrWGNRTWNiRF9ycW1JdkwxZm1wbWVFb1BEMXBn?oc=5",
-"d": "2026-12-25T18:27:36Z",
+"d": "2026-12-25T08:00:00Z",
 "o": 4
+},
+{
+"t": "México fortalece su industria automotriz con nuevas inversiones millonarias",
+"s": "MexicoIndustry",
+"u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOFFKdXEtSS1UbXpsSS1xQW5RYjdrR3RQTW0yVGl2aFNCcGtZNWx5U2VUZ0F3eE1lWDlFS28zUUJsNWZfNURpMlA4UHA3YWZ0aERIRHdqNUo5RWtYWDh0RkIyRktrc0I5ZlJHM1h2WHFCVVJTRHlxOERsSk1PNlJZNmZ1WXhfeklFZm9TVWF4WkFuQmE1dXBxTWR4RnlzeTkxNHZBdjJfcUdIU1lKLVpB?oc=5",
+"d": "2026-12-21T15:30:00Z",
+"o": 3
 },
 {
 "t": "La vietnamita VinFast reactivará COMPAS en 2027 y devolverá 1,000 empleos a la planta de Aguascalientes",
@@ -705,14 +713,6 @@
 "s": "Reporte Asia",
 "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaEQzQTE3Y1pTVk45bnJBb3hYZF91cU5KMEZaeHB3emU1OGttSTJnNmJmbTRjQVAzeGxKektQSFlmcXZNQ3FsX1RIVXlBQ21aM0xGMkNLWFNFWS1zZHVONXlFOEVtcDR2SzdnYjVJMVdBalBpQVpjTjIyT3lkSTZRSjlxZ21vWmlabFhsbW54X2otVWJTUS1mLUJaOVF6UDdHdkZCRHBIaDdaaXNDOU43RWN5RGxldHJqSGVQUHNrcDNXZllSQWc?oc=5",
 "d": "2026-12-14T08:00:00Z",
-"o": 3,
-"c": 1
-},
-{
-"t": "Celaya inaugura planta de incineración",
-"s": "Quadratin Bajío",
-"u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE94NHJ2ZnYzREMtUFcyeW4tendkMTFGLVFZczRvV29PX0c1RTMtVklNMlBjdWJhbVVmRDVDWDdFeXpYeGRKejcyYVBXdHdMbU4zRGtZLWJGeWdBb0hMMURhWUhNWjVaVnowV25EOTBTajBIN0FGMWxwUG9n?oc=5",
-"d": "2026-12-12T08:00:00Z",
 "o": 3,
 "c": 1
 }
